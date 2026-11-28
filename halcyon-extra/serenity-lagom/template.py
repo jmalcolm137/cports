@@ -1,11 +1,14 @@
 pkgname = "serenity-lagom"
 pkgver = "0.1.0"
-pkgrel = 6
+pkgrel = 9
 # The SDE release is built from these exact revisions; do not update one
 # without the other (see the upstream PKGBUILDs in Meta/packaging/aur).
-_libgui_commit = "bdcfc26451f95713a5f1f154062c1313f149427f"
+_libgui_commit = "c22a73ada24d65e912610d455e6b46c14a209cc1"
 _serenity_commit = "584ceca57dbaca5f3b304915c6b449a69100ba78"
-_sde_commit = "2562d7fe5f647280a29c5e6fedc45fe96ae56dfa"
+_sde_commit = "96ac09217f427a2c0267b627f2f017d032d6cd62"
+# Used only as the source of the wlroots protocol XMLs. The library and public
+# headers come from the distribution's wlroots0.20 packages.
+_wlroots_ver = "0.20.2"
 hostmakedepends = [
     "bash",
     "bison",
@@ -14,9 +17,11 @@ hostmakedepends = [
     "flex",
     "gperf",
     "ninja",
+    "patchelf",
     "perl",
     "pkgconf",
     "python",
+    "python-pillow",
     "unzip",
     "wayland-progs",
     "zip",
@@ -31,19 +36,24 @@ makedepends = [
     "libdrm-devel",
     "libei-devel",
     "libinput-devel",
+    "libliftoff-devel",
     "libpulse-devel",
     "libucontext-devel",
     "libunwind-nongnu-devel",
     "libxcb-devel",
     "libxkbcommon-devel",
+    "linux-pam-devel",
     "mesa-devel",
     "mesa-gbm-devel",
     "pipewire-devel",
     "pixman-devel",
     "wayland-devel",
     "wayland-protocols",
+    "wlroots0.20-devel",
     "xcb-util-wm-devel",
 ]
+# The framework's own runtime dependencies. The desktop and application
+# sub-packages add theirs.
 depends = [
     "dbus-libs",
     "elfutils-libs",
@@ -67,30 +77,31 @@ depends = [
     "wayland",
     "xcb-util-wm",
 ]
-pkgdesc = "SerenityOS userland framework, applications and resources for SDE"
+pkgdesc = "SerenityOS framework, desktop environment and applications"
 license = "BSD-2-Clause"
-url = "https://github.com/jmalcolm137/libgui-wayland"
+url = "https://github.com/jmalcolm137/serenity-desktop-environment"
 source = [
+    f"https://github.com/jmalcolm137/serenity-desktop-environment/archive/{_sde_commit}.tar.gz",
+    f"https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/{_wlroots_ver}/downloads/wlroots-{_wlroots_ver}.tar.gz",
     f"https://github.com/jmalcolm137/libgui-wayland/archive/{_libgui_commit}.tar.gz",
     f"https://github.com/jmalcolm137/serenity/archive/{_serenity_commit}.tar.gz",
-    f"https://github.com/jmalcolm137/serenity-desktop-environment/archive/{_sde_commit}.tar.gz",
 ]
 source_paths = [
+    "serenity-desktop-environment",
+    "serenity-desktop-environment/third_party/wlroots",
     "libgui-wayland",
     "libgui-wayland/serenity",
-    "serenity-desktop-environment",
 ]
 sha256 = [
-    "db2c6bcf8bf98c814ebfa8f89d740402f835a7037f7a27956a48da631387a607",
+    "7cb8025d9fd62a925dfd23cd52b96a2b6f11ef2f26daedd45f38554a5c25e9f5",
+    "80c567d2ed4efb2cfa6b077f22c7a710d9c78ba4e185a75e8694001114af0733",
+    "42dc2b0868d67d8202d6fb064c82afe8a7631dc9da87780ade730eaac7010689",
     "bfd19922cdc4f75e6f42123721496baec551e91078f294adfe52342169fa5d49",
-    "951c4bffd66801f8021e3b8f4377bf9aeb764b6f95d309fede808accf04a7aac",
 ]
 hardening = ["!int"]
 # Everything under usr/lib/sde is a self-contained prefix and is not meant to
 # be fed through the distribution's usual soname/dependency mapping.
-# 0008 keeps a disabled cursor highlight disabled when Mouse Settings applies
-# the other tabs, and uses the SerenityOS red/110 defaults when first enabled.
-options = ["!check", "!cross", "!debug", "!lto"]
+options = ["etcfiles", "!check", "!cross", "!debug", "!lto"]
 
 # Lagom targets needed before the SDE shim can be compiled. These are the
 # targets upstream's scripts/build-libgui.sh builds in its first phase.
@@ -150,114 +161,241 @@ _libs = [
     "LibWebView",
 ]
 
-# Applications added to Lagom by the SDE patches (plus a few present in the
-# release package but not listed by the v0.1.0 patch).
+# Libraries the application suite links against. They are part of the framework
+# so both the desktop and the applications share one copy.
+_support_libs = [
+    "LibArchive",
+    "LibCards",
+    "LibChess",
+    "LibCMake",
+    "LibCodeComprehension",
+    "LibCoredump",
+    "LibCpp",
+    "LibCppComprehension",
+    "LibDebug",
+    "LibDiff",
+    "LibDSP",
+    "LibEDID",
+    "LibGL",
+    "LibGLSL",
+    "LibIMAP",
+    "LibLanguageServer",
+    "LibLine",
+    "LibManual",
+    "LibMaps",
+    "LibPDF",
+    "LibShell",
+    "LibSymbolication",
+    "LibVT",
+]
+
+# The SerenityOS application suite.
 _apps = [
-    "2048",
+    "Taskbar",
+    "Calculator",
+    "PDFViewer",
     "3DFileViewer",
+    "Tubes",
     "About",
     "AnalogClock",
     "Assistant",
     "Browser",
     "BrowserSettings",
-    "Calculator",
     "Calendar",
     "CalendarSettings",
-    "CatDog",
     "CertificateSettings",
     "CharacterMap",
-    "Chess",
-    "ChessEngine",
     "ClockSettings",
-    "ColorLines",
-    "CrashReporter",
-    "Debugger",
     "DisplaySettings",
     "Escalator",
-    "Eyes",
     "FileManager",
-    "FlappyBug",
-    "Flood",
     "FontEditor",
-    "GameOfLife",
     "GamesSettings",
-    "GMLPlayground",
-    "Gradient",
-    "HackStudio",
-    "Hearts",
     "Help",
     "HexEditor",
     "ImageViewer",
     "KeyboardMapper",
     "KeyboardSettings",
-    "LibGfxDemo",
-    "LibGfxScaleDemo",
-    "Magnifier",
     "Mail",
     "MailSettings",
-    "Mandelbrot",
     "Maps",
     "MapsSettings",
-    "MasterWord",
-    "Minesweeper",
-    "ModelGallery",
     "MouseSettings",
     "NetworkSettings",
-    "PDFViewer",
-    "Piano",
-    "PixelPaint",
     "Presenter",
-    "Profiler",
     "Run",
     "Screenshot",
-    "Screensaver",
     "Settings",
-    "Snake",
-    "Solitaire",
-    "SoundPlayer",
     "SpaceAnalyzer",
-    "Spider",
     "Spreadsheet",
-    "SQLStudio",
-    "Starfield",
-    "Sudoku",
-    "SystemMonitor",
-    "Taskbar",
+    "SoundPlayer",
+    "Piano",
+    "Welcome",
     "Terminal",
+    "SystemMonitor",
+    "Debugger",
+    "CrashReporter",
     "TerminalSettings",
     "TextEditor",
     "ThemeEditor",
-    "Tubes",
     "UsersSettings",
     "VideoPlayer",
     "Weather",
-    "Welcome",
+    "PixelPaint",
+    "2048",
+    "BrickGame",
+    "Chess",
+    "ColorLines",
+    "FlappyBug",
+    "Flood",
+    "GameOfLife",
+    "Hearts",
+    "MasterWord",
+    "Minesweeper",
+    "Snake",
+    "Solitaire",
+    "Spider",
+    "ChessEngine",
+    "Sudoku",
+    "GMLPlayground",
+    "HackStudio",
+    "Profiler",
+    "SQLStudio",
+    "CatDog",
+    "Eyes",
+    "Gradient",
+    "LibGfxDemo",
+    "LibGfxScaleDemo",
+    "Mandelbrot",
+    "ModelGallery",
+    "Screensaver",
+    "Starfield",
     "WidgetGallery",
+    "Magnifier",
+    # Built with the app suite and spawned by HackStudio.
+    "CppLanguageServer",
+]
+
+# The SDE's own programs: the compositor, services, portals and shell.
+_desktop_programs = [
+    "AccessDialog",
+    "AppChooserDialog",
+    "Audio",
+    "AudioServer",
+    "BatteryApplet",
+    "ClipboardHistory",
+    "ColorPicker",
+    "FileChooserDialog",
+    "ImageDecoder",
+    "Keymap",
+    "LaunchServer",
+    "Network",
+    "NotificationServer",
+    "PrintDialog",
+    "RequestServer",
+    "ResourceGraph",
+    "ScreenCastChooser",
+    "ScreenshotOverlay",
+    "sde-app",
+    "sde-applet-host",
+    "sde-auth-dialog",
+    "sde-autostart",
+    "sde-dpms",
+    "sde-idle",
+    "sde-lock",
+    "sde-notifications",
+    "sde-open",
+    "sde-polkit-agent",
+    "sde-session",
+    "sde-settings-portal",
+    "sde-trash",
+    "SQLServer",
+    "WebContent",
+    "WifiApplet",
+    "WindowServer",
+    "WorkspacePicker",
+    "xdg-desktop-portal-serenity",
 ]
 
 
 def prepare(self):
+    sde = self.chroot_cwd / "serenity-desktop-environment"
+    wlr = sde / "third_party/wlroots"
+    inc = wlr / "patched-include"
+    proto = wlr / "build/protocol"
+
+    # wlroots' public headers are C and use constructs C++ cannot parse.
+    def strip_static(text):
+        pos = 0
+        while True:
+            start = text.find("[static", pos)
+            if start < 0:
+                break
+            end = text.find("]", start)
+            if end < 0:
+                break
+            fields = text[start + 1 : end].split()
+            fields = [f for f in fields[1:] if f != "restrict"]
+            text = text[:start] + "[" + " ".join(fields) + "]" + text[end + 1 :]
+            pos = start + 1
+        return text
+
+    # Rename the layer-shell namespace argument so the generated protocol
+    # header is valid C++ too.
+    x = self.srcdir / (
+        "serenity-desktop-environment/third_party/wlroots/"
+        "protocol/wlr-layer-shell-unstable-v1.xml"
+    )
+    x.write_text(
+        x.read_text().replace('name="namespace"', 'name="layer_namespace"')
+    )
+
+    # The distro does not install generated protocol headers, and its C
+    # headers need the same C++ compatibility edits the SDE's build script
+    # normally applies. Keep a private patched header tree.
+    self.do("rm", "-rf", inc, proto)
+    self.do("mkdir", "-p", inc, proto)
+    self.do("cp", "-a", "/usr/include/wlroots-0.20/.", inc)
+
+    # The SDE build script looks for this file and otherwise tries to clone
+    # wlroots. Point it at the distro package instead.
+    pcdir = wlr / "install/lib/pkgconfig"
+    self.do("mkdir", "-p", pcdir)
+    self.do(
+        "cp", "/usr/lib/pkgconfig/wlroots-0.20.pc", pcdir / "wlroots-0.20.pc"
+    )
+
+    patched = self.srcdir / (
+        "serenity-desktop-environment/third_party/wlroots/patched-include"
+    )
+    for p in patched.rglob("*.h"):
+        p.write_text(strip_static(p.read_text()))
+
+    p = patched / "wlr/types/wlr_layer_shell_v1.h"
+    p.write_text(
+        p.read_text().replace("char *namespace;", "char *layer_namespace;")
+    )
+
+    # Generate the server-side protocol headers the public wlroots headers
+    # include (layer-shell and output-power-management).
+    xml_dir = self.srcdir / (
+        "serenity-desktop-environment/third_party/wlroots/protocol"
+    )
+    for xml in sorted(xml_dir.glob("*.xml")):
+        self.do(
+            "wayland-scanner",
+            "server-header",
+            wlr / "protocol" / xml.name,
+            proto / f"{xml.stem}-protocol.h",
+        )
+
+    # Configure the Lagom tree everything builds in. Network access is only
+    # allowed in this phase, so fetch Serenity's configure-time downloads into
+    # the cache here; the build phase then disables them.
     lg = self.chroot_cwd / "libgui-wayland"
     serenity = lg / "serenity"
     lagom = lg / "build/lagom"
     cache = lg / "caches"
-
-    # Clang 23's -Wunused flags the profiler's write-only pid; the SDE builds
-    # with -Werror.
-    prof = self.srcdir / (
-        "serenity-desktop-environment/Libraries/LibSerenitySystem/Profiling.cpp"
-    )
-    prof.write_text(
-        prof.read_text().replace(
-            "static pid_t s_pid { -1 };",
-            "[[maybe_unused]] static pid_t s_pid { -1 };",
-        )
-    )
-
-    # SerenityOS downloads Unicode, CLDR, tzdata, CA certificates and other
-    # data at configure time. cports only permits network access during the
-    # fetch/extract/prepare/patch phases, so populate the cache here; the
-    # build phase then configures with ENABLE_NETWORK_DOWNLOADS=OFF.
     self.do(
         "cmake",
         "-S",
@@ -272,7 +410,7 @@ def prepare(self):
         "-DENABLE_LAGOM_CCACHE=OFF",
         "-DCMAKE_BUILD_TYPE=Release",
         f"-DSERENITY_CACHE_DIR={cache}",
-        f"-DSDE_ROOT={self.chroot_srcdir}/serenity-desktop-environment",
+        f"-DSDE_ROOT={sde}",
         allow_network=True,
     )
 
@@ -297,12 +435,12 @@ def patch(self):
         apply_args=["--recount", "-C1"],
     )
 
-    lg_patches = sorted((self.template_path / "patches-libgui").glob("*.patch"))
-    if lg_patches:
+    plist = sorted((self.template_path / "patches-sde").glob("*.patch"))
+    if plist:
         patch.patch(
             self,
-            lg_patches,
-            wrksrc="libgui-wayland",
+            plist,
+            wrksrc="serenity-desktop-environment",
             apply_args=["--recount", "-C1"],
         )
 
@@ -312,6 +450,7 @@ def build(self):
     serenity = lg / "serenity"
     lagom = lg / "build/lagom"
     sde = self.chroot_cwd / "serenity-desktop-environment"
+    wlr = sde / "third_party/wlroots"
     jobs = f"-j{self.make_jobs}"
 
     self.do(
@@ -333,9 +472,30 @@ def build(self):
     )
 
     self.do("ninja", "-C", lagom, jobs, *_generated)
-    self.do("ninja", "-C", lagom, jobs, *_libs)
+    self.do("ninja", "-C", lagom, jobs, *_libs, *_support_libs)
     self.do("ninja", "-C", lagom, jobs, "windowserver", "eglgpu")
     self.do("ninja", "-C", lagom, jobs, *_apps)
+
+    # The desktop's own programs, linked against the Lagom tree just built.
+    self.do(
+        "bash",
+        sde / "scripts/build-full-sde.sh",
+        env={
+            "SDE_PREBUILT_FRAMEWORK": "ON",
+            "SDE_BUILD_APPS": "OFF",
+            "LIBGUI_WAYLAND_ROOT": str(lg),
+            "SDE_LIBGUI_WAYLAND_ROOT": str(lg),
+            "SDE_LAGOM_BUILD_DIR": str(lagom),
+            "SDE_SERENITY_BUILD_DIR": str(lagom),
+            "SDE_SERENITY_SRC": str(serenity),
+            "SERENITY_SRC": str(serenity),
+            "BUILD": str(lagom),
+            "BUILD_DIR": str(sde / "build"),
+            "LD_LIBRARY_PATH": f"{lagom}/lib",
+            "WLROOTS_SRC": str(wlr),
+            "JOBS": str(self.make_jobs),
+        },
+    )
 
 
 def install(self):
@@ -343,6 +503,8 @@ def install(self):
     lagom = lg / "build/lagom"
     sde = self.chroot_cwd / "serenity-desktop-environment"
 
+    # The framework payload: libraries (including the app support libraries),
+    # resources, manuals and the source/header tree for the devel package.
     self.do(
         "bash",
         sde / "scripts/install-framework.sh",
@@ -359,7 +521,65 @@ def install(self):
         },
     )
     # PartitionEditor is packaged separately as partition-editor.
-    self.uninstall("usr/lib/sde/share/res/apps/PartitionEditor.af")
+    self.uninstall(
+        "usr/lib/sde/share/res/apps/PartitionEditor.af", missing_ok=True
+    )
+    # The committed cross-toolchain stubs are not part of the installed
+    # framework, and their libc.so/libc++.so would otherwise shadow the system
+    # libraries when the package split scans for SONAME providers.
+    self.uninstall(
+        "usr/lib/sde/framework/serenity/Toolchain/Stubs",
+        missing_ok=True,
+    )
+
+    # The desktop's programs, session files and system integration. This also
+    # creates the sde-app wrapper and the sde-session launcher.
+    self.do(
+        "bash",
+        sde / "scripts/install-sde.sh",
+        "--destdir",
+        self.chroot_destdir,
+        "--prefix",
+        "/usr/lib/sde",
+        "--without-framework",
+        env={
+            "BUILD": str(lagom),
+            "SERENITY": str(lg / "serenity"),
+        },
+    )
+
+    # wlroots speaks Xcursor, but SerenityOS ships its cursor themes as PNGs
+    # described by Config.ini. Translate both into /usr/share/icons so the
+    # compositor and its clients use the original SerenityOS artwork.
+    self.cp(self.files_path / "serenity-cursor-theme.py", ".")
+    self.do(
+        "python3",
+        "serenity-cursor-theme.py",
+        lg / "serenity/Base/res/cursor-themes",
+        self.chroot_destdir,
+    )
+
+    # WindowServer links the private lagom libraries from /usr/lib/sde/lib;
+    # libwlroots itself comes from the system wlroots0.20 package.
+    self.do(
+        "patchelf",
+        "--set-rpath",
+        "/usr/lib/sde/lib",
+        self.chroot_destdir / "usr/lib/sde/bin/WindowServer",
+    )
+    self.install_file(
+        self.files_path / "WindowServer.ini",
+        "usr/lib/sde/share/etc",
+        mode=0o644,
+    )
+    self.install_file(
+        self.files_path / "50-sde-network.rules",
+        "usr/share/polkit-1/rules.d",
+        mode=0o644,
+    )
+
+    # Chimera uses dinit rather than systemd.
+    self.uninstall("usr/lib/systemd")
     self.install_license("serenity-desktop-environment/LICENSE")
     self.install_license(
         "libgui-wayland/LICENSE", name="LICENSE.libgui-wayland"
@@ -382,3 +602,69 @@ def _(self):
     ]
 
     return ["usr/lib/sde/framework"]
+
+
+@subpackage("serenity-desktop")
+def _(self):
+    self.subdesc = "SerenityOS desktop environment on Wayland"
+    self.options += ["etcfiles"]
+    self.depends = [
+        "dbus",
+        "dbus-libs",
+        "elfutils-libs",
+        "elogind-libs",
+        "fontconfig",
+        "freetype",
+        "glib",
+        "libdisplay-info",
+        "libdrm",
+        "libei",
+        "libglvnd",
+        "libinput",
+        "libliftoff",
+        "libpulse",
+        "libseat-seatd",
+        "libucontext",
+        "libunwind-nongnu",
+        "libxcb",
+        "libxkbcommon",
+        "linux-pam-libs",
+        "mesa-gbm-libs",
+        "pipewire",
+        "pipewire-libs",
+        "pixman",
+        "polkit",
+        "python-gobject",
+        self.with_pkgver("serenity-lagom"),
+        self.with_pkgver("serenity-apps"),
+        "wayland",
+        "wlroots0.20",
+        "xcb-util-wm",
+        "xdg-desktop-portal",
+        "xwayland",
+    ]
+    # Provided by serenity-lagom; the shlib names are unversioned and not in a
+    # standard libdir, so the scanner cannot infer the provider.
+    self.ignore_shlibs = ["libwm.so", "libwindowserver.so"]
+    return [
+        *(f"usr/lib/sde/bin/{program}" for program in _desktop_programs),
+        "usr/lib/sde/share/sde",
+        "usr/lib/sde/share/etc",
+        "usr/lib/sde/share/applications",
+        "etc/xdg/sde-mimeapps.list",
+        "usr/share/applications",
+        "usr/share/icons",
+        "usr/share/wayland-sessions",
+        "usr/share/dbus-1",
+        "usr/share/polkit-1",
+        "usr/share/xdg-desktop-portal",
+    ]
+
+
+@subpackage("serenity-apps")
+def _(self):
+    self.subdesc = "SerenityOS applications"
+    self.depends = [self.with_pkgver("serenity-lagom")]
+    # Unversioned framework libraries, provided by serenity-lagom.
+    self.ignore_shlibs = ["libwm.so", "libwindowserver.so"]
+    return [f"usr/lib/sde/bin/{app}" for app in _apps]
