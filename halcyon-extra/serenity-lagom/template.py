@@ -1,6 +1,6 @@
 pkgname = "serenity-lagom"
 pkgver = "0.1.0"
-pkgrel = 9
+pkgrel = 10
 # The SDE release is built from these exact revisions; do not update one
 # without the other (see the upstream PKGBUILDs in Meta/packaging/aur).
 _libgui_commit = "c22a73ada24d65e912610d455e6b46c14a209cc1"
@@ -584,6 +584,13 @@ def install(self):
     self.install_license(
         "libgui-wayland/LICENSE", name="LICENSE.libgui-wayland"
     )
+    # The desktop keeps its own license file, like the package it used to be.
+    self.install_file(
+        "serenity-desktop-environment/LICENSE",
+        "usr/share/licenses/serenity-desktop",
+        name="LICENSE",
+        mode=0o644,
+    )
 
 
 @subpackage("serenity-lagom-devel")
@@ -602,6 +609,13 @@ def _(self):
     ]
 
     return ["usr/lib/sde/framework"]
+
+
+@subpackage("serenity-desktop-doc")
+def _(self):
+    self.subdesc = "desktop licenses"
+    self.install_if = ["base-doc", self.with_pkgver("serenity-desktop")]
+    return ["usr/share/licenses/serenity-desktop"]
 
 
 @subpackage("serenity-desktop")
@@ -659,6 +673,17 @@ def _(self):
         "usr/share/polkit-1",
         "usr/share/xdg-desktop-portal",
     ]
+
+
+@subpackage("serenity-desktop-man")
+def _(self):
+    self.subdesc = "manual pages"
+    # The manuals are framework payload; keep one copy and let this package
+    # preserve the historical name and pull it in.
+    self.options += ["empty"]
+    self.depends = [self.with_pkgver("serenity-lagom-man")]
+    self.install_if = ["base-man", self.with_pkgver("serenity-desktop")]
+    return []
 
 
 @subpackage("serenity-apps")
