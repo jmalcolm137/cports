@@ -1,6 +1,6 @@
 pkgname = "serenity-lagom"
 pkgver = "0.1.0"
-pkgrel = 10
+pkgrel = 11
 # The SDE release is built from these exact revisions; do not update one
 # without the other (see the upstream PKGBUILDs in Meta/packaging/aur).
 _libgui_commit = "c22a73ada24d65e912610d455e6b46c14a209cc1"
@@ -548,6 +548,17 @@ def install(self):
         },
     )
 
+    # xdg-desktop-portal ships the system default portals.conf and owns that
+    # path. Use the XDG_CONFIG_DIRS location instead, which takes precedence
+    # for the SDE session without replacing a file owned by another package.
+    self.uninstall("usr/share/xdg-desktop-portal/portals.conf", missing_ok=True)
+    self.install_file(
+        "serenity-desktop-environment/Base/xdg-desktop-portal/portals.conf",
+        "etc/xdg/xdg-desktop-portal",
+        name="portals.conf",
+        mode=0o644,
+    )
+
     # wlroots speaks Xcursor, but SerenityOS ships its cursor themes as PNGs
     # described by Config.ini. Translate both into /usr/share/icons so the
     # compositor and its clients use the original SerenityOS artwork.
@@ -666,6 +677,7 @@ def _(self):
         "usr/lib/sde/share/etc",
         "usr/lib/sde/share/applications",
         "etc/xdg/sde-mimeapps.list",
+        "etc/xdg/xdg-desktop-portal",
         "usr/share/applications",
         "usr/share/icons",
         "usr/share/wayland-sessions",
