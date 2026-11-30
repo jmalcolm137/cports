@@ -2,7 +2,7 @@ pkgname = "base-files"
 pkgver = "0.2"
 # Halcyon override of main/base-files: adds /usr/gnubin to PATH and is higher
 # than the Chimera repository build, so images and installed systems use it.
-pkgrel = 4
+pkgrel = 5
 _netbase_ver = "6.5"
 replaces = ["dinit-chimera<0.99.11-r2", "gcompat<1.1.0-r2"]
 # highest priority dir owner

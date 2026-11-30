@@ -6,6 +6,10 @@
 # Set default umask
 umask 022
 
+# Interactive mksh reads $ENV; make sure it finds the PATH fixup. Exporting it
+# here also covers interactive shells started from a login shell.
+export ENV="${ENV:-/etc/mkshrc}"
+
 # Filter the PATH and make sure the necessary components exist
 if [ -r /etc/profile.custom ]; then
     . /etc/profile.custom
