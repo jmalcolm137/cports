@@ -1,10 +1,10 @@
 pkgname = "halcyon-setup"
 pkgver = "0.1.0"
-pkgrel = 23
+pkgrel = 24
 # Update this to the release commit when publishing the package. The r11
 # patches were merged into the source tree, so the package now builds directly
 # from the commit below.
-_commit = "c7776576e697435591e8a60482c049e94ac573c0"
+_commit = "eafded9b048e43e313c4b516bbb4813d7a96ef07"
 hostmakedepends = ["gmake"]
 makedepends = [
     "serenity-lagom-devel",
@@ -49,7 +49,7 @@ pkgdesc = "Windows 95-style installation wizard for Halcyon Linux"
 license = "BSD-2-Clause"
 url = "https://github.com/jmalcolm137/halcyon-setup"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = ["85ff5212f191665f1a53913b64cc2f89ee8c4b75961df4efd52ad5845e4601cd"]
+sha256 = ["06daa71aa91846960f873bab88adb375a0261437ff63ad2234ff18eff5b28870"]
 # The GUI has no automated test suite; cross builds are not supported.
 options = ["!check", "!cross", "etcfiles"]
 # The project needs C++26 and is built without exceptions.
