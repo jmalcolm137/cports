@@ -2,7 +2,7 @@ pkgname = "base-files"
 pkgver = "0.2"
 # Halcyon override of main/base-files: adds /usr/gnubin to PATH and is higher
 # than the Chimera repository build, so images and installed systems use it.
-pkgrel = 3
+pkgrel = 4
 _netbase_ver = "6.5"
 replaces = ["dinit-chimera<0.99.11-r2", "gcompat<1.1.0-r2"]
 # highest priority dir owner
@@ -107,6 +107,15 @@ def install(self):
         "os-release",
     ]:
         self.install_file(self.files_path / "lib" / f, "usr/lib")
+
+    # Shell configuration must also exist on installed systems, not only in
+    # the live overlay: login shells read /etc/profile, interactive mksh reads
+    # $ENV (/etc/mkshrc), and interactive bash reads /etc/bash/bashrc.
+    for f in ["environment", "mkshrc", "profile"]:
+        self.install_file(self.files_path / "etc" / f, "etc", mode=0o644)
+    self.install_file(
+        self.files_path / "etc/bash/bashrc", "etc/bash", mode=0o644
+    )
 
     # Systemwide profile snippets
     for f in (self.files_path / "profile.d").glob("*.sh"):

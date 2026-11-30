@@ -1,0 +1,6 @@
+# System-wide bashrc for interactive shells. Interactive bash does not read
+# /etc/profile, so source the same PATH fixup the login shells get.
+for _halcyon_bashrc in /usr/share/bash/bashrc.d/*.sh; do
+    [ -r "$_halcyon_bashrc" ] && . "$_halcyon_bashrc"
+done
+unset _halcyon_bashrc
