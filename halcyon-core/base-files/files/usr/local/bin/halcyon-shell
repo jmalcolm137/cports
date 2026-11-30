@@ -1,0 +1,6 @@
+#!/bin/sh
+# Halcyon login shell: the SDE Terminal starts the shell from the passwd
+# entry and drops ENV, so set it here. Interactive mksh then reads
+# /etc/mkshrc and gets the same /usr/gnubin PATH fixup as login shells.
+export ENV="${ENV:-/etc/mkshrc}"
+exec /bin/sh "$@"

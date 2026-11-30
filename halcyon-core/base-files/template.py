@@ -2,7 +2,7 @@ pkgname = "base-files"
 pkgver = "0.2"
 # Halcyon override of main/base-files: adds /usr/gnubin to PATH and is higher
 # than the Chimera repository build, so images and installed systems use it.
-pkgrel = 5
+pkgrel = 6
 _netbase_ver = "6.5"
 replaces = ["dinit-chimera<0.99.11-r2", "gcompat<1.1.0-r2"]
 # highest priority dir owner
@@ -116,6 +116,16 @@ def install(self):
     self.install_file(
         self.files_path / "etc/bash/bashrc", "etc/bash", mode=0o644
     )
+
+    # Login shell wrapper for installed users: the SDE Terminal spawns the
+    # passwd shell and drops ENV, so the wrapper restores the mkshrc path
+    # fixup. Register it so pam_shells accepts it.
+    self.install_file(
+        self.files_path / "usr/local/bin/halcyon-shell",
+        "usr/local/bin",
+        mode=0o755,
+    )
+    self.install_shell("/usr/local/bin/halcyon-shell")
 
     # Systemwide profile snippets
     for f in (self.files_path / "profile.d").glob("*.sh"):
