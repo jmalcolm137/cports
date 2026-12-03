@@ -1,5 +1,5 @@
-pkgname = "ladybird-sde"
-pkgver = "0.1.0_git20261102"
+pkgname = "ladybird-engine"
+pkgver = "0.1.0_git20261202"
 pkgrel = 0
 archs = ["x86_64"]
 hostmakedepends = [
@@ -66,18 +66,15 @@ makedepends = [
     "xcb-util-wm-devel",
     "zlib-ng-compat-devel",
 ]
-depends = ["serenity-lagom>=0.1.0-r1"]
-# libwindowserver.so has no SONAME, so it cannot provide a versioned symbol
-ignore_shlibs = ["libwindowserver.so"]
-pkgdesc = "LibGUI Ladybird browser for the Serenity Desktop Environment"
+pkgdesc = "Ladybird web browser engine, helper processes and resources"
 license = "BSD-2-Clause"
-url = "https://github.com/jmalcolm137/ladybird"
-_commit = "b775a1928ee26bd45dfe3176c8457b96d2c44dab"
+url = "https://github.com/jmalcolm137/ladybird-sde"
+_commit = "8d8ffddc141f136ede6cbd8b2becea7344fef4ac"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "651ede5c93152a2cccd0db9cb5d210b230755c7aa0c8165bb870a08110208d5c"
-# these are private, bundled copies and must not provide the system sonames
+sha256 = "2ee52a4ebb46bd6f81442fc2cf45f5f8f34cba20ea5b8600df0277f1b8382844"
+# These are private, bundled copies and must not provide the system sonames.
 skip_providers = ["usr/lib/sde/lib/ladybird/*"]
-# vcpkg and the SDE framework make cross builds impractical
+# vcpkg and the SDE framework make cross builds impractical.
 options = ["!check", "!cross", "!debug"]
 
 
@@ -146,6 +143,29 @@ file(WRITE "${CURRENT_PACKAGES_DIR}/share/gn/version.txt" "system")
 """
     )
 
+    # Upstream's install rules use CMake's runtime dependency resolver to
+    # collect the vcpkg libraries. On musl it cannot resolve libc.so (a linker
+    # script) or the distribution's Qt libraries. The template installs the
+    # complete vcpkg library directory explicitly below instead.
+    vcpkg_install = self.cwd / "Meta/CMake/install_vcpkg_libraries.cmake"
+    vcpkg_install.write_text(
+        vcpkg_install.read_text().replace(
+            "set(LADYBIRD_INSTALLS_VCPKG_LIBRARIES ON)",
+            "set(LADYBIRD_INSTALLS_VCPKG_LIBRARIES OFF)",
+        )
+    )
+
+    # The Linux packaging path hardcodes /opt/ladybird for the /usr/bin
+    # launcher and the desktop entry's Exec. This package installs the browser
+    # into the SDE prefix instead.
+    cmake_options = self.cwd / "Meta/CMake/cmake_options.cmake"
+    cmake_options.write_text(
+        cmake_options.read_text().replace(
+            'set(LADYBIRD_PACKAGE_INSTALL_PREFIX "/opt/ladybird")',
+            'set(LADYBIRD_PACKAGE_INSTALL_PREFIX "/usr/lib/sde")',
+        )
+    )
+
     self.do(
         "cmake",
         "--preset",
@@ -162,6 +182,8 @@ file(WRITE "${CURRENT_PACKAGES_DIR}/share/gn/version.txt" "system")
         "-DCMAKE_INSTALL_LIBDIR=lib/ladybird",
         "-DCMAKE_INSTALL_LIBEXECDIR=libexec",
         "-DCMAKE_INSTALL_DATADIR=share",
+        "-DLADYBIRD_BUILD_QT_UI=ON",
+        "-DLADYBIRD_PACKAGE_INSTALL_PREFIX=/usr/lib/sde",
         "-DENABLE_CI_BASELINE_CPU=ON",
         "-DENABLE_CLANG_PLUGINS=OFF",
         "-DENABLE_INSTALL_FREEDESKTOP_FILES=OFF",
@@ -211,6 +233,7 @@ def build(self):
         "-C",
         "UI/LibGUI",
         f"-j{self.make_jobs}",
+        f"TARGET={self.chroot_cwd}/build/chrome/ladybird-sde",
         "LIBGUI_WAYLAND_ROOT=/usr/lib/sde/framework",
         f"LAGOM={lagom}",
         "SERENITY=/usr/lib/sde/framework/serenity",
@@ -229,29 +252,37 @@ def install(self):
         "ladybird_Runtime",
         env={"DESTDIR": str(self.chroot_destdir)},
     )
+    self.do(
+        "cmake",
+        "--install",
+        "Build/release",
+        "--component",
+        "ladybird_SystemIntegration",
+        env={"DESTDIR": str(self.chroot_destdir)},
+    )
 
-    # the Qt frontend is not part of the SDE build
-    self.uninstall("usr/lib/sde/bin/Ladybird", missing_ok=True)
-    self.uninstall("usr/lib/sde/bin/WebDriver", missing_ok=True)
-
+    # The LibGUI frontend is built by its own Makefile against the SDE
+    # framework. It is a sibling of the upstream Qt browser, not a replacement.
     self.install_file(
-        "build/chrome/Ladybird",
+        "build/chrome/ladybird-sde",
         "usr/lib/sde/bin",
-        name="Ladybird.real",
+        name="ladybird-sde.real",
         mode=0o755,
     )
     self.install_file(
-        self.files_path / "Ladybird", "usr/lib/sde/bin", mode=0o755
+        self.files_path / "ladybird-sde", "usr/lib/sde/bin", mode=0o755
     )
     self.install_file(
-        self.files_path / "Ladybird.af", "usr/lib/sde/share/res/apps"
+        self.files_path / "ladybird-sde.af", "usr/lib/sde/share/res/apps"
     )
-    self.install_file(
-        self.files_path / "ladybird.desktop",
-        "usr/lib/sde/share/applications",
-    )
+    for dest in ["usr/share/applications", "usr/lib/sde/share/applications"]:
+        self.install_file(
+            self.files_path / "ladybird-sde.desktop",
+            dest,
+            mode=0o644,
+        )
     self.install_dir("usr/bin")
-    self.install_link("usr/bin/ladybird-sde", "../lib/sde/bin/Ladybird")
+    self.install_link("usr/bin/ladybird-sde", "../lib/sde/bin/ladybird-sde")
 
     self.install_dir("usr/lib/sde/lib/ladybird")
     self.do(
@@ -266,15 +297,24 @@ def install(self):
 
 
 def post_install(self):
-    # make the installed binaries find their bundled libraries
-    frontend = self.chroot_destdir / "usr/lib/sde/bin/Ladybird.real"
-    self.do(
-        "patchelf",
-        "--force-rpath",
-        "--set-rpath",
-        "$ORIGIN/../lib",
-        str(frontend),
-    )
+    # Make the installed binaries find their bundled libraries without a
+    # system-wide linker path.
+    binaries = {
+        "usr/lib/sde/bin/ladybird": "$ORIGIN/../lib/ladybird",
+        "usr/lib/sde/bin/ladybird-sde.real": (
+            "$ORIGIN/../lib:$ORIGIN/../lib/ladybird"
+        ),
+    }
+    for binary, rpath in binaries.items():
+        path = self.destdir / binary
+        if path.is_file():
+            self.do(
+                "patchelf",
+                "--force-rpath",
+                "--set-rpath",
+                rpath,
+                str(self.chroot_destdir / binary),
+            )
 
     libexec = self.destdir / "usr/lib/sde/libexec"
     if libexec.is_dir():
@@ -299,3 +339,44 @@ def post_install(self):
                     "$ORIGIN",
                     str(self.chroot_destdir / entry.relative_to(self.destdir)),
                 )
+
+
+@subpackage("ladybird")
+def _(self):
+    self.subdesc = "upstream Ladybird web browser"
+    self.depends = [
+        self.with_pkgver("ladybird-engine"),
+        "hicolor-icon-theme",
+        "qt6-qtbase-gui",
+        "qt6-qtbase-widgets",
+        "qt6-qtpositioning",
+        "qt6-qtwayland",
+    ]
+    return [
+        "usr/bin/ladybird",
+        "usr/lib/sde/bin/ladybird",
+        "usr/lib/sde/bin/ladybird-driver",
+        "usr/share/applications/org.ladybird.Ladybird.desktop",
+        "usr/share/dbus-1/services/org.ladybird.Ladybird.service",
+        "usr/share/icons/hicolor",
+        "usr/share/metainfo/org.ladybird.Ladybird.metainfo.xml",
+    ]
+
+
+@subpackage("ladybird-sde")
+def _(self):
+    self.subdesc = "LibGUI frontend for the Serenity Desktop Environment"
+    self.depends = [
+        self.with_pkgver("ladybird-engine"),
+        "serenity-lagom>=0.1.0-r1",
+    ]
+    # The SDE framework's unversioned libraries have no SONAME-based provider.
+    self.ignore_shlibs = ["libwm.so", "libwindowserver.so"]
+    return [
+        "usr/bin/ladybird-sde",
+        "usr/lib/sde/bin/ladybird-sde",
+        "usr/lib/sde/bin/ladybird-sde.real",
+        "usr/lib/sde/share/applications/ladybird-sde.desktop",
+        "usr/lib/sde/share/res/apps/ladybird-sde.af",
+        "usr/share/applications/ladybird-sde.desktop",
+    ]

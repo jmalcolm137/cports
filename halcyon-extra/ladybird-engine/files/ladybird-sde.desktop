@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Ladybird
-Comment=A LibGUI frontend for the Ladybird web browser
-Exec=/usr/lib/sde/bin/Ladybird
-TryExec=/usr/lib/sde/bin/Ladybird
+Name=Ladybird SDE
+Comment=Ladybird web browser with the Serenity Desktop Environment chrome
+Exec=/usr/bin/ladybird-sde %U
+TryExec=/usr/bin/ladybird-sde
 Icon=/usr/lib/sde/share/res/icons/32x32/app-browser.png
 Categories=Network;WebBrowser;
 MimeType=x-scheme-handler/http;x-scheme-handler/https;text/html;
