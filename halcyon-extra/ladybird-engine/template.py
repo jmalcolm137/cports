@@ -1,6 +1,6 @@
 pkgname = "ladybird-engine"
 pkgver = "0.1.0_git20261202"
-pkgrel = 0
+pkgrel = 1
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",
@@ -66,6 +66,9 @@ makedepends = [
     "xcb-util-wm-devel",
     "zlib-ng-compat-devel",
 ]
+# The old combined package owned the engine libraries, helpers and resources.
+# Let this package take them over during the upgrade.
+replaces = ["ladybird-sde<0.1.0_git20261202-r0"]
 pkgdesc = "Ladybird web browser engine, helper processes and resources"
 license = "BSD-2-Clause"
 url = "https://github.com/jmalcolm137/ladybird-sde"
