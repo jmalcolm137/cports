@@ -1,4 +1,4 @@
-pkgname = "ladybird-engine-baseline"
+pkgname = "ladybird-engine-without-avx"
 pkgver = "0.1.0_git20261202"
 pkgrel = 0
 archs = ["x86_64"]
@@ -71,7 +71,7 @@ provides = ["ladybird-engine=0.1.0_git20261202-r2"]
 # This package is the compatibility build for pre-AVX x86-64 machines. It
 # replaces the optimized engine at the same installed paths.
 replaces = ["ladybird-engine", "ladybird-sde<0.1.0_git20261202-r0"]
-pkgdesc = "Ladybird web browser engine for pre-AVX x86-64 CPUs"
+pkgdesc = "Ladybird web browser engine without AVX for older x86-64 CPUs"
 license = "BSD-2-Clause"
 url = "https://github.com/jmalcolm137/ladybird-sde"
 _commit = "8d8ffddc141f136ede6cbd8b2becea7344fef4ac"
