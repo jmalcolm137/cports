@@ -1,6 +1,9 @@
 --- a/Userland/Libraries/LibAccessibility/CMakeLists.txt
 +++ b/Userland/Libraries/LibAccessibility/CMakeLists.txt
-@@ -18,4 +18,5 @@
+@@ -16,5 +16,6 @@
+ if (BUILD_LAGOM)
+     target_include_directories(LibAccessibility PRIVATE ${DBUS_INCLUDE_DIRS})
+     target_link_libraries(LibAccessibility PRIVATE ${DBUS_LIBRARIES})
      target_compile_definitions(LibAccessibility PRIVATE HAVE_DBUS=1)
 +    target_compile_options(LibAccessibility PRIVATE -Wno-missing-format-attribute -Wno-format-nonliteral)
  endif()

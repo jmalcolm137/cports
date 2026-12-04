@@ -1,9 +1,10 @@
 --- a/Services/WindowServer/CMakeLists.txt
 +++ b/Services/WindowServer/CMakeLists.txt
-@@ -209,6 +209,7 @@
+@@ -232,6 +232,7 @@
      "${CMAKE_CURRENT_SOURCE_DIR}/src/chrome"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/output"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/session"
+     "${CMAKE_SOURCE_DIR}/Tools"
 +    "${SDE_WLROOTS_SRC}/patched-include"
      ${WLROOTS_INCLUDE_DIRS}
      ${WAYLAND_SERVER_INCLUDE_DIRS}
