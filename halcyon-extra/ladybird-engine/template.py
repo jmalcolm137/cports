@@ -1,6 +1,6 @@
 pkgname = "ladybird-engine"
 pkgver = "0.1.0_git20261202"
-pkgrel = 1
+pkgrel = 2
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",
@@ -66,6 +66,7 @@ makedepends = [
     "xcb-util-wm-devel",
     "zlib-ng-compat-devel",
 ]
+depends = ["fonts-liberation"]
 # The old combined package owned the engine libraries, helpers and resources.
 # Let this package take them over during the upgrade.
 replaces = ["ladybird-sde<0.1.0_git20261202-r0"]
@@ -270,6 +271,11 @@ def install(self):
         "build/chrome/ladybird-sde",
         "usr/lib/sde/bin",
         name="ladybird-sde.real",
+        mode=0o755,
+    )
+    self.install_file(
+        self.files_path / "ladybird-engine-host",
+        "usr/lib/sde/bin",
         mode=0o755,
     )
     self.install_file(
