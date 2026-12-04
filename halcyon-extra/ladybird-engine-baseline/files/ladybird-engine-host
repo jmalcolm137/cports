@@ -1,0 +1,24 @@
+#!/bin/sh
+# The engine host is a full WebView application and keeps its single-instance
+# startup lock in XDG_RUNTIME_DIR. Give it the per-browser runtime directory
+# the LibGUI frontend already created, so an old engine host or the Qt browser
+# cannot hold the lock of this session.
+frame_directory=
+expect_frame_directory=0
+for argument in "$@"; do
+    if [ "$expect_frame_directory" = 1 ]; then
+        frame_directory=$argument
+        expect_frame_directory=0
+        continue
+    fi
+    case "$argument" in
+        --frame-directory=*) frame_directory=${argument#--frame-directory=} ;;
+        --frame-directory) expect_frame_directory=1 ;;
+    esac
+done
+
+if [ -n "$frame_directory" ]; then
+    export XDG_RUNTIME_DIR="$frame_directory"
+fi
+
+exec /usr/lib/sde/libexec/LadybirdEngine "$@"
