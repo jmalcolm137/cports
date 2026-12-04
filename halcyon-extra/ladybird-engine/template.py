@@ -1,6 +1,6 @@
 pkgname = "ladybird-engine"
 pkgver = "0.1.0_git20261202"
-pkgrel = 2
+pkgrel = 3
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",
@@ -90,8 +90,8 @@ def _env(self, offline=False):
         "VCPKG_DISABLE_METRICS": "true",
         "CARGO_HOME": str(self.chroot_cwd / ".cargo-home"),
         "VCPKG_MAX_CONCURRENCY": str(self.make_jobs),
-        "CFLAGS": "",
-        "CXXFLAGS": "",
+        "CFLAGS": "-march=x86-64",
+        "CXXFLAGS": "-march=x86-64",
         "LDFLAGS": "",
     }
     if offline:
@@ -170,6 +170,17 @@ file(WRITE "${CURRENT_PACKAGES_DIR}/share/gn/version.txt" "system")
         )
     )
 
+    # The portable baseline has to cover older x86-64 machines (a 2009 Core 2
+    # MacBook has SSE4.1 but no AVX and no SSE4.2/POPCNT). Upstream's baseline
+    # is x86-64-v2, so lower it to the generic x86-64 baseline for both C++
+    # and Rust.
+    compile_options = self.cwd / "Meta/CMake/compile_options.cmake"
+    compile_options.write_text(
+        compile_options.read_text()
+        .replace("-march=x86-64-v2", "-march=x86-64")
+        .replace("-Ctarget-cpu=x86-64-v2", "-Ctarget-cpu=x86-64")
+    )
+
     self.do(
         "cmake",
         "--preset",
@@ -188,7 +199,7 @@ file(WRITE "${CURRENT_PACKAGES_DIR}/share/gn/version.txt" "system")
         "-DCMAKE_INSTALL_DATADIR=share",
         "-DLADYBIRD_BUILD_QT_UI=ON",
         "-DLADYBIRD_PACKAGE_INSTALL_PREFIX=/usr/lib/sde",
-        "-DENABLE_CI_BASELINE_CPU=ON",
+        "-DLADYBIRD_BASELINE_CPU_TARGET=ON",
         "-DENABLE_CLANG_PLUGINS=OFF",
         "-DENABLE_INSTALL_FREEDESKTOP_FILES=OFF",
         "-DENABLE_INSTALL_HEADERS=OFF",
