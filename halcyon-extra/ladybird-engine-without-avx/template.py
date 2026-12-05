@@ -1,6 +1,6 @@
 pkgname = "ladybird-engine-without-avx"
 pkgver = "0.1.0_git20261202"
-pkgrel = 0
+pkgrel = 1
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",
@@ -67,7 +67,7 @@ makedepends = [
     "zlib-ng-compat-devel",
 ]
 depends = ["fonts-liberation"]
-provides = ["ladybird-engine=0.1.0_git20261202-r2"]
+provides = ["ladybird-engine=0.1.0_git20261202-r3"]
 # This package is the compatibility build for pre-AVX x86-64 machines. It
 # replaces the optimized engine at the same installed paths.
 replaces = ["ladybird-engine", "ladybird-sde<0.1.0_git20261202-r0"]

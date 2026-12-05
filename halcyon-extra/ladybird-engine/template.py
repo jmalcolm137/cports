@@ -1,6 +1,6 @@
 pkgname = "ladybird-engine"
 pkgver = "0.1.0_git20261202"
-pkgrel = 2
+pkgrel = 3
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",

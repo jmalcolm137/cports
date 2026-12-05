@@ -18,6 +18,16 @@ for argument in "$@"; do
 done
 
 if [ -n "$frame_directory" ]; then
+    # libpulse looks for its socket under XDG_RUNTIME_DIR. Point it at the
+    # session's real Pulse/PipeWire socket before switching to the per-browser
+    # runtime directory, otherwise the engine cannot discover the audio daemon
+    # that the sandboxed AudioServer is brokered to.
+    if [ -z "${PULSE_SERVER:-}" ]; then
+        session_runtime_dir=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+        if [ -S "$session_runtime_dir/pulse/native" ]; then
+            export PULSE_SERVER="unix:$session_runtime_dir/pulse/native"
+        fi
+    fi
     export XDG_RUNTIME_DIR="$frame_directory"
 fi
 
