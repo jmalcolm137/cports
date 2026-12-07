@@ -1,0 +1,12 @@
+--- a/build.zig
++++ b/build.zig
+@@ -1141,6 +1141,9 @@
+     // an explicit path to libc++.
+     exe.allow_so_scripts = true;
+     exe.root_module.addObjectFile(.{ .cwd_relative = path_unpadded });
++    if (std.fs.path.dirname(path_unpadded)) |lib_dir| {
++        exe.root_module.addLibraryPath(.{ .cwd_relative = lib_dir });
++    }
+ 
+     // TODO a way to integrate with system c++ include files here
+     // c++ -E -Wp,-v -xc++ /dev/null
