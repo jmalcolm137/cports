@@ -1,5 +1,5 @@
 pkgname = "linux-halcyon-bcachefs-bin"
-pkgver = "1.39.7.7.3.1"
+pkgver = "1.39.7.7.3.7"
 _bcachefsver = ".".join(pkgver.split(".")[0:3])
 _kernver = pkgver[len(_bcachefsver) + 1 :]
 pkgrel = 0
