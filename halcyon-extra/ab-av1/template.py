@@ -1,5 +1,5 @@
 pkgname = "ab-av1"
-pkgver = "0.11.7"
+pkgver = "0.12.0"
 pkgrel = 0
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable", "pkgconf"]
@@ -9,7 +9,7 @@ pkgdesc = "AV1 encoding with fast VMAF sampling"
 license = "MIT"
 url = "https://github.com/alexheretic/ab-av1"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "7c464cec24a40889ebb73ae22c86ff169678cd13f6e3e89293725043daf5b2d2"
+sha256 = "2117ebd7091f6d22423bbfbf24bfffa53178babc24ae984174ae20014bd8bf7e"
 # generates completions with the target binary
 options = ["!cross"]
 
