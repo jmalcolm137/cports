@@ -1,5 +1,5 @@
 pkgname = "hax"
-pkgver = "0.6.1"
+pkgver = "0.7.0"
 pkgrel = 0
 build_style = "meson"
 hostmakedepends = ["meson", "pkgconf"]
@@ -10,7 +10,7 @@ pkgdesc = "Minimalist terminal-native coding agent"
 license = "MIT"
 url = "https://github.com/OleksandrChekhovskyi/hax"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "de63efaadb9b71879b9a084a9e8aa863eb98e893b83c0a4ab8a465f97c8594e6"
+sha256 = "46c40ee15ab7ce6e6ff08d3b0e61ac858cf7b0af91c9167d5e79897e7bc92d2e"
 
 
 def post_install(self):
