@@ -1,7 +1,7 @@
 pkgname = "ffmpeg"
-pkgver = "9.1"
-# higher than main so the vmaf-enabled variant takes precedence
-pkgrel = 0
+# Chimera's ffmpeg package with VMAF support added.
+pkgver = "8.1.3"
+pkgrel = 5
 build_style = "configure"
 configure_args = [
     "--prefix=/usr",
@@ -14,8 +14,12 @@ configure_args = [
     # features
     "--disable-alsa",
     "--disable-indev=oss",
+    "--disable-libcelt",
+    "--disable-libopencore_amrnb",
+    "--disable-libopencore_amrwb",
     "--disable-libspeex",
     "--disable-outdev=oss",
+    "--disable-sndio",
     "--enable-ladspa",
     "--enable-lcms2",
     "--enable-libaom",
@@ -44,6 +48,7 @@ configure_args = [
     "--enable-librsvg",
     "--enable-librtmp",
     "--enable-librubberband",
+    "--enable-libshaderc",
     "--enable-libsoxr",
     "--enable-libsvtav1",
     "--enable-libtheora",
@@ -62,6 +67,9 @@ configure_args = [
     "--enable-lv2",
     "--enable-opencl",
     "--enable-openssl",
+    "--enable-runtime-cpudetect",
+    "--enable-vaapi",
+    "--enable-vdpau",
     "--enable-vapoursynth",
     "--enable-vulkan",
 ]
@@ -99,6 +107,7 @@ makedepends = [
     "librsvg-devel",
     "libtheora-devel",
     "libva-devel",
+    "libvdpau-devel",
     "libvidstab-devel",
     "libvorbis-devel",
     "libvpx-devel",
@@ -138,7 +147,7 @@ pkgdesc = "Decoding, encoding and streaming software"
 license = "GPL-3.0-or-later"
 url = "https://ffmpeg.org"
 source = f"{url}/releases/ffmpeg-{pkgver}.tar.xz"
-sha256 = "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433"
+sha256 = "7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3"
 # some conf checks like for some pthread functions don't detect interfaces
 # without it
 tool_flags = {
