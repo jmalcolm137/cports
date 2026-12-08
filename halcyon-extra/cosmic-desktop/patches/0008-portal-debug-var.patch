@@ -1,0 +1,12 @@
+diff -ruN a/justfile b/justfile
+--- a/justfile	2026-12-01 00:00:00.000000000 -0700
++++ b/justfile	2026-12-01 00:00:00.000000000 -0700
+@@ -31,7 +31,7 @@
+     {{ make }} -C cosmic-wallpapers all
+     {{ make }} -C cosmic-workspaces-epoch all
+     {{ just }} pop-launcher/build-release
+-    cd xdg-desktop-portal-cosmic && {{ just }} debug=0
++    cd xdg-desktop-portal-cosmic && {{ just }}
+ 
+ install rootdir="" prefix="/usr/local": build
+     {{ just }} rootdir={{rootdir}} prefix={{prefix}} cosmic-applets/install

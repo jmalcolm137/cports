@@ -19,7 +19,7 @@ diff -ruN a/cosmic-comp/Cargo.toml b/cosmic-comp/Cargo.toml
  debug = ["egui", "egui_plot", "smithay-egui", "anyhow/backtrace"]
 -default = ["systemd"]
 +default = ["logind"]
- logind = ["logind-zbus"]
+ logind = ["cosmic-login1-zbus"]
  systemd = ["libsystemd", "logind", "tracing-journald"]
  profile-with-tracy = ["profiling/profile-with-tracy", "tracy-client/default"]
 diff -ruN a/cosmic-greeter/Cargo.toml b/cosmic-greeter/Cargo.toml
@@ -30,9 +30,9 @@ diff -ruN a/cosmic-greeter/Cargo.toml b/cosmic-greeter/Cargo.toml
  
  [features]
 -default = ["logind", "networkmanager", "upower", "systemd"]
--logind = ["logind-zbus", "systemd"]
+-logind = ["cosmic-login1-zbus", "systemd"]
 +default = ["logind", "networkmanager", "upower"]
-+logind = ["logind-zbus"]
++logind = ["cosmic-login1-zbus"]
  systemd = ["tracing-journald"]
  networkmanager = ["cosmic-dbus-networkmanager"]
  upower = ["upower_dbus"]
@@ -102,7 +102,7 @@ diff -ruN a/cosmic-session/Cargo.toml b/cosmic-session/Cargo.toml
 @@ -47,5 +47,5 @@
  [features]
  systemd = ["dep:zbus_systemd", "dep:tracing-journald"]
- logind = ["dep:logind-zbus"]
+ logind = ["dep:cosmic-login1-zbus"]
 -default = ["logind", "systemd"]
 +default = ["logind", "autostart"]
  autostart = ["dep:shell-words", "dep:dirs", "dep:freedesktop-desktop-entry"]
@@ -139,7 +139,7 @@ diff -ruN a/cosmic-session/data/start-cosmic b/cosmic-session/data/start-cosmic
 -if command -v systemctl >/dev/null; then
 -    # Import some variables that we explicitly want to have available
 -    # in the user session.
--    systemctl --user import-environment XDG_SESSION_TYPE XDG_CURRENT_DESKTOP DCONF_PROFILE SSH_AUTH_SOCK
+-    systemctl --user import-environment XDG_SESSION_TYPE XDG_CURRENT_DESKTOP DCONF_PROFILE ${SSH_AUTH_SOCK:+SSH_AUTH_SOCK}
 -
 -    # For environment variables already imported into the user's
 -    # session, if the value imported differs from the value in this
@@ -339,11 +339,19 @@ diff -ruN a/cosmic-store/Cargo.toml b/cosmic-store/Cargo.toml
  #todo : add a11y back to default
  default = [
      "dbus-config",
--    "desktop-systemd-scope",
+-    "desktop-systemd",
 +    "desktop",
      "flatpak",
      "logind",
      "notify",
+@@ -84,7 +84,7 @@
+ dbus = ["dep:zbus"]
+ dbus-config = ["dbus", "libcosmic/dbus-config"]
+-desktop = ["dep:cosmic-launch", "dep:freedesktop-desktop-entry"]
++desktop = ["dep:cosmic-launch", "dep:freedesktop-desktop-entry", "cosmic-launch/dbus"]
+ desktop-systemd = ["dbus", "desktop", "cosmic-launch/systemd"]
+ flatpak = ["dep:libflatpak", "xdg-portal"]
+ logind = ["dep:cosmic-login1-zbus", "dbus"]
 diff -ruN a/xdg-desktop-portal-cosmic/Cargo.toml b/xdg-desktop-portal-cosmic/Cargo.toml
 --- a/xdg-desktop-portal-cosmic/Cargo.toml	2026-11-11 13:27:43.983447197 -0700
 +++ b/xdg-desktop-portal-cosmic/Cargo.toml	2026-11-11 13:28:12.295060461 -0700
