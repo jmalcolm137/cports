@@ -1,5 +1,5 @@
 pkgname = "antigravity-cli"
-pkgver = "1.5.16"
+pkgver = "1.5.26"
 pkgrel = 0
 archs = ["x86_64", "aarch64"]
 # upstream ships glibc and musl builds; Chimera uses musl
@@ -11,11 +11,11 @@ source = f"{url}/releases/download/{pkgver}/agy_cli_linux_{_arch}_musl.tar.gz"
 match self.profile.arch:
     case "aarch64":
         sha256 = (
-            "79e2477421b1146ff2e45c4540f19715f20bd61550368508b9072157842560e8"
+            "1b8338643aed0d5934cf5dafa431dde86840a7d69bcb8eba61482de05693734c"
         )
     case "x86_64":
         sha256 = (
-            "7edd47e18176d0c2ed2e12c57c3fd674b2823df4a46a0c5bfc7130e72431e122"
+            "a7bf7a613921d3b1b02618f161c2ee577fb450c4af52d35f4fc9048bbcc9b1c8"
         )
     case _:
         broken = f"not packaged for {self.profile.arch}"
