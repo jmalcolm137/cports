@@ -1,5 +1,5 @@
 pkgname = "libghostty-vt"
-pkgver = "1.0.0"
+pkgver = "1.0.2"
 pkgrel = 0
 hostmakedepends = ["pkgconf", "zig"]
 pkgdesc = "Portable C library for terminal emulation"
@@ -17,8 +17,8 @@ source = [
 ]
 source_paths = [".", "deps-cache"]
 sha256 = [
-    "4a6ef758be721923e1969e7b81b443dcc92d8dd3fb5a39600c03a8817a753676",
-    "4d5ea5e448e4c7ea8fb55ccbaa8668f2a97d44f438cee831e2b7ecd162d85c29",
+    "1dcafa8a3357f3a6bbf4f2696e61de611400c5469518716793dfffd35f008b3e",
+    "c56156dbea82fdf71f13bf0d704cdf4393b6a04208d7f9691e0d7f60c7f9ca4d",
 ]
 # the git checkout does not build the library; the release tarballs do
 options = ["!cross"]

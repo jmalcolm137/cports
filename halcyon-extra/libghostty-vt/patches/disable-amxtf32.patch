@@ -1,0 +1,25 @@
+--- a/pkg/simdutf/build.zig
++++ b/pkg/simdutf/build.zig
+@@ -40,6 +40,9 @@
+     defer flags.deinit(b.allocator);
+     // Only linked statically into libghostty-vt and the app: export nothing.
+     try flags.append(b.allocator, "-fvisibility=hidden");
++    // Zig 0.17.1's bundled AMX-TF32 header references a builtin removed from
++    // LLVM 23; the library does not use AMX-TF32, so skip that header.
++    try flags.append(b.allocator, "-D__AMX_TF32INTRIN_H");
+ 
+     // Fixes linker issues for release builds missing ubsanitizer symbols
+     try flags.appendSlice(b.allocator, &.{
+--- a/pkg/highway/build.zig
++++ b/pkg/highway/build.zig
+@@ -58,6 +58,10 @@
+         // Only linked statically into libghostty-vt and the app: export nothing.
+         "-fvisibility=hidden",
+ 
++        // Zig 0.17.1's bundled AMX-TF32 header references a builtin removed
++        // from LLVM 23; skip that header.
++        "-D__AMX_TF32INTRIN_H",
++
+         // Avoid changing binaries based on the current time and date.
+         "-Wno-builtin-macro-redefined",
+         "-D__DATE__=\"redacted\"",
