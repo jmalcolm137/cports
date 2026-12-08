@@ -1,6 +1,6 @@
 pkgname = "opencode"
-pkgver = "2.2.5"
-pkgrel = 2
+pkgver = "2.4.5"
+pkgrel = 0
 archs = ["x86_64"]
 _nodepty_ver = "1.2.0-beta.12"
 _ffirs_commit = "d93e1748d68f5f688e9d57cb8efa8e4007ac29f4"
@@ -15,6 +15,7 @@ hostmakedepends = [
     "nodejs",
     "nodejs-devel",
     "python",
+    "ripgrep",
     "rust",
     "rust-std",
 ]
@@ -39,7 +40,7 @@ source = [
 ]
 source_paths = [".", "node-pty", "ffi-rs"]
 sha256 = [
-    "04621edf6c47c2c7a36982ef39914d482c16977708fbd7b779f49f928bdc4fba",
+    "053bcf461a4a9e9fdaa61a78e3b184689da1dbf91bded696b6dc29cd4843a20f",
     "45a012e37699bb70c9050cbf2e06e71b0b842de4cda58e938e3de973f6d5a36a",
     "5015ad7c332562ca98ae1a99d816a3428f44e9a26982ed038c6efd5405936e2e",
 ]

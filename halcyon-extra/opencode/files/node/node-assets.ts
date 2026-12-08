@@ -44,6 +44,7 @@ export async function collectNodeAssets(target: NodeTarget) {
       source: path.resolve(dir, "../ui/src/assets/audio", path.basename(key)),
     })),
     ...(opencodePty && target.opencodePtyAsset ? [{ key: target.opencodePtyAsset, source: opencodePty.source }] : []),
+    { key: target.ripgrepAsset, source: "/usr/bin/rg" },
     ...(await collectFiles(ptyRoot))
       .filter((relative) => !relative.endsWith(".map") && !relative.endsWith(".pdb"))
       .map((relative) => ({

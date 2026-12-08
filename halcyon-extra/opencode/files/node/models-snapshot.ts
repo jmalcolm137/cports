@@ -62,3 +62,9 @@ export function modelsSnapshotPlugin(text: string): BunPlugin {
     },
   }
 }
+
+// Node build: the Vite plugin returns this module text for bundled.ts. The
+// runtime accepts a raw snapshot string and decodes it on first use.
+export function compiledModelsSnapshotModule(text: string) {
+  return `export const bundled = ${JSON.stringify(text)}\n`
+}

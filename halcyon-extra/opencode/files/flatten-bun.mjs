@@ -71,9 +71,9 @@ rootPkg.devDependencies = {
     ? {
         "@ff-labs/fff-bin-linux-x64-musl": "0.10.5",
         "@opentui/core-linux-x64-musl": catalog["@opentui/core"] ?? "0.8.0",
-        "@opencode/pty-linux-x64-musl": "0.4.0",
+        "@opencode/pty-linux-x64-musl": "0.6.0",
         "@parcel/watcher-linux-x64-musl": "2.5.1",
-        "@yuuang/ffi-rs-linux-x64-musl": "1.3.2",
+        "@yuuang/ffi-rs-linux-x64-musl": "1.3.7",
       }
     : {}),
 }
