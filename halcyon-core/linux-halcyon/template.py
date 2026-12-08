@@ -2,13 +2,19 @@
 # hardware support. Keep the base version and patches in sync with linux-stable.
 pkgname = "linux-halcyon"
 pkgver = "7.3.7"
-pkgrel = 0
+pkgrel = 1
 archs = ["x86_64"]
 build_style = "linux_kernel"
 configure_args = ["FLAVOR=generic", f"RELEASE={pkgrel}"]
 make_dir = "build"
 make_install_env = {"ZSTD_CLEVEL": "9"}
-hostmakedepends = ["base-kernel-devel"]
+hostmakedepends = [
+    "base-kernel-devel",
+    "rust",
+    "rust-bindgen",
+    "rust-src",
+    "rust-std",
+]
 depends = ["base-kernel", "util-linux-mkfs", "util-linux-mount"]
 provides = ["linux"]
 replaces = ["linux-stable"]
