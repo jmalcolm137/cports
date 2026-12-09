@@ -2,10 +2,11 @@
 # hardware support. Keep the base version and patches in sync with linux-stable.
 pkgname = "linux-halcyon"
 pkgver = "7.3.7"
-pkgrel = 1
+pkgrel = 2
 archs = ["x86_64"]
 build_style = "linux_kernel"
-configure_args = ["FLAVOR=generic", f"RELEASE={pkgrel}"]
+# Halcyon flavor: uname and /proc/version report e.g. 7.3.7-2-halcyon.
+configure_args = ["FLAVOR=halcyon", f"RELEASE={pkgrel}"]
 make_dir = "build"
 make_install_env = {"ZSTD_CLEVEL": "9"}
 hostmakedepends = [
