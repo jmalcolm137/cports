@@ -1,7 +1,7 @@
 pkgname = "xlib-wayland"
 pkgver = "0.1.0"
-pkgrel = 0
-_commit = "bf07693e94479200e1cf93cdb7cbcc844aae281f"
+pkgrel = 1
+_commit = "031e85a9d2ec797f9c7e82be4b4a2a4c7a2d4581"
 build_style = "meson"
 configure_args = ["-Dtests=false", "-Dtools=false"]
 hostmakedepends = [
@@ -49,7 +49,7 @@ pkgdesc = "Wayland-native, ABI-compatible implementation of Xlib"
 license = "MIT"
 url = "https://github.com/jmalcolm137/xlib-wayland"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "880ebc340b0e49ffd3fa184c235fda0997ea6852a69c6147d18922aeef190998"
+sha256 = "d1b0f641eb9b99c46fa7f515fea160c7b31c2c0784ccf34a922e69e18179c127"
 # strcasestr() and friends are only declared by musl with _GNU_SOURCE
 tool_flags = {"CFLAGS": ["-D_GNU_SOURCE"]}
 # The replaced Xorg packages stay installed and keep providing the sonames, so
