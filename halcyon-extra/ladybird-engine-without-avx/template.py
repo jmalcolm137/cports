@@ -1,5 +1,5 @@
 pkgname = "ladybird-engine-without-avx"
-pkgver = "0.1.0_git20261204"
+pkgver = "0.1.0_git20261210"
 pkgrel = 0
 archs = ["x86_64"]
 hostmakedepends = [
@@ -67,16 +67,16 @@ makedepends = [
     "zlib-ng-compat-devel",
 ]
 depends = ["fonts-liberation"]
-provides = ["ladybird-engine=0.1.0_git20261204-r0"]
+provides = ["ladybird-engine=0.1.0_git20261210-r0"]
 # This package is the compatibility build for pre-AVX x86-64 machines. It
 # replaces the optimized engine at the same installed paths.
 replaces = ["ladybird-engine", "ladybird-sde<0.1.0_git20261202-r0"]
 pkgdesc = "Ladybird web browser engine without AVX for older x86-64 CPUs"
 license = "BSD-2-Clause"
 url = "https://github.com/jmalcolm137/ladybird-sde"
-_commit = "3660f9a6170fb942b3d6bebd3d56829899c80c24"
+_commit = "78841a2b516423db7e82ef329108fc12fc82a117"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "4c70b612319b31c59e25c960ac271a1cc00a2b5546b3667a9208e345ef0a6396"
+sha256 = "097c002897dbf702667a177af6b3c8dbd3667baae0dbfdbee9023441de53acea"
 # These are private, bundled copies and must not provide the system sonames.
 skip_providers = ["usr/lib/sde/lib/ladybird/*"]
 # vcpkg and the SDE framework make cross builds impractical.
