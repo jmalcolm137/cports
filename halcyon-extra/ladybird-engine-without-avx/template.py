@@ -1,6 +1,6 @@
 pkgname = "ladybird-engine-without-avx"
 pkgver = "0.1.0_git20261210"
-pkgrel = 0
+pkgrel = 1
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",
@@ -94,6 +94,9 @@ def _env(self, offline=False):
         "CFLAGS": "-march=x86-64",
         "CXXFLAGS": "-march=x86-64",
         "LDFLAGS": "",
+        # CMake passes this to cargo per target, but a cargo invocation that
+        # bypasses that (or an environment flag) must not undo it.
+        "RUSTFLAGS": "-Ctarget-cpu=x86-64",
     }
     if offline:
         renv["CARGO_NET_OFFLINE"] = "true"
@@ -178,6 +181,10 @@ file(WRITE "${CURRENT_PACKAGES_DIR}/share/gn/version.txt" "system")
         compile_options.read_text()
         .replace("-march=x86-64-v2", "-march=x86-64")
         .replace("-Ctarget-cpu=x86-64-v2", "-Ctarget-cpu=x86-64")
+        # Also catch the native branch: a distribution build of this package
+        # must never depend on the machine that happened to build it.
+        .replace("-march=native", "-march=x86-64")
+        .replace("-Ctarget-cpu=native", "-Ctarget-cpu=x86-64")
     )
 
     self.do(
