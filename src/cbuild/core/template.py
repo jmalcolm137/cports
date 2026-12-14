@@ -1017,7 +1017,15 @@ class Template(Package):
         for spb, spf, spa in self.used_subpackages:
             # construct the name, spb can only be None for alternatives
             if spb:
-                spn = f"{self.pkgname}-{spb}"
+                # Halcyon keeps the historical full subpackage names
+                # (serenity-desktop, serenity-lagom-devel) instead of upstream's
+                # parent-prefixed suffixes. A name that starts with the parent's
+                # family prefix is already complete.
+                family = f"{self.pkgname.split('-')[0]}-"
+                if spb.startswith(family):
+                    spn = spb
+                else:
+                    spn = f"{self.pkgname}-{spb}"
             else:
                 spn = self.pkgname
             # construct the alternative name

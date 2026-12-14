@@ -604,7 +604,7 @@ def install(self):
     )
 
 
-@subpackage("serenity-lagom-devel")
+@split("serenity-lagom-devel")
 def _(self):
     self.subdesc = "development files and framework sources"
     self.depends += [self.parent]
@@ -622,14 +622,14 @@ def _(self):
     return ["usr/lib/sde/framework"]
 
 
-@subpackage("serenity-desktop-doc")
+@split("serenity-desktop-doc")
 def _(self):
     self.subdesc = "desktop licenses"
     self.install_if = ["base-doc", self.with_pkgver("serenity-desktop")]
     return ["usr/share/licenses/serenity-desktop"]
 
 
-@subpackage("serenity-desktop")
+@split("serenity-desktop")
 def _(self):
     self.subdesc = "SerenityOS desktop environment on Wayland"
     self.options += ["etcfiles"]
@@ -688,7 +688,7 @@ def _(self):
     ]
 
 
-@subpackage("serenity-desktop-man")
+@split("serenity-desktop-man")
 def _(self):
     self.subdesc = "manual pages"
     # The manuals are framework payload; keep one copy and let this package
@@ -699,7 +699,7 @@ def _(self):
     return []
 
 
-@subpackage("serenity-apps")
+@split("serenity-apps")
 def _(self):
     self.subdesc = "SerenityOS applications"
     self.depends = [self.with_pkgver("serenity-lagom")]

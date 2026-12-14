@@ -1,0 +1,9 @@
+pkgname = "chimera-repo-halcyon-core"
+pkgver = "0.1.0"
+pkgrel = 0
+archs = ["x86_64"]
+build_style = "meta"
+depends = ["apk-tools", "chimera-repo-main", "halcyon-repo-core"]
+pkgdesc = "Halcyon core repository category"
+license = "custom:meta"
+url = "https://halcyon-linux.org"

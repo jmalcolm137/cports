@@ -1,0 +1,9 @@
+pkgname = "chimera-repo-halcyon-extra"
+pkgver = "0.1.0"
+pkgrel = 0
+archs = ["x86_64"]
+build_style = "meta"
+depends = ["chimera-repo-halcyon-core", "chimera-repo-main", "chimera-repo-user", "halcyon-repo-extra"]
+pkgdesc = "Halcyon extra repository category"
+license = "custom:meta"
+url = "https://halcyon-linux.org"
