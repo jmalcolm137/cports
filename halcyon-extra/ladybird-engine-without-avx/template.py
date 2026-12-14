@@ -1,6 +1,6 @@
 pkgname = "ladybird-engine-without-avx"
 pkgver = "0.1.0_git20261210"
-pkgrel = 1
+pkgrel = 2
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",
@@ -9,7 +9,6 @@ hostmakedepends = [
     "bash",
     "bison",
     "cargo-auditable",
-    "clang",
     "cmake",
     "curl",
     "findutils",
@@ -18,7 +17,8 @@ hostmakedepends = [
     "gn",
     "gperf",
     "libtool",
-    "lld",
+    "llvm-clang",
+    "llvm-lld",
     "nasm",
     "ninja",
     "patchelf",
@@ -49,7 +49,7 @@ makedepends = [
     "libxml2-devel",
     "linux-headers",
     "mesa-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "qt6-qtbase-devel",
     "qt6-qtbase-private-devel",
     "qt6-qtpositioning-devel",
@@ -74,9 +74,9 @@ replaces = ["ladybird-engine", "ladybird-sde<0.1.0_git20261202-r0"]
 pkgdesc = "Ladybird web browser engine without AVX for older x86-64 CPUs"
 license = "BSD-2-Clause"
 url = "https://github.com/jmalcolm137/ladybird-sde"
-_commit = "78841a2b516423db7e82ef329108fc12fc82a117"
+_commit = "854e8e6add7b52f98ee68b91397408f025386e94"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "097c002897dbf702667a177af6b3c8dbd3667baae0dbfdbee9023441de53acea"
+sha256 = "71e5546e6b9ead50a04fb2ca61f497f18199ca078c40067c110eb020670ebf5e"
 # These are private, bundled copies and must not provide the system sonames.
 skip_providers = ["usr/lib/sde/lib/ladybird/*"]
 # vcpkg and the SDE framework make cross builds impractical.
@@ -174,19 +174,6 @@ file(WRITE "${CURRENT_PACKAGES_DIR}/share/gn/version.txt" "system")
         )
     )
 
-    # This compatibility build must run on the 2009 Core 2 MacBook, which has
-    # SSE4.1 but no AVX and no SSE4.2/POPCNT.
-    compile_options = self.cwd / "Meta/CMake/compile_options.cmake"
-    compile_options.write_text(
-        compile_options.read_text()
-        .replace("-march=x86-64-v2", "-march=x86-64")
-        .replace("-Ctarget-cpu=x86-64-v2", "-Ctarget-cpu=x86-64")
-        # Also catch the native branch: a distribution build of this package
-        # must never depend on the machine that happened to build it.
-        .replace("-march=native", "-march=x86-64")
-        .replace("-Ctarget-cpu=native", "-Ctarget-cpu=x86-64")
-    )
-
     self.do(
         "cmake",
         "--preset",
@@ -205,7 +192,8 @@ file(WRITE "${CURRENT_PACKAGES_DIR}/share/gn/version.txt" "system")
         "-DCMAKE_INSTALL_DATADIR=share",
         "-DLADYBIRD_BUILD_QT_UI=OFF",
         "-DLADYBIRD_PACKAGE_INSTALL_PREFIX=/usr/lib/sde",
-        "-DLADYBIRD_BASELINE_CPU_TARGET=ON",
+        # The 2009 Core 2 MacBook has SSE4.1 but no AVX and no SSE4.2/POPCNT.
+        "-DLADYBIRD_MINIMAL_CPU_TARGET=ON",
         "-DENABLE_CLANG_PLUGINS=OFF",
         "-DENABLE_INSTALL_FREEDESKTOP_FILES=OFF",
         "-DENABLE_INSTALL_HEADERS=OFF",
