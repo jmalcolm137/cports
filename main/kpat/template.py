@@ -1,5 +1,5 @@
 pkgname = "kpat"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -36,4 +36,4 @@ pkgdesc = "KDE solitaire collection"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kpat"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kpat-{pkgver}.tar.xz"
-sha256 = "6f4b69ebde5602d808fe857e989568255be2c3a9b8f36c8adaa959fe529b1a17"
+sha256 = "e19a9fa2e8ddb35b3277725bfaba6c6f4b025f4f6917e3180ece8cc892ce2476"

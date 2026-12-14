@@ -10,7 +10,7 @@ configure_args = [
     "--zlib-compat",
 ]
 configure_env = {}
-hostmakedepends = ["pkgconf"]
+hostmakedepends = ["pkgconf-lite"]
 # we need to explicitly provide higher ver or apk won't upgrade it,
 # even with provider_priority set which is strange but it is how it is
 provides = [f"so:libz.so.1={_cver}.99"]
@@ -29,7 +29,7 @@ if self.profile.cross:
     configure_env["CHOST"] = self.profile.triplet
 
 
-@subpackage("zlib-ng-compat-devel")
+@split("devel")
 def _(self):
     self.renames = [f"zlib-devel={_cver}-r99"]
 

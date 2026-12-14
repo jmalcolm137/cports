@@ -1,6 +1,6 @@
 pkgname = "supertuxkart"
 pkgver = "1.5"
-pkgrel = 3
+pkgrel = 4
 build_style = "cmake"
 hostmakedepends = ["cmake", "ninja", "pkgconf"]
 makedepends = [
@@ -15,7 +15,7 @@ makedepends = [
     "libvorbis-devel",
     "mesa-devel",
     "openal-soft-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "sdl2-compat-devel",
     "shaderc-devel",
     "sqlite-devel",
@@ -41,7 +41,7 @@ def post_install(self):
     self.uninstall("usr/share/supertuxkart/data/po/*.py", glob=True)
 
 
-@subpackage("supertuxkart-data")
+@split("data")
 def _(self):
     self.subdesc = "data files"
     return ["usr/share/supertuxkart"]

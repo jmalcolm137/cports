@@ -1,6 +1,6 @@
 pkgname = "gimp"
-pkgver = "3.2.6"
-pkgrel = 0
+pkgver = "3.2.8"
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Dcheck-update=no",
@@ -52,7 +52,6 @@ makedepends = [
     "libpng-devel",
     "librsvg-devel",
     "libtiff-devel",
-    "libunwind-devel",
     "libwebp-devel",
     "libxcursor-devel",
     "libxmu-devel",
@@ -79,18 +78,18 @@ pkgdesc = "GNU Image Manipulation Program"
 license = "GPL-3.0-only"
 url = "https://www.gimp.org"
 source = f"https://download.gimp.org/pub/gimp/v{pkgver[:3]}/gimp-{pkgver.replace('_', '-').upper()}.tar.xz"
-sha256 = "40b15e90ad0c0c631b76da3c467ea9847fa5c24f37413ac5b492804860a28cd8"
+sha256 = "16a2696cadc9e03a2ef97ccb895e062f654cb2b8211fb57074db85f26646c847"
 # FIXME: it worksish but crashes often/early
 hardening = ["!int"]
 # needs graphical env (gtk3 broken in weston headless)
 options = ["etcfiles", "!cross", "!check"]
 
 
-@subpackage("gimp-libs")
+@split("libs")
 def _(self):
     return self.default_libs()
 
 
-@subpackage("gimp-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

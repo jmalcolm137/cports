@@ -1,6 +1,6 @@
 pkgname = "efl"
 pkgver = "1.29.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Dbuild-tests=false",  # enable if enabling tests
@@ -73,7 +73,7 @@ makedepends = [
     "lz4-devel",
     "mesa-devel",
     "openjpeg-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pipewire-devel",
     "poppler-devel",
     "udev-devel",
@@ -129,7 +129,7 @@ def post_install(self):
     self.uninstall("usr/lib/ecore/system/systemd")
 
 
-@subpackage("efl-ibus")
+@split("ibus")
 def _(self):
     self.subdesc = "IBus support"
     self.install_if = [self.parent, "ibus"]
@@ -137,6 +137,6 @@ def _(self):
     return ["usr/lib/ecore_imf/modules/ibus"]
 
 
-@subpackage("efl-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

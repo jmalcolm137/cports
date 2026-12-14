@@ -1,6 +1,6 @@
 pkgname = "cdparanoia"
 pkgver = "10.2"
-pkgrel = 2
+pkgrel = 3
 build_style = "gnu_configure"
 # messy build system
 make_dir = "."
@@ -17,14 +17,13 @@ tool_flags = {"CFLAGS": ["-Du_int16_t=uint16_t", "-Du_int32_t=uint32_t"]}
 options = ["!check", "!parallel"]
 
 
-@subpackage("cdparanoia-libs")
+@split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libcdparanoia")]
+    self.renames = ["libcdparanoia"]
 
     return self.default_libs()
 
 
-@subpackage("cdparanoia-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

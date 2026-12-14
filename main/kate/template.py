@@ -1,5 +1,5 @@
 pkgname = "kate"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -33,19 +33,20 @@ pkgdesc = "KDE Advanced Text Editor"
 license = "LGPL-2.1-or-later"
 url = "https://apps.kde.org/kate"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kate-{pkgver}.tar.xz"
-sha256 = "6fad08032362300d8de646c6d45f11dac72c9c7c6dfea2261c844a42a17a8652"
+sha256 = "960f769992343107917b85f73513ac3e1701928014532faa50b6085436ec5e0b"
+tool_flags = {"CFLAGS": ["-D_GNU_SOURCE"]}
 hardening = ["vis"]
 # no idea
 options = ["!check"]
 
 
 # for kwrite to not pull in kate
-@subpackage("kate-libs")
+@split("libs")
 def _(self):
     return self.default_libs()
 
 
-@subpackage("kate-kwrite")
+@split("kwrite")
 def _(self):
     self.subdesc = "KWrite"
     self.provides = [self.with_pkgver("kwrite")]

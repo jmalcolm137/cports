@@ -1,5 +1,5 @@
 pkgname = "corectrl"
-pkgver = "1.5.2"
+pkgver = "1.5.3"
 pkgrel = 0
 build_style = "cmake"
 # needs https://github.com/rollbear/trompeloeil
@@ -9,6 +9,7 @@ makedepends = [
     "botan-devel",
     "bzip2-devel",
     "dbus-devel",
+    "fmt-devel",
     "polkit-devel",
     "pugixml-devel",
     "qt6-qt5compat-devel",
@@ -26,6 +27,6 @@ pkgdesc = "Hardware control application"
 license = "GPL-3.0-or-later"
 url = "https://gitlab.com/corectrl/corectrl"
 source = f"{url}/-/archive/v{pkgver}/corectrl-v{pkgver}.tar.gz"
-sha256 = "6eccc6ea82a62e8491ad516a589e12e14d52ad0aaa74166ea74f35bf1c10c38e"
+sha256 = "f50c12a4525c8c7c1dd52624c84c26f9b18739590f34ab5cef03f9d331e707fc"
 # missing checkdepends
 options = ["!check"]

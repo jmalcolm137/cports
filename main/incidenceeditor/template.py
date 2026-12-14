@@ -1,5 +1,5 @@
 pkgname = "incidenceeditor"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_args = ["-E", "akonadi-sqlite-.*"]
@@ -18,7 +18,6 @@ makedepends = [
     "calendarsupport-devel",
     "eventviews-devel",
     "kcalendarcore-devel",
-    "kcalutils-devel",
     "kcodecs-devel",
     "kdiagram-devel",
     "kguiaddons-devel",
@@ -42,17 +41,16 @@ url = "https://invent.kde.org/pim/incidenceeditor"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/incidenceeditor-{pkgver}.tar.xz"
 )
-sha256 = "72dda66668811e612dd3b63b047130e4ac242d98f3c8262a7b810f13c5612c78"
+sha256 = "c4ab364638fca8d239943ed446928002e1cbf33a87022b9fc296aa7db39e5ed4"
 
 
-@subpackage("incidenceeditor-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "akonadi-mime-devel",
         "calendarsupport-devel",
         "eventviews-devel",
         "kcalendarcore-devel",
-        "kcalutils-devel",
         "kmime-devel",
     ]
     return self.default_devel()

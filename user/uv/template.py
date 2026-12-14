@@ -1,5 +1,5 @@
 pkgname = "uv"
-pkgver = "0.13.7"
+pkgver = "0.13.10"
 pkgrel = 0
 build_style = "python_pep517"
 hostmakedepends = [
@@ -18,7 +18,7 @@ pkgdesc = "Python package installer"
 license = "Apache-2.0 OR MIT"
 url = "https://github.com/astral-sh/uv"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "c742acebb931cae69d88c68274d00ba21ae5669ea9fdfaba00c33cf9f86f2727"
+sha256 = "70ca6903100629c77f0539ed2944dcada30d05448eee8bae51a2b28c36b02ca9"
 # too many of them need net
 # completions with host bin
 options = ["!check", "!cross"]

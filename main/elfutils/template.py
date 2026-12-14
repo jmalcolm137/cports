@@ -1,5 +1,5 @@
 pkgname = "elfutils"
-pkgver = "0.193"
+pkgver = "0.197"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -43,7 +43,7 @@ url = "https://sourceware.org/elfutils"
 source = (
     f"https://sourceware.org/elfutils/ftp/{pkgver}/elfutils-{pkgver}.tar.bz2"
 )
-sha256 = "7857f44b624f4d8d421df851aaae7b1402cfe6bcdd2d8049f15fc07d3dde7635"
+sha256 = "1fdf525f22dcf796d99a99ba3ea00a1f7b1ae5421bc62e8443a708920b99b904"
 tool_flags = {
     "CFLAGS": ["-D_GNU_SOURCE", "-Wno-unaligned-access"],
     "LDFLAGS": ["-Wl,-z,stack-size=2097152"],
@@ -62,11 +62,10 @@ def post_install(self):
     self.rename("usr/bin/eu-eustack", "eu-stack")
 
 
-@subpackage("elfutils-debuginfod")
+@split("debuginfod")
 def _(self):
     self.subdesc = "debuginfod"
-    # transitional
-    self.provides = [self.with_pkgver("debuginfod")]
+    self.renames = ["debuginfod"]
 
     return [
         "usr/bin/debuginfod*",
@@ -74,11 +73,10 @@ def _(self):
     ]
 
 
-@subpackage("elfutils-debuginfod-libs")
+@split("debuginfod-libs")
 def _(self):
     self.subdesc = "debuginfod library"
-    # transitional
-    self.provides = [self.with_pkgver("debuginfod-libs")]
+    self.renames = ["debuginfod-libs"]
     self.options = ["etcfiles"]
 
     return [
@@ -88,14 +86,14 @@ def _(self):
     ]
 
 
-@subpackage("elfutils-libs")
+@split("libs")
 def _(self):
     # since the resolved (after symlinks) filename of the .so is without
     # a suffix, the automatic virtual version would be 0, which would
     # prevent upgrades from elftoolchain (which had 1)
     pv = pkgver[2:]
+    self.renames = ["libelf"]
     self.provides = [
-        self.with_pkgver("libelf"),  # transitional
         f"so:libasm.so.1={pv}",  # allow for upgrade
         f"so:libdw.so.1={pv}",
         f"so:libelf.so.1={pv}",
@@ -104,7 +102,7 @@ def _(self):
     return self.default_libs(extra=[f"usr/lib/*-{pkgver}.so"])
 
 
-@subpackage("elfutils-devel")
+@split("devel")
 def _(self):
     # transitional
     self.provides = [self.with_pkgver("elftoolchain-devel")]

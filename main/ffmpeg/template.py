@@ -1,6 +1,6 @@
 pkgname = "ffmpeg"
 pkgver = "8.1.3"
-pkgrel = 4
+pkgrel = 5
 build_style = "configure"
 configure_args = [
     "--prefix=/usr",
@@ -118,7 +118,7 @@ makedepends = [
     "lilv-devel",
     "ocl-icd-devel",
     "openjpeg-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "opus-devel",
     "pipewire-jack-devel",
     "rav1e-devel",
@@ -198,7 +198,7 @@ def init_configure(self):
 
 
 def _genlib(lname, ldesc):
-    @subpackage(f"ffmpeg-{lname}-libs")
+    @split(f"{lname}-libs")
     def _(self):
         self.pkgdesc = f"FFmpeg {ldesc} library"
         self.renames = [f"lib{lname}"]
@@ -217,7 +217,7 @@ for _lname, _ldesc in [
     _genlib(_lname, _ldesc)
 
 
-@subpackage("ffmpeg-devel")
+@split("devel")
 def _(self):
     return self.default_devel(
         extra=[
@@ -226,7 +226,7 @@ def _(self):
     )
 
 
-@subpackage("ffmpeg-ffplay")
+@split("ffplay")
 def _(self):
     self.pkgdesc = "Simple video player using FFmpeg and SDL"
     self.renames = ["ffplay"]

@@ -1,5 +1,5 @@
 pkgname = "llvm-bootstrap"
-pkgver = "22.1.8"
+pkgver = "23.1.7"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -58,7 +58,7 @@ subdesc = "bootstrap"
 license = "Apache-2.0 WITH LLVM-exception AND NCSA"
 url = "https://llvm.org"
 source = f"https://github.com/llvm/llvm-project/releases/download/llvmorg-{pkgver}/llvm-project-{pkgver}.src.tar.xz"
-sha256 = "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888"
+sha256 = "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
 debug_level = 0
 tool_flags = {
     "CFLAGS": ["-fPIC"],

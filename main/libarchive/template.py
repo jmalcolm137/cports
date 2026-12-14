@@ -1,6 +1,6 @@
 pkgname = "libarchive"
-pkgver = "3.8.10"
-pkgrel = 0
+pkgver = "3.8.11"
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-acl",
@@ -25,13 +25,13 @@ pkgdesc = "Library to read/write several different streaming archive formats"
 license = "BSD-2-Clause"
 url = "https://www.libarchive.org"
 source = f"https://github.com/libarchive/libarchive/releases/download/v{pkgver}/libarchive-{pkgver}.tar.gz"
-sha256 = "a1bffbe5152cfe869751179e7b16648c87c461cb8c46eee75062efbe164cc57c"
+sha256 = "900fe9fc7237c2b04f090f3c3648de8fe597525771f5035016537ce2d667d12b"
 # encoding failures on musl; harmless
 options = ["bootstrap", "!check"]
 
 if self.stage > 0:
     configure_args += ["--with-openssl", "--with-zstd"]
-    makedepends += ["openssl3-devel", "zstd-devel"]
+    makedepends += ["openssl4-devel", "zstd-devel"]
 else:
     configure_args += ["--without-openssl", "--without-zstd"]
 
@@ -50,14 +50,14 @@ def post_install(self):
     self.rename("usr/share/man/man5/mtree.5", "libarchive-mtree.5")
 
 
-@subpackage("libarchive-progs")
+@split("progs")
 def _(self):
     self.renames = ["bsdtar"]
 
     return self.default_progs(man="15")
 
 
-@subpackage("libarchive-devel")
+@split("devel")
 def _(self):
     self.depends += makedepends
 

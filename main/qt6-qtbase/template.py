@@ -1,7 +1,7 @@
 # rebuild qt6-qtbase-private-devel consumers on upgrades
 pkgname = "qt6-qtbase"
-pkgver = "6.12.0"
-pkgrel = 1
+pkgver = "6.12.1"
+pkgrel = 2
 build_style = "cmake"
 configure_args = [
     "-DBUILD_WITH_PCH=OFF",
@@ -55,7 +55,9 @@ makedepends = [
     "linux-headers",
     "mesa-gbm-devel",
     "mtdev-devel",
+    "openssl4-devel",
     "pcre2-devel",
+    "postgresql16-client-devel",
     "sqlite-devel",
     "tslib-devel",
     "vulkan-headers",
@@ -77,7 +79,7 @@ license = (
 )
 url = "https://www.qt.io"
 source = f"https://download.qt.io/official_releases/qt/{pkgver[:-2]}/{pkgver}/submodules/qtbase-everywhere-src-{pkgver}.tar.xz"
-sha256 = "a951bd163c7b80fc6b8c88d7668fb56abf91c152373e13c10666763238131307"
+sha256 = "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53"
 tool_flags = {"LDFLAGS": ["-Wl,-z,stack-size=0x200000"]}
 # FIXME
 hardening = ["!int"]
@@ -188,6 +190,7 @@ def init_check(self):
 
 
 def post_install(self):
+    self.install_license("LICENSES/Qt-GPL-exception-1.0.txt")
     # remove installed checks files (because of "-DQT_BUILD_TESTS=ON")
     self.uninstall("usr/tests")
     self.uninstall("usr/lib/qt6/tests")
@@ -216,7 +219,7 @@ def post_install(self):
         self.install_link(f"usr/lib/qt6/bin/{nsname}", f.name)
 
 
-@subpackage("qt6-qtbase-gui")
+@split("gui")
 def _(self):
     self.depends += ["hicolor-icon-theme"]
     self.subdesc = "GUI"
@@ -239,7 +242,7 @@ def _(self):
 
 
 def _libpkg(name, libname, desc, extra=None):
-    @subpackage(f"qt6-qtbase-{name}")
+    @split(name)
     def _(self):
         self.subdesc = desc
 
@@ -286,7 +289,7 @@ for _sp in [
     _libpkg(*_sp)
 
 
-@subpackage("qt6-qtbase-devel-static")
+@split("devel-static")
 def _(self):
     self.depends = []
     self.install_if = []
@@ -294,7 +297,7 @@ def _(self):
     return ["usr/lib/*.a"]
 
 
-@subpackage("qt6-qtbase-private-devel")
+@split("private-devel")
 def _(self):
     self.subdesc = "private development files"
     self.depends += [self.with_pkgver("qt6-qtbase-devel")]
@@ -308,7 +311,7 @@ def _(self):
     ]
 
 
-@subpackage("qt6-qtbase-devel")
+@split("devel")
 def _(self):
     self.depends += [
         self.parent,
@@ -334,7 +337,7 @@ def _(self):
     )
 
 
-@subpackage("qt6-qtbase-translations-none")
+@split("translations-none")
 def _(self):
     self.subdesc = "no translations"
     self.provides = ["qt6-qttranslations=0"]

@@ -1,5 +1,5 @@
 pkgname = "libksane"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DBUILD_WITH_QT6=ON"]
@@ -23,13 +23,13 @@ pkgdesc = "KDE image scanning library"
 license = "LGPL-2.1-only OR LGPL-3.0-only"
 url = "https://invent.kde.org/graphics/libksane"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libksane-{pkgver}.tar.xz"
-sha256 = "dd990b977a3575f57304f6413f59dd9f67ab202828cf3103dcb5035efe3e7035"
+sha256 = "f90afdee5ea165c73814e8d93c6255c9282eee553f40b7febc423d3decc79fe6"
 hardening = ["vis"]
 # TODO
 options = ["!cross"]
 
 
-@subpackage("libksane-devel")
+@split("devel")
 def _(self):
     self.depends += ["qt6-qtbase-devel"]
     return self.default_devel()

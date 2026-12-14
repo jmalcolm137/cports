@@ -1,5 +1,5 @@
 pkgname = "nss"
-pkgver = "3.132"
+pkgver = "3.135"
 pkgrel = 0
 build_style = "makefile"
 make_build_target = "all"
@@ -16,7 +16,7 @@ pkgdesc = "Mozilla Network Security Services"
 license = "MPL-2.0"
 url = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS"
 source = f"$(MOZILLA_SITE)/security/nss/releases/NSS_{pkgver.replace('.', '_')}_RTM/src/nss-{pkgver}.tar.gz"
-sha256 = "ee9cf4837ba801141a804321c4462ad8f452ff4314275c6d5108a6b05af227ff"
+sha256 = "47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819"
 tool_flags = {"CFLAGS": []}
 env = {
     "LIBRUNPATH": "",
@@ -110,7 +110,7 @@ def install(self):
     )
 
 
-@subpackage("nss-devel")
+@split("devel")
 def _(self):
     self.depends += [self.parent]
     return self.default_devel()

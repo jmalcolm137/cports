@@ -1,6 +1,6 @@
 pkgname = "libgit2"
 pkgver = "1.9.7"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DUSE_SSH=ON",
@@ -19,7 +19,7 @@ makedepends = [
     "heimdal-devel",
     "libssh2-devel",
     "llhttp-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "zlib-ng-compat-devel",
 ]
@@ -39,11 +39,11 @@ def post_install(self):
     self.install_license("COPYING")
 
 
-@subpackage("libgit2-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
 
 
-@subpackage("libgit2-progs")
+@split("progs")
 def _(self):
     return self.default_progs()

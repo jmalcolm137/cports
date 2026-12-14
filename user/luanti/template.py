@@ -1,6 +1,6 @@
 pkgname = "luanti"
 pkgver = "5.17.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DBUILD_SERVER=TRUE",
@@ -35,7 +35,7 @@ makedepends = [
     "mesa-devel",
     "ncurses-devel",
     "openal-soft-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "prometheus-cpp-devel",
     "sdl3-devel",
     "sqlite-devel",
@@ -73,7 +73,7 @@ def post_install(self):
     )
 
 
-@subpackage("luanti-common")
+@split("common")
 def _(self):
     self.subdesc = "common files"
     self.renames = ["minetest-common"]
@@ -81,7 +81,7 @@ def _(self):
     return ["usr/share/luanti/builtin"]
 
 
-@subpackage("luanti-server")
+@split("server")
 def _(self):
     self.subdesc = "server"
     self.depends = [self.with_pkgver("luanti-common")]

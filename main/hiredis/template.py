@@ -1,11 +1,11 @@
 pkgname = "hiredis"
 pkgver = "1.3.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 make_build_args = ["USE_SSL=1"]
 make_install_args = ["USE_SSL=1"]
 hostmakedepends = ["pkgconf"]
-makedepends = ["openssl3-devel"]
+makedepends = ["openssl4-devel"]
 pkgdesc = "Minimalistic C client library for Redis"
 license = "BSD-3-Clause"
 url = "https://github.com/redis/hiredis"
@@ -23,13 +23,13 @@ def post_install(self):
     self.install_license("COPYING")
 
 
-@subpackage("hiredis-ssl")
+@split("ssl")
 def _(self):
     self.subdesc = "hiredis_ssl library"
 
     return ["usr/lib/libhiredis_ssl.so.*"]
 
 
-@subpackage("hiredis-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

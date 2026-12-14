@@ -1,5 +1,5 @@
 pkgname = "libkgapi"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -21,12 +21,12 @@ pkgdesc = "KDE library for accessing Google services"
 license = "LGPL-3.0-only"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libkgapi-{pkgver}.tar.xz"
-sha256 = "091b3b6e37f8ccf5fcbe2dd354db05958f48889f87568fad24815ab85354fe25"
+sha256 = "2b4e348017a3e4e2f5677ac2d604f5bfaa5a917d7d2aabaf99992ea6f995b817"
 # tests all segfault with missing data
 options = ["!check"]
 
 
-@subpackage("libkgapi-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "kcontacts-devel",

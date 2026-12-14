@@ -1,4 +1,4 @@
-from cbuild.core import logger, chroot, paths, scanelf
+from cbuild.core import logger, chroot, paths
 from cbuild.util import flock
 from cbuild.apk import cli, util as autil
 
@@ -24,19 +24,18 @@ def _scan_so(pkg):
     curelf = pkg.rparent.current_elfs
     curso = {}
     subpkg_deps = {}
-    socache = {}
 
     for fp, finfo in curelf.items():
         fp = pathlib.Path(fp)
 
-        soname, needed, pname, static, etype, interp, foreign = finfo
+        soname, needed, opkg, _, _, _, foreign = finfo
 
         if soname:
-            curso[soname] = pname
+            curso[soname] = opkg
         elif ".so" in fp.suffixes:
-            curso[fp.name] = pname
+            curso[fp.name] = opkg
 
-        if pname != pkg.pkgname:
+        if opkg.pkgname != pkg.pkgname:
             continue
 
         if not _match_skipdep(pkg, fp, True):
@@ -46,66 +45,16 @@ def _scan_so(pkg):
             continue
 
         for n in needed:
-            verify_deps[n] = True
+            verify_deps[n] = False
+
+    for dyn in pkg.dynamic_shlibs:
+        verify_deps[dyn] = True
 
     broken = False
     log = logger.get()
 
-    # resolve soname: explicit deps first
-    for didx in range(len(pkg.depends)):
-        dv = pkg.depends[didx]
-        dsv = dv.removeprefix("soname:")
-        # skip whatever does not match
-        if dv == dsv:
-            continue
-        # strip the provider...
-        exc = dsv.find("!")
-        if exc > 0:
-            prov = dsv[exc:]
-            dsv = dsv[0:exc]
-        else:
-            prov = ""
-        # strip version if present
-        dvn, dvv, dvop = autil.split_pkg_name(dsv)
-        if not dvn:
-            # unversioned
-            dvn = dsv
-        # perform resolution...
-        if not dvn.startswith("/"):
-            fdvn = f"/usr/lib/{dvn}"
-        else:
-            fdvn = dvn
-        # look up from cache if necessary
-        if fdvn in socache:
-            soname = socache[fdvn]
-        else:
-            # pathify
-            dvnp = paths.bldroot() / fdvn.removeprefix("/")
-            # see if that exists
-            if not dvnp.exists():
-                log.out(f"  \f[red]SONAME: {dsv} (failed to resolve)")
-                broken = True
-                continue
-            # if so, scan
-            sotup = scanelf.scan_one(dvnp)
-            if not sotup:
-                log.out(f"  \f[red]SONAME: {dsv} (failed to scan)")
-                broken = True
-                continue
-            # extract soname only
-            soname = sotup[7]
-            socache[fdvn] = soname
-        # resolved
-        log.out_plain(
-            f"  \f[cyan]SONAME: \f[orange]{soname}\f[] <= \f[green]{dsv}\f[] (\f[orange]resolved\f[], \f[green]explicit\f[])"
-        )
-        if dvv:
-            pkg.depends[didx] = f"so:{soname}{dvop}{dvv}{prov}"
-        else:
-            pkg.depends[didx] = f"so:{soname}{prov}"
-
     # FIXME: also emit dependencies for proper version constraints
-    for dep in verify_deps:
+    for dep, dyn in verify_deps.items():
         if dep in pkg.ignore_shlibs:
             log.out_plain(
                 f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (\f[orange]ignored\f[], \f[green]explicit\f[])"
@@ -113,18 +62,27 @@ def _scan_so(pkg):
             continue
         # current package or a subpackage
         if dep in curso:
-            depn = curso[dep]
-            if depn == pkg.pkgname:
+            odep = curso[dep]
+            if odep.pkgname == pkg.pkgname:
                 # current package: ignore
                 log.out_plain(
-                    f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: \f[green]{depn}\f[], \f[orange]ignored\f[], same package)"
+                    f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: \f[green]{odep.pkgname}\f[], \f[orange]ignored\f[], same package)"
                 )
             else:
                 # subpackage: add
+                prov = [f"\f[green]{odep.pkgname}\f[]"]
+                # dynamically resolved
+                if dyn:
+                    prov.append("\f[bold,orange]dynamic\f[]")
+                # handle loose dependencies
+                if odep.options["looseshlibs"]:
+                    prov.append("\f[bold,green]loose\f[]")
+                    pkg.so_requires.append(dep)
+                else:
+                    subpkg_deps[odep.pkgname] = True
                 log.out_plain(
-                    f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: \f[green]{depn}\f[])"
+                    f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: {', '.join(prov)})"
                 )
-                subpkg_deps[depn] = True
             continue
         # otherwise, check if it came from an installed dependency
         bp = pkg.rparent.profile
@@ -157,9 +115,14 @@ def _scan_so(pkg):
             continue
 
         # we found a package
-        log.out_plain(
-            f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: \f[green]{info[0]['name']}\f[])"
-        )
+        if dyn:
+            log.out_plain(
+                f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: \f[green]{info[0]['name']}\f[], \f[bold,orange]dynamic\f[])"
+            )
+        else:
+            log.out_plain(
+                f"  \f[cyan]SONAME: \f[orange]{dep}\f[] (provider: \f[green]{info[0]['name']}\f[])"
+            )
         pkg.so_requires.append(dep)
 
     for k in subpkg_deps:

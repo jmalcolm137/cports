@@ -1,8 +1,8 @@
 pkgname = "serf"
 pkgver = "1.3.10"
-pkgrel = 0
+pkgrel = 1
 hostmakedepends = ["pkgconf", "scons"]
-makedepends = ["apr-util-devel", "openssl3-devel", "zlib-ng-compat-devel"]
+makedepends = ["apr-util-devel", "openssl4-devel", "zlib-ng-compat-devel"]
 pkgdesc = "Asynchronous HTTP client library"
 license = "Apache-2.0"
 url = "https://serf.apache.org"
@@ -25,6 +25,6 @@ def install(self):
     self.do("scons", "install", f"--install-sandbox={self.chroot_destdir}")
 
 
-@subpackage("serf-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

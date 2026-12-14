@@ -1,5 +1,5 @@
 pkgname = "libgravatar"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # needs net
@@ -26,9 +26,9 @@ pkgdesc = "KDE PIM Gravatar lookup library"
 license = "LGPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libgravatar-{pkgver}.tar.xz"
-sha256 = "bd71ec6fefd98402683dd00447e0cab8c29f1f690784462dbfaab1ec95234069"
+sha256 = "6beb1ece3745ae209dc1b178fec91b875443ca7127039d2188965d832fdff204"
 
 
-@subpackage("libgravatar-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

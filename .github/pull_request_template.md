@@ -8,10 +8,15 @@ for trivial package updates you may remove this.
 
 Before this pull request is reviewed, certain conditions must be met.
 
+For draft pull requests:
+
+- [ ] This pull request is *not* ready for review (if checked, please make sure to open as draft)
+
 The following must be true for all changes:
 
 - [ ] I have read [CONTRIBUTING.md](https://github.com/chimera-linux/cports/blob/master/CONTRIBUTING.md)
 - [ ] I acknowledge that overtly not following the above or the below will result in my pull request getting closed
+- [ ] I confirm LLMs were not used for my contribution, following the [project AI policy](https://chimera-linux.org/community/#project-ai-policy)
 
 The following must be true for template/package changes:
 

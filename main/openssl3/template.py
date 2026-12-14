@@ -24,7 +24,7 @@ make_check_args = [
     + " -test_sslrecords"
     + " -test_sslsigalgs"
 ]
-hostmakedepends = ["pkgconf", "perl"]
+hostmakedepends = ["pkgconf-lite", "perl"]
 provides = [self.with_pkgver("openssl")]
 pkgdesc = "Toolkit for Secure Sockets Layer and Transport Layer Security"
 license = "Apache-2.0"
@@ -74,7 +74,7 @@ def init_check(self):
     self.env["HARNESS_JOBS"] = str(self.make_jobs)
 
 
-@subpackage("openssl3-libs")
+@split("libs")
 def _(self):
     self.renames = ["libcrypto3", "libssl3"]
 
@@ -83,7 +83,7 @@ def _(self):
     )
 
 
-@subpackage("openssl3-devel")
+@split("devel")
 def _(self):
     self.depends = [
         self.parent,

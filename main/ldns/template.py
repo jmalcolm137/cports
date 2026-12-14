@@ -1,6 +1,6 @@
 pkgname = "ldns"
 pkgver = "1.9.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--with-drill",
@@ -15,7 +15,7 @@ hostmakedepends = [
     "pkgconf",
     "slibtool",
 ]
-makedepends = ["libpcap-devel", "openssl3-devel", "dns-root-data"]
+makedepends = ["libpcap-devel", "openssl4-devel", "dns-root-data"]
 pkgdesc = "Modern DNS/DNSSEC library"
 subdesc = "utilities"
 license = "BSD-3-Clause"
@@ -34,7 +34,7 @@ def post_install(self):
     self.install_license("LICENSE")
 
 
-@subpackage("ldns-libs")
+@split("libs")
 def _(self):
     self.depends = ["dns-root-data"]
     # transitional
@@ -43,9 +43,9 @@ def _(self):
     return self.default_libs()
 
 
-@subpackage("ldns-devel")
+@split("devel")
 def _(self):
-    self.depends += ["openssl3-devel"]
+    self.depends += ["openssl4-devel"]
     # transitional
     self.provides = [self.with_pkgver("libldns-devel")]
 

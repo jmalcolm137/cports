@@ -1,6 +1,6 @@
 pkgname = "tzdb"
 pkgver = "2026e"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 make_build_args = ["KSHELL=/bin/sh"]
 make_install_args = ["ZICDIR=/usr/bin", "ZFLAGS=-b fat", "REDO=posix_right"]
@@ -40,7 +40,7 @@ def post_install(self):
     self.install_file("leap-seconds.list", "usr/share/zoneinfo")
 
 
-@subpackage("tzdb-right")
+@split("right")
 def _(self):
     self.subdesc = "TAI"
     self.options = ["hardlinks"]
@@ -50,9 +50,8 @@ def _(self):
     return ["usr/share/zoneinfo/right"]
 
 
-@subpackage("tzdb-progs")
+@split("progs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("tzutils")]
+    self.renames = ["tzutils"]
 
     return self.default_progs()

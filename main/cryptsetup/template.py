@@ -1,6 +1,6 @@
 pkgname = "cryptsetup"
 pkgver = "2.8.6"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--with-crypto_backend=openssl",
@@ -20,15 +20,14 @@ makedepends = [
     "json-c-devel-static",
     "libatomic-chimera-devel",
     "libatomic-chimera-devel-static",
-    "libunwind-devel",
-    "libunwind-devel-static",
     "linux-headers",
+    "llvm-runtimes-devel-static",
     "lvm2-devel",
     "lvm2-devel-static",
     "musl-devel",
     "musl-devel-static",
-    "openssl3-devel",
-    "openssl3-devel-static",
+    "openssl4-devel",
+    "openssl4-devel-static",
     "popt-devel",
     "popt-devel-static",
     "udev-devel",
@@ -53,14 +52,14 @@ if not self.has_lto(force=True):
     configure_args += ["LIBS=-lcap"]
 
 
-@subpackage("cryptsetup-static-bin")
+@split("static-bin")
 def _(self):
     self.subdesc = "static binaries"
 
     return ["usr/bin/*.static"]
 
 
-@subpackage("cryptsetup-libs")
+@split("libs")
 def _(self):
     # transitional
     self.provides = [self.with_pkgver("libcryptsetup")]
@@ -68,6 +67,6 @@ def _(self):
     return self.default_libs()
 
 
-@subpackage("cryptsetup-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

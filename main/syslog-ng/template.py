@@ -1,6 +1,6 @@
 pkgname = "syslog-ng"
 pkgver = "4.12.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "gnu_configure"
 configure_args = [
     "--sysconfdir=/etc/syslog-ng",
@@ -50,7 +50,7 @@ makedepends = [
     "json-c-devel",
     "libdbi-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "python-devel",
     "rabbitmq-c-devel",
@@ -84,14 +84,14 @@ def post_install(self):
     python.precompile(self, "usr/lib/syslog-ng/python")
 
 
-@subpackage("syslog-ng-scl")
+@split("scl")
 def _(self):
     self.subdesc = "configuration library"
 
     return ["usr/share/syslog-ng/include/scl"]
 
 
-@subpackage("syslog-ng-devel")
+@split("devel")
 def _(self):
     return self.default_devel(
         extra=[
@@ -101,7 +101,7 @@ def _(self):
     )
 
 
-@subpackage("syslog-ng-python")
+@split("python")
 def _(self):
     self.subdesc = "python module"
     self.options = ["etcfiles"]
@@ -114,7 +114,7 @@ def _(self):
 
 
 def _genmod(modn, modl):
-    @subpackage(f"syslog-ng-{modn}_module")
+    @split(f"{modn}_module")
     def _(self):
         self.subdesc = f"{modn} module"
 

@@ -1,5 +1,5 @@
 pkgname = "kamoso"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -27,4 +27,4 @@ pkgdesc = "KDE camera app"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kamoso"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kamoso-{pkgver}.tar.xz"
-sha256 = "c26e7d00bd15eedbaa252694cf9c991d7995bfd2ddd2c39a9cf19be73a6ded1f"
+sha256 = "d18c7bf67016a8dbeb399d6819d995283e6114b7ea0c2fb5b3c2d30ddc3a442f"

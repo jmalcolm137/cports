@@ -1,6 +1,6 @@
 pkgname = "snort"
 pkgver = "3.9.6.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DDNET_INCLUDE_DIR=/usr/include/dnet",
@@ -16,7 +16,7 @@ makedepends = [
     "libtirpc-devel",
     "luajit-devel",
     "numactl-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "util-linux-uuid-devel",
     "xz-devel",
@@ -30,6 +30,6 @@ sha256 = "2335678bc5ff4f876dcdb6985407a5312b0f3bb470da29e2926f57f942ce3b94"
 options = ["etcfiles"]
 
 
-@subpackage("snort-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

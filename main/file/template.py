@@ -1,6 +1,6 @@
 pkgname = "file"
 pkgver = "5.48"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-static",
@@ -24,10 +24,9 @@ def post_install(self):
     self.install_license("COPYING")
 
 
-@subpackage("file-libs")
+@split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libmagic")]
+    self.renames = ["libmagic"]
 
     return self.default_libs(
         extra=[
@@ -37,7 +36,7 @@ def _(self):
     )
 
 
-@subpackage("file-devel")
+@split("devel")
 def _(self):
     self.depends += makedepends
 

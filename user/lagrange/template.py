@@ -1,5 +1,5 @@
 pkgname = "lagrange"
-pkgver = "1.19.3"
+pkgver = "2.0.4"
 pkgrel = 1
 build_style = "cmake"
 configure_args = [
@@ -22,17 +22,17 @@ makedepends = [
     "libwebp-devel",
     "mpg123-devel",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "opusfile-devel",
     "pcre2-devel",
-    "sdl2-compat-devel",
+    "sdl3-devel",
     "zlib-ng-compat-devel",
 ]
 pkgdesc = "Beautiful gemini client"
 license = "BSD-2-Clause"
 url = "https://gmi.skyjake.fi/lagrange"
 source = f"https://github.com/skyjake/lagrange/releases/download/v{pkgver}/lagrange-{pkgver}.tar.gz"
-sha256 = "65025f37804634330cfc5442145169f2cc27bd52f26bc58d6b33683aa12a2d6b"
+sha256 = "c45e80c13cf327570f67ae2ea94e91fd24483c7b447cf31b473b3fbb3394513b"
 tool_flags = {"CFLAGS": ["-DNDEBUG"]}
 hardening = ["vis", "!cfi"]
 

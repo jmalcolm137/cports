@@ -1,6 +1,6 @@
 pkgname = "plasma-workspace"
-pkgver = "6.8.2"
-pkgrel = 0
+pkgver = "6.8.3"
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DGLIBC_LOCALE_GEN=OFF",
@@ -135,7 +135,7 @@ pkgdesc = "KDE Plasma Workspace"
 license = "MIT AND GPL-3.0-only AND LGPL-3.0-only"
 url = "https://kde.org/plasma-desktop"
 source = f"$(KDE_SITE)/plasma/{'.'.join(pkgver.split('.')[0:3])}/plasma-workspace-{pkgver}.tar.xz"
-sha256 = "52bee29adbac15d0e2f8db98e6440d4ae042fc38340423ed736ac20189778b64"
+sha256 = "3f984e2d960c252ee6353ef639807379c7d1bb2777fecedd047943209c52ffcb"
 hardening = ["vis"]
 options = ["etcfiles"]
 
@@ -156,6 +156,6 @@ def post_install(self):
     self.uninstall("usr/lib/systemd/user")
 
 
-@subpackage("plasma-workspace-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

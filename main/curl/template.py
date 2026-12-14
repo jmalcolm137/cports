@@ -1,5 +1,5 @@
 pkgname = "curl"
-pkgver = "8.23.0"
+pkgver = "8.24.0"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -38,7 +38,7 @@ makedepends = [
     "nghttp2-devel",
     "nghttp3-devel",
     "ngtcp2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
     "zstd-devel",
 ]
@@ -53,7 +53,7 @@ pkgdesc = "Command line tool for transferring data with URL syntax"
 license = "curl"
 url = "https://curl.se"
 source = f"{url}/download/curl-{pkgver}.tar.xz"
-sha256 = "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5"
+sha256 = "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
 hardening = ["vis", "!cfi"]
 
 
@@ -83,7 +83,7 @@ def init_check(self):
     self.make_check_env["TFLAGS"] = f"-j{min(self.make_jobs, 8) * 7} !1510 !241"
 
 
-@subpackage("curl-libs")
+@split("libs")
 def _(self):
     self.pkgdesc = "Multiprotocol file transfer library"
     self.renames = ["libcurl"]
@@ -91,7 +91,7 @@ def _(self):
     return self.default_libs()
 
 
-@subpackage("curl-devel")
+@split("devel")
 def _(self):
     self.pkgdesc = "Multiprotocol file transfer library"
     self.renames = ["libcurl-devel"]

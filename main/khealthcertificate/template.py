@@ -1,6 +1,6 @@
 pkgname = "khealthcertificate"
-pkgver = "26.08.2"
-pkgrel = 0
+pkgver = "26.12.0"
+pkgrel = 1
 build_style = "cmake"
 hostmakedepends = [
     "cmake",
@@ -13,7 +13,7 @@ makedepends = [
     "karchive-devel",
     "kcodecs-devel",
     "ki18n-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "qt6-qtdeclarative-devel",
     "zlib-ng-compat-devel",
 ]
@@ -21,10 +21,10 @@ pkgdesc = "KDE library for health certificates"
 license = "LGPL-2.0-or-later"
 url = "https://invent.kde.org/pim/khealthcertificate"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/khealthcertificate-{pkgver}.tar.xz"
-sha256 = "328a857c9c2659ce033f93c2097b85263d971de62c9cea0a20a8c927dacff5d1"
+sha256 = "9c39381cfd57750ea351fac359765e3f27e7c3b66b3489187331b5782551e4ee"
 
 
-@subpackage("khealthcertificate-devel")
+@split("devel")
 def _(self):
     self.depends += ["qt6-qtbase-devel"]
     return self.default_devel()

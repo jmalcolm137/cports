@@ -1,6 +1,6 @@
 pkgname = "kglobalacceld"
-pkgver = "6.8.2"
-pkgrel = 0
+pkgver = "6.8.3"
+pkgrel = 1
 build_style = "cmake"
 # needs full init of kglobalaccel
 # migrateconfigtest passes at times but flaky
@@ -25,12 +25,12 @@ pkgdesc = "KDE Daemon for global keyboard shortcut functionality"
 license = "LGPL-2.0-or-later"
 url = "https://invent.kde.org/plasma/kglobalacceld"
 source = f"$(KDE_SITE)/plasma/{pkgver}/kglobalacceld-{pkgver}.tar.xz"
-sha256 = "aeedd8546b25e3907497eebb041f1ad3ca5044d9893b5cc654100a0312ecc3f6"
+sha256 = "e0fa8b3d951e85d1713e92f4d5c0622a5b0cd441a50383b8b26ac25cceab45c6"
 hardening = ["vis"]
 options = ["etcfiles"]
 
 
-@subpackage("kglobalacceld-devel")
+@split("devel")
 def _(self):
     self.depends += [self.parent]
 

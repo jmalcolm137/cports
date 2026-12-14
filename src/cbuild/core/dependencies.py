@@ -11,8 +11,10 @@ def _srcpkg_ver(pkgn, pkgb):
     if pkgn in _tcache:
         return _tcache[pkgn]
 
+    tcats = template.get_cats()[pkgb.repository]
+
     tmplpath = None
-    for r in pkgb.source_repositories:
+    for r in tcats:
         tmplpath = paths.distdir() / r / pkgn / "template.py"
         if tmplpath.is_file():
             break
@@ -26,7 +28,7 @@ def _srcpkg_ver(pkgn, pkgb):
                 altname = pkgn.removesuffix(f"-{apkg}")
                 break
         if altname:
-            for r in pkgb.source_repositories:
+            for r in tcats:
                 rpath = paths.distdir() / r
                 tmplpath = rpath / altname / "template.py"
                 if tmplpath.is_file():
@@ -77,8 +79,6 @@ def _is_rdep(pn):
         return False
     elif pn.startswith("virtual:"):
         return False
-    elif pn.startswith("soname:"):
-        return False
 
     return True
 
@@ -102,7 +102,7 @@ def setup_depends(pkg, only_names=False):
         if dep.startswith("!"):
             continue
 
-        pn, pv, pop = autil.split_pkg_name(dep)
+        pn, _, _ = autil.split_pkg_name(dep)
 
         # virtual dependencies are checked for their specified provider
         if not _is_rdep(dep):
@@ -118,7 +118,7 @@ def setup_depends(pkg, only_names=False):
                 dep = f"{dep[4:ppos]}-{dep[ppos + 1 :]}-default"
             else:
                 dep = dep[ppos + 1 :]
-            pn, pv, pop = autil.split_pkg_name(dep)
+            pn, _, _ = autil.split_pkg_name(dep)
 
         if only_names:
             if pn:
@@ -324,8 +324,8 @@ def install(pkg, origpkg, step, depmap, hostdep, update_check):
 
     # ensure cross-toolchain is included in hostdeps
     if cross:
-        sver, sfull = _srcpkg_ver(f"base-cross-{pprof.arch}", pkg)
-        ihdeps.append((sver, f"base-cross-{pprof.arch}", sfull))
+        sver, sfull = _srcpkg_ver(f"llvm-clang-cross-{pprof.arch}", pkg)
+        ihdeps.append((sver, f"llvm-clang-cross-{pprof.arch}", sfull))
 
     chost = chroot.host_cpu()
 
@@ -340,16 +340,14 @@ def install(pkg, origpkg, step, depmap, hostdep, update_check):
     if cross:
         tsys = tsys / pprof.sysroot.relative_to("/")
 
-    hvers, hrepos = _get_vers(map(lambda v: v[1], ihdeps), pkg, hsys, None)
-    tvers, trepos = _get_vers(map(lambda v: v[1], itdeps), pkg, tsys, tarch)
+    hvers, hrepos = _get_vers([v[1] for v in ihdeps], pkg, hsys, None)
+    tvers, trepos = _get_vers([v[1] for v in itdeps], pkg, tsys, tarch)
     rvers, rrepos = _get_vers(
-        map(
-            lambda v: v[0],
-            filter(
-                lambda v: v[0],
-                [autil.split_pkg_name(dep) for origin, dep in irdeps],
-            ),
-        ),
+        [
+            v[0]
+            for v in [autil.split_pkg_name(dep) for origin, dep in irdeps]
+            if v[0]
+        ],
         pkg,
         tsys,
         tarch,

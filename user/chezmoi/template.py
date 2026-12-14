@@ -1,8 +1,7 @@
 pkgname = "chezmoi"
-pkgver = "2.73.3"
+pkgver = "2.74.2"
 pkgrel = 0
 build_style = "go"
-prepare_after_patch = True
 make_build_args = [
     f"-ldflags=-X main.version={pkgver} -X 'main.builtBy=Chimera Linux'",
 ]
@@ -13,7 +12,7 @@ pkgdesc = "Dotfiles manager"
 license = "MIT"
 url = "https://chezmoi.io"
 source = f"https://github.com/twpayne/chezmoi/archive/v{pkgver}.tar.gz"
-sha256 = "5bee6b243331b9c02a7f25ca1696bbde30cb3909c8bccb91108f2718931e4fc7"
+sha256 = "2e300922c65411f90b1749bb59c70814a5d8b376818a2e8ad727ddd75816ddbb"
 # may be disabled
 options = []
 

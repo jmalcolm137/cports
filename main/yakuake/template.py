@@ -1,5 +1,5 @@
 pkgname = "yakuake"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -37,4 +37,4 @@ pkgdesc = "KDE drop-down terminal"
 license = "GPL-2.0-only OR GPL-3.0-only"
 url = "https://apps.kde.org/yakuake"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/yakuake-{pkgver}.tar.xz"
-sha256 = "7f0ce86218ed13c43e0cd544c11583a9700995953cbe8642daa3e0d67585ba36"
+sha256 = "e55fc56248e1c0cc86d66a4bc19028bb3561294aca0f4bcbb0dc61924688e157"

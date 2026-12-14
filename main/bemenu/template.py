@@ -24,13 +24,13 @@ hardening = ["vis", "!cfi"]
 options = ["!check"]
 
 
-@subpackage("bemenu-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
 
 
 def _subpkg(sname, sdesc):
-    @subpackage(f"bemenu-{sname}")
+    @split(sname)
     def _(self):
         self.subdesc = f"{sdesc} backend"
         self.depends = [self.parent]

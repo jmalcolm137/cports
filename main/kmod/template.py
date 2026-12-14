@@ -1,6 +1,6 @@
 pkgname = "kmod"
 pkgver = "34.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 configure_args = ["-Dxz=disabled"]
 hostmakedepends = [
@@ -10,7 +10,7 @@ hostmakedepends = [
     "scdoc",
 ]
 makedepends = [
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
     "zstd-devel",
 ]
@@ -33,14 +33,14 @@ def post_install(self):
     self.install_initramfs(self.files_path / "kmod.initramfs-tools")
 
 
-@subpackage("kmod-devel")
+@split("devel")
 def _(self):
     self.renames = ["libkmod-devel"]
 
     return self.default_devel()
 
 
-@subpackage("kmod-libs")
+@split("libs")
 def _(self):
     self.renames = ["libkmod"]
 

@@ -15,7 +15,15 @@ def set_network(use_net):
     _use_net = use_net
 
 
-def collect_repos(mrepo, intree, arch, use_altrepo, use_stage, use_net):
+def get_network():
+    return _use_net
+
+
+def collect_repos(
+    mrepo, intree, arch, use_altrepo, use_stage, use_net, use_local
+):
+    from cbuild.core import template
+
     ret = []
     # sometimes we need no repos
     if not mrepo:
@@ -26,7 +34,7 @@ def collect_repos(mrepo, intree, arch, use_altrepo, use_stage, use_net):
     elif isinstance(mrepo, list):
         srepos = mrepo
     else:
-        srepos = mrepo.rparent.source_repositories
+        srepos = template.get_cats()[mrepo.rparent.repository]
 
     if not arch:
         arch = cbroot.host_cpu()
@@ -46,8 +54,12 @@ def collect_repos(mrepo, intree, arch, use_altrepo, use_stage, use_net):
                 if cr not in rrepos:
                     continue
                 ret.append("--repository")
-                ret.append(r.replace("@section@", cr))
+                cr = r.replace("@section@", cr)
+                ret.append(f"{cr}/{arch}/Packages.adb")
                 use_cache = True
+            continue
+        # rare special case
+        if not use_local:
             continue
         r = r.lstrip("/")
         for cr in srepos:
@@ -117,6 +129,7 @@ def call(
     use_altrepo=True,
     use_stage=True,
     allow_network=True,
+    allow_local=True,
     return_repos=False,
     chroot=False,
 ):
@@ -138,7 +151,7 @@ def call(
         cmd += ["--clean-protected"]
 
     crepos = collect_repos(
-        mrepo, chroot, arch, use_altrepo, use_stage, allow_network
+        mrepo, chroot, arch, use_altrepo, use_stage, allow_network, allow_local
     )
     cmd += crepos
 

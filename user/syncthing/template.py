@@ -1,5 +1,5 @@
 pkgname = "syncthing"
-pkgver = "2.1.7"
+pkgver = "2.2.0"
 pkgrel = 0
 build_style = "go"
 make_build_args = [
@@ -21,7 +21,7 @@ pkgdesc = "Continuous file synchronization program"
 license = "MPL-2.0"
 url = "https://syncthing.net"
 source = f"https://github.com/syncthing/syncthing/archive/v{pkgver}.tar.gz"
-sha256 = "e9794cab0adf5b0a59d9b631e994dce055c57cb805228555bdfa68118be4bd0a"
+sha256 = "53366a604eb942cb2a5b327912a6b94d70f9e47503503fbc5b045de2b6d307cb"
 
 
 if self.profile.wordsize == 32:
@@ -74,7 +74,7 @@ def post_install(self):
     self.install_service(self.files_path / "syncthing.user")
 
 
-@subpackage("syncthing-relaysrv")
+@split("relaysrv")
 def _(self):
     self.subdesc = "relay server"
     self.license = "MIT"
@@ -86,7 +86,7 @@ def _(self):
     ]
 
 
-@subpackage("syncthing-discosrv")
+@split("discosrv")
 def _(self):
     self.subdesc = "discovery server"
 

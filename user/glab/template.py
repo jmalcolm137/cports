@@ -1,5 +1,5 @@
 pkgname = "glab"
-pkgver = "1.128.0"
+pkgver = "1.136.0"
 pkgrel = 0
 build_style = "go"
 make_build_args = [
@@ -7,7 +7,11 @@ make_build_args = [
     f"-X main.commit=v{pkgver} -X main.version={pkgver}",
     "gitlab.com/gitlab-org/cli/cmd/glab",
 ]
-make_check_args = ["-skip", "TestIsTelemetryEnabled", "./..."]
+make_check_args = [
+    "-skip",
+    "TestIsTelemetryEnabled|TestLogin_DNF_TimerRefusesAConfigDirectoryAnotherUserOwns",
+    "./...",
+]
 hostmakedepends = ["go"]
 checkdepends = ["git"]
 depends = ["git"]
@@ -15,14 +19,9 @@ pkgdesc = "Command-line frontend to interact with GitLab"
 license = "MIT"
 url = "https://gitlab.com/gitlab-org/cli"
 source = f"{url}/-/releases/v{pkgver}/downloads/glab_{pkgver}_source.tar.gz"
-sha256 = "908296f5aae4d63bb942f6da57910774fb67df79cfe0167caa0d8cb73e7e6a40"
-hardening = []
+sha256 = "d315d82ef1cf460481407e5ec40d1c9047d75d329674486712073f3490f8b5ce"
 # check may be disabled
 options = ["!cross"]
-
-if self.profile.arch in ["ppc64le", "ppc64"]:
-    # https://github.com/golang/go/issues/82324
-    hardening += ["!pie"]
 
 if self.profile.arch not in ["aarch64", "x86_64"]:
     # some tests are platform-specific

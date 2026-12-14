@@ -1,6 +1,6 @@
 pkgname = "imhex"
 pkgver = "1.38.1"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
@@ -33,9 +33,8 @@ makedepends = [
     "glfw-devel",
     "libarchive-devel",
     "libedit-devel",
+    "linux-headers",
     "llvm-devel",
-    # LLVMdemangle is static only
-    "llvm-devel-static",
     "mbedtls-devel",
     "nlohmann-json",
     "xz-devel",
@@ -57,12 +56,12 @@ sha256 = [
     "3aae4c0970bc1b85bf4dc566bdf31de33c7dce593375645600549643ce6f9841",
 ]
 # FIXME lintpixmaps
-options = ["!lintpixmaps"]
+options = ["!lintpixmaps", "llvmflags"]
 
 if self.profile.wordsize == 32:
     broken = "uses int128"
 
 
-@subpackage("imhex-devel")
+@split("devel")
 def _(self):
     return self.default_devel(extra=["usr/share/imhex/sdk"])

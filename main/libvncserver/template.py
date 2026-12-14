@@ -1,6 +1,6 @@
 pkgname = "libvncserver"
 pkgver = "0.9.15"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
@@ -19,7 +19,7 @@ makedepends = [
     "libjpeg-turbo-devel",
     "libpng-devel",
     "lzo-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 pkgdesc = "VNC client/server libraries"
@@ -29,6 +29,6 @@ source = f"{url}/archive/refs/tags/LibVNCServer-{pkgver}.tar.gz"
 sha256 = "62352c7795e231dfce044beb96156065a05a05c974e5de9e023d688d8ff675d7"
 
 
-@subpackage("libvncserver-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

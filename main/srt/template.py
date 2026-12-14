@@ -1,6 +1,6 @@
 pkgname = "srt"
 pkgver = "1.5.4"
-pkgrel = 1
+pkgrel = 2
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
@@ -16,7 +16,7 @@ hostmakedepends = [
 makedepends = [
     "gtest-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 pkgdesc = "Secure Reliable Transport library"
 license = "MPL-2.0"
@@ -27,11 +27,11 @@ sha256 = "d0a8b600fe1b4eaaf6277530e3cfc8f15b8ce4035f16af4a5eb5d4b123640cdd"
 options = ["!check"]
 
 
-@subpackage("srt-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
 
 
-@subpackage("srt-progs")
+@split("progs")
 def _(self):
     return self.default_progs()

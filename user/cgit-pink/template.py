@@ -1,9 +1,9 @@
 pkgname = "cgit-pink"
 pkgver = "1.4.1"
 _gitver = "2.37.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
-makedepends = ["openssl3-devel", "pcre2-devel", "zlib-ng-compat-devel"]
+makedepends = ["openssl4-devel", "pcre2-devel", "zlib-ng-compat-devel"]
 checkdepends = ["git"]
 pkgdesc = "Updated fork of cgit, a web frontend for git"
 license = "GPL-2.0-only"
@@ -66,7 +66,7 @@ def check(self):
             self.error(f"test call returned status {value}")
 
 
-@subpackage("cgit-pink-filters")
+@split("filters")
 def _(self):
     self.subdesc = "included filters"
     self.depends = [

@@ -1,6 +1,6 @@
 pkgname = "chimerautils"
 pkgver = "15.1.2"
-pkgrel = 0
+pkgrel = 3
 build_style = "meson"
 configure_args = [
     "--libexecdir=/usr/lib/chimerautils",
@@ -14,11 +14,13 @@ makedepends = [
     "libxo-devel",
     "musl-bsd-headers",
     "ncurses-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "xz-devel",
     "zlib-ng-compat-devel",
 ]
-depends = ["base-files", "debianutils"]
+# depend on llvm-runtimes to pull in post-transition layout
+# since the provider versions are the same as libcxx etc
+depends = ["base-files", "debianutils", "llvm-runtimes"]
 # compat
 provides = [
     self.with_pkgver("musl-fts"),
@@ -82,14 +84,14 @@ def post_install(self):
         self.mv(f, self.destdir / "usr/share/chimerautils")
 
 
-@subpackage("chimerautils-devel-man")
+@split("devel-man")
 def _(self):
     # former conflicts with fts/rpmatch manpages
     self.replaces = ["man-pages-devel<6.9.1-r3"]
     return ["usr/share/man/man3"]
 
 
-@subpackage("chimerautils-devel")
+@split("devel")
 def _(self):
     # compat
     self.provides = [
@@ -101,7 +103,7 @@ def _(self):
     return self.default_devel()
 
 
-@subpackage("chimerautils-extra")
+@split("extra")
 def _(self):
     self.subdesc = "additional tools"
     self.depends = [self.parent]

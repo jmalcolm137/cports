@@ -1,5 +1,5 @@
 pkgname = "audiotube"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 _deps = [
@@ -37,7 +37,7 @@ pkgdesc = "KDE Youtube Music player"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/audiotube"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/audiotube-{pkgver}.tar.xz"
-sha256 = "46d46af51427f6da0cebc217ec2219161dd6f9d8a0d8f25248f3257ee14d4ff7"
+sha256 = "8828a1bf90da776cc8ad1c9fbcb9cb2e220d5946cdee637a276523f61fa8f27b"
 # ??? since pybind or audiotube update
 tool_flags = {
     "CXXFLAGS": ["-I/usr/include/python3.14"],

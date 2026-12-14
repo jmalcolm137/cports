@@ -1,5 +1,5 @@
 pkgname = "libkdegames"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -32,15 +32,15 @@ pkgdesc = "KDE common games library"
 license = "LGPL-2.0-only"
 url = "https://invent.kde.org/games/libkdegames"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libkdegames-{pkgver}.tar.xz"
-sha256 = "64f5c1a0c79833057ff23fa246a93873ad65730c825c2ba46296741bc079d3ae"
+sha256 = "2fefe7ff28c42e7fe0a68053c3a997d659e89c668e086e928a0cec6db8f707a6"
 
 
-@subpackage("libkdegames-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
 
 
-@subpackage("libkdegames-carddecks")
+@split("carddecks")
 def _(self):
     self.subdesc = "card decks for KDE card games"
     return ["usr/share/carddecks"]

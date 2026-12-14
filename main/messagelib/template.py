@@ -1,6 +1,6 @@
 pkgname = "messagelib"
-pkgver = "26.08.2"
-pkgrel = 0
+pkgver = "26.12.0"
+pkgrel = 1
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
 hostmakedepends = [
@@ -45,6 +45,7 @@ makedepends = [
     "libgravatar-devel",
     "libkdepim-devel",
     "libkleo-devel",
+    "openssl4-devel",
     "pimcommon-devel",
     "qca-devel",
     "qgpgme-devel",
@@ -58,12 +59,12 @@ pkgdesc = "KDE PIM messaging library"
 license = "LGPL-2.1-or-later AND GPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/messagelib-{pkgver}.tar.xz"
-sha256 = "7a6003d027042ad9f69a16f84cb0132cb8a306c28ac0fa70087b505dccca6e3b"
+sha256 = "447169c860762ae96a411fd63b5dae3caad3348aa88e1b778265582cc8d902a1"
 # fails a ton of tests due to not finding its own plugins from build tree
 options = ["!check"]
 
 
-@subpackage("messagelib-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "akonadi-devel",

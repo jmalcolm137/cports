@@ -1,6 +1,6 @@
 pkgname = "kgraphviewer"
-pkgver = "26.08.2"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
     "cmake",
@@ -29,10 +29,10 @@ url = "https://invent.kde.org/graphics/kgraphviewer"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kgraphviewer-{pkgver}.tar.xz"
 )
-sha256 = "2841af8c2228f933febd0c3ae89923690923b29b7b9a0e0fb2ebeec74d153177"
+sha256 = "b389625fa1a8097414cd60895533db9b2fdc250db7d069746ebb5f1f7724ac5e"
 hardening = ["vis"]
 
 
-@subpackage("kgraphviewer-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

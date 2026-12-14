@@ -1,6 +1,6 @@
 pkgname = "oxygen"
-pkgver = "6.8.2"
-pkgrel = 0
+pkgver = "6.8.3"
+pkgrel = 1
 build_style = "cmake"
 configure_args = ["-DBUILD_QT5=OFF"]
 make_check_args = ["-E", "oxygenstyleconfig_smoketest"]
@@ -35,11 +35,11 @@ pkgdesc = "Oxygen visual style for the KDE Plasma Desktop"
 license = "GPL-2.0-or-later"  # FIXME
 url = "https://invent.kde.org/plasma/oxygen"
 source = f"$(KDE_SITE)/plasma/{pkgver}/oxygen-{pkgver}.tar.xz"
-sha256 = "487ac7441c5242e5b5fd4259bfaf78920f56338ba4b071d2a26e37750226b65c"
+sha256 = "9356a9718daec6deb552c5b0629f670c7817ba08a83848ad0689d2c321c01b89"
 hardening = ["vis"]
 
 
-@subpackage("oxygen-cursors")
+@split("cursors")
 def _(self):
     self.subdesc = "cursor themes"
     return [

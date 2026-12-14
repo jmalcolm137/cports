@@ -1,5 +1,5 @@
 pkgname = "kontactinterface"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -24,10 +24,10 @@ url = "https://community.kde.org/KDE_PIM"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kontactinterface-{pkgver}.tar.xz"
 )
-sha256 = "c318a9eaef9df8f3e3bce515f4379c5284255f7b2cb424950ae7cc5fff99eca3"
+sha256 = "2d716db0bf8156f303506f6e73147e0aeaba459835bbc754a556a1094fd36876"
 
 
-@subpackage("kontactinterface-devel")
+@split("devel")
 def _(self):
     self.depends += ["kparts-devel"]
     return self.default_devel()

@@ -1,6 +1,6 @@
 pkgname = "qcoro"
 pkgver = "0.13.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = ["-DBUILD_SHARED_LIBS=ON", "-DQCORO_BUILD_EXAMPLES=OFF"]
 hostmakedepends = [
@@ -31,7 +31,7 @@ def post_install(self):
     self.install_license("LICENSE")
 
 
-@subpackage("qcoro-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "qt6-qtdeclarative-devel",

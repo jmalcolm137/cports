@@ -1,5 +1,5 @@
 pkgname = "kmailtransport"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # no worthy sasl mechs
@@ -28,10 +28,10 @@ url = "https://community.kde.org/KDE_PIM"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kmailtransport-{pkgver}.tar.xz"
 )
-sha256 = "8dae63e06e2014f03b7e6002a8dcf9bc5323173ac0e12a66ce63cb71aafecacb"
+sha256 = "9922e491da70256170d48bbf36cfea1272593fb1112d993c4698bf048db5ea52"
 
 
-@subpackage("kmailtransport-devel")
+@split("devel")
 def _(self):
     self.depends += ["kconfig-devel"]
     return self.default_devel()

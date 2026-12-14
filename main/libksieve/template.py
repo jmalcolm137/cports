@@ -1,5 +1,5 @@
 pkgname = "libksieve"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # sieveeditorhelphtmlwidgettest: qtwebengine doesnt work in chroot
@@ -41,10 +41,10 @@ pkgdesc = "KDE Sieve scripting library"
 license = "LGPL-2.0-or-later AND GPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libksieve-{pkgver}.tar.xz"
-sha256 = "24dd338c7215cc2031df011edba818a1bfb158189f71f17e6e4286534b716c54"
+sha256 = "79f11d0815e293fe2b3c77ce775053dffc23a102fa87a467e4bbfe54bcfcdf84"
 
 
-@subpackage("libksieve-devel")
+@split("devel")
 def _(self):
     self.depends += ["syntax-highlighting-devel"]
     return self.default_devel()

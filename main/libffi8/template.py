@@ -1,6 +1,6 @@
 # run testsuites for python-cffi and gjs on all archs on updates
 pkgname = "libffi8"
-pkgver = "3.5.2"
+pkgver = "3.8.2"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
@@ -24,14 +24,14 @@ configure_args = [
 # 0000000000001568 R ffi_type_double
 #
 configure_gen = []
-hostmakedepends = ["pkgconf"]
+hostmakedepends = ["pkgconf-lite"]
 # actually only on x86 and arm (tramp.c code) but it does not hurt
 makedepends = ["linux-headers"]
 pkgdesc = "Library supporting Foreign Function Interfaces"
 license = "MIT"
 url = "http://sourceware.org/libffi"
 source = f"https://github.com/libffi/libffi/releases/download/v{pkgver}/libffi-{pkgver}.tar.gz"
-sha256 = "f3a3082a23b37c293a4fcd1053147b371f2ff91fa7ea1b2a52e335676bac82dc"
+sha256 = "a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92"
 # dejagnu
 options = ["!check", "linkundefver"]
 
@@ -40,7 +40,7 @@ def post_install(self):
     self.install_license("LICENSE")
 
 
-@subpackage("libffi8-devel")
+@split("devel")
 def _(self):
     self.provides = [self.with_pkgver("libffi-devel")]
 

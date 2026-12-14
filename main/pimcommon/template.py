@@ -1,5 +1,5 @@
 pkgname = "pimcommon"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -43,10 +43,10 @@ pkgdesc = "KDE PIM common library"
 license = "LGPL-2.0-or-later AND GPL-3.0-only"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/pimcommon-{pkgver}.tar.xz"
-sha256 = "b93967e0d198893b5fcf8a90e76ae63c465d8613ee1b4529ac9425216c36f15e"
+sha256 = "6dd750e8d0241a1b8469bb56b7c19be33d744cb746320acaf7a23a8d1b54bf51"
 
 
-@subpackage("pimcommon-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "akonadi-contacts-devel",

@@ -491,7 +491,7 @@ def install(self):
         _fixup_gsp(f)
 
 
-@subpackage("firmware-linux-audio")
+@split("audio")
 def _(self):
     self.subdesc = "audio"
     self.options = ["empty"]
@@ -500,7 +500,7 @@ def _(self):
     return []
 
 
-@subpackage("firmware-linux-gpu")
+@split("gpu")
 def _(self):
     self.subdesc = "graphics"
     self.options = ["empty"]
@@ -509,7 +509,7 @@ def _(self):
     return []
 
 
-@subpackage("firmware-linux-network")
+@split("network")
 def _(self):
     self.subdesc = "network devices"
     self.options = ["empty"]
@@ -518,7 +518,7 @@ def _(self):
     return []
 
 
-@subpackage("firmware-linux-storage")
+@split("storage")
 def _(self):
     self.subdesc = "storage devices"
     self.options = ["empty"]
@@ -527,7 +527,7 @@ def _(self):
     return []
 
 
-@subpackage("firmware-linux-misc")
+@split("misc")
 def _(self):
     self.subdesc = "misc"
     self.options = ["empty"]
@@ -536,7 +536,7 @@ def _(self):
     return []
 
 
-@subpackage("firmware-linux-soc")
+@split("soc")
 def _(self):
     self.subdesc = "systems on chip"
     self.options = ["empty"]
@@ -545,7 +545,7 @@ def _(self):
     return []
 
 
-@subpackage("firmware-linux-meta")
+@split("meta")
 def _(self):
     self.subdesc = "base metapackage"
     self.options = ["empty"]
@@ -557,7 +557,7 @@ def _(self):
 
 
 def _gen_pkg(name, desc, iifcond, iifpkg, cont):
-    @subpackage(f"firmware-linux-{name}")
+    @split(name)
     def _(self):
         self.subdesc = desc
         self.options = ["!strip", "foreignelf", "execstack"]
@@ -565,7 +565,7 @@ def _gen_pkg(name, desc, iifcond, iifpkg, cont):
         if (iifcond is None or iifcond) and iifpkg:
             self.install_if = [self.with_pkgver(f"firmware-linux-{iifpkg}")]
 
-        return list(map(lambda p: f"usr/lib/firmware/{p}", cont))
+        return [f"usr/lib/firmware/{p}" for p in cont]
 
 
 # generate subpackages

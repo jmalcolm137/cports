@@ -1,5 +1,5 @@
 pkgname = "libkdcraw"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -22,10 +22,10 @@ pkgdesc = "KDE wrapper around libraw"
 license = "GPL-2.0-or-later"
 url = "https://invent.kde.org/graphics/libkdcraw"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libkdcraw-{pkgver}.tar.xz"
-sha256 = "1e4efcc416d8c2a3f5c1e3c1d458938ca243975fcda094b9101999175f505959"
+sha256 = "eb9fe92552532059e9a571d942ac85179d6a48e61ed6b230cfa566d5db253812"
 hardening = ["vis"]
 
 
-@subpackage("libkdcraw-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

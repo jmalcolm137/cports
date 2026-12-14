@@ -1,5 +1,5 @@
 pkgname = "kdialog"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -22,7 +22,7 @@ pkgdesc = "KDE dialog displayer"
 license = "GPL-2.0-or-later"
 url = "https://develop.kde.org/docs/administration/kdialog"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kdialog-{pkgver}.tar.xz"
-sha256 = "ed4a6fde2832d2c0265c855b2a871a6b2bb5a22a1949edaed67f44dbda84bf20"
+sha256 = "07ceb3310b5d1e17ca712c4e36a26d0a83f2d486b53f559d7491404cef7a3659"
 hardening = ["vis"]
 # TODO
 options = ["!cross"]

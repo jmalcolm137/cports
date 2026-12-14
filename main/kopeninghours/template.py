@@ -1,5 +1,5 @@
 pkgname = "kopeninghours"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # make_check_wrapper = ["wlheadless-run", "--"]
@@ -27,16 +27,16 @@ url = "https://invent.kde.org/libraries/kopeninghours"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kopeninghours-{pkgver}.tar.xz"
 )
-sha256 = "17f6710625f58a069b20ff6de36232abfb4c4ccdd90d93f739b5fb6a11726b14"
+sha256 = "ff5ccd7d19b525131baa5b905cf81e637123e291ff2d36e10cd29cf9ea779069"
 
 
-@subpackage("kopeninghours-devel")
+@split("devel")
 def _(self):
     self.depends += ["qt6-qtbase-devel"]
     return self.default_devel()
 
 
-@subpackage("kopeninghours-python")
+@split("python")
 def _(self):
     self.subdesc = "python module"
     # transitional

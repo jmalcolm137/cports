@@ -615,7 +615,8 @@ def short_traceback(e, log):
             # for bwrap commands, skip all the pointless parts of the cmdline
             fcmd = []
             in_bwrap = False
-            for ce in map(lambda v: str(v), e.cmd):
+            for v in e.cmd:
+                ce = str(v)
                 if ce == "bwrap":
                     in_bwrap = True
                     fcmd += ["bwrap", "..."]
@@ -1347,12 +1348,7 @@ def do_relink_subpkgs(tgt):
     # erase all symlinks first if parsing all
     for d in cats:
         for el in (ddir / d).iterdir():
-            if el.name == ".parent" and el.is_symlink():
-                continue
             if el.is_symlink():
-                if el.name == ".parent":
-                    continue
-                # symlink, erase
                 el.unlink()
             elif el.is_dir():
                 if not (el / "template.py").is_file():
@@ -1376,7 +1372,14 @@ def do_relink_subpkgs(tgt):
     # recreate symlinks
     for pn, pv in links.items():
         repo, jpn = pn.split("/")
-        for sn in pv:
+        for sb, sa in pv:
+            # construct the name
+            if sb:
+                sn = f"{jpn}-{sb}"
+            else:
+                sn = jpn
+            if sa:
+                sn = f"{sa.removeprefix('!')}-{sn}-default"
             fp = ddir / repo / sn
             if fp.exists():
                 if not fp.is_symlink():
@@ -1793,14 +1796,12 @@ def do_print_mismatched(tgt):
     for tmpln in tmpls:
         pkgr = _read_pkg(tmpln)
         for spkg in pkgr.subpkg_list:
-            if spkg.pkgname.endswith("-default"):
-                continue
             if not spkg.pkgname.startswith(f"{pkgr.pkgname}-"):
                 print(f"{pkgr.pkgname} -> {spkg.pkgname}")
 
 
 def do_print_broken(tgt):
-    pl, skipmap = _get_unbuilt(False, True)
+    _, skipmap = _get_unbuilt(False, True)
 
     for pkgn, pkgr in skipmap.items():
         print(f"{pkgn}: {pkgr}")
@@ -1983,21 +1984,21 @@ def _bulkpkg(pkgs, statusf, do_build, do_raw, version):
     # this is visited stuff in base-cbuild, we do checks against it later
     # to figure out if to add the implicit base-cbuild "dep" in the topology
     # as without checks we'd be creating random cycles
-    cbvisit = set()
+    cbvisit = {"main/base-cbuild"}
 
-    def handle_recdeps(pn, tp, cbinit=False):
+    def handle_recdeps(pn, tp, visitset=None):
         # in raw mode we don't care about ordering, taking it as is
         if do_raw:
             return True
         # add base-cbuild "dependency" for correct implicit sorting
-        if not cbinit and pn not in cbvisit and pn != "main/base-cbuild":
+        if not visitset and pn not in cbvisit:
             depg.add(pn, "main/base-cbuild")
         # now add the rest of the stuff
         return _add_deps_graph(
             pn,
             tp,
             pvisit,
-            cbvisit,
+            visitset,
             lambda d: _do_with_exc(
                 lambda: template.Template(
                     d,
@@ -2027,7 +2028,7 @@ def _bulkpkg(pkgs, statusf, do_build, do_raw, version):
             False,
             None,
         ),
-        True,
+        cbvisit,
     )
 
     # finally add the "to be done" stuff...
@@ -2256,10 +2257,10 @@ def _collect_blist(pkgs):
         # status files
         if pkg.startswith("status:"):
             if pkg == "status:unbuilt":
-                rpkgs += list(map(lambda v: v[0], _get_unbuilt()))
+                rpkgs += [v[0] for v in _get_unbuilt()]
                 continue
             if pkg == "status:outdated":
-                rpkgs += list(map(lambda v: v[0], _get_unbuilt(True)))
+                rpkgs += [v[0] for v in _get_unbuilt(True)]
                 continue
             with open(pkg.removeprefix("status:")) as inf:
                 rpkgs += _collect_status(inf)
@@ -2562,7 +2563,7 @@ def do_commit(tgt):
         raise errors.CbuildException("failed to resolve git changes")
 
     # mew mew
-    cats = list(map(lambda v: f"{v}/", opt_allowcat.strip().split()))
+    cats = [f"{v}/" for v in opt_allowcat.strip().split()]
 
     chtmpls = {}
 
@@ -2664,7 +2665,7 @@ def do_commit(tgt):
 
     # commit in topologically sorted order where possible, for that
     # we need a sorted list of templates (reuse the bulk build code)
-    itmpls = list(map(lambda v: v[0].full_pkgname, tmplos))
+    itmpls = [v[0].full_pkgname for v in tmplos]
     stmpls = []
     sout = open(os.devnull, "w")
     _bulkpkg(itmpls, sout, stmpls, False, False)
@@ -2681,7 +2682,7 @@ def do_commit(tgt):
 
     # now for each, run git commit...
     for tmpln in stmpls:
-        tmpl, otmpls, tfiles = bulkmap[tmpln]
+        tmpl, otmpl, tfiles = bulkmap[tmpln]
         if otmpl is False:
             # new package
             msg = f"{tmpl.full_pkgname}: new package"
@@ -2719,6 +2720,503 @@ def do_commit(tgt):
                 foreground=True,
                 gitconfig=True,
             )
+
+
+def do_compare(tgt):
+    import hashlib
+    import json
+    import stat
+    import subprocess
+
+    from cbuild.core import chroot, errors, logger, paths, template
+    from cbuild.apk import cli
+
+    if len(cmdline.command) < 2:
+        raise errors.CbuildException("compare needs a template name")
+
+    # we need a bldroot in place
+    chroot.chroot_check()
+
+    # just in case
+    paths.prepare()
+
+    pkgn = cmdline.command[1]
+    tarch = opt_arch if opt_arch else chroot.host_cpu()
+
+    acache = paths.cbuild_cache() / "apk" / tarch
+
+    tmpl = template.Template(
+        pkgn,
+        tarch,
+        True,
+        False,
+        (1, 1),
+        False,
+        False,
+        None,
+        target="lint",
+    )
+    if not tmpl.is_built(True):
+        raise errors.CbuildException(f"'{pkgn}' is not built locally")
+
+    # do a total origin query, remote only
+    if not opt_nonet:
+        # fetch remote indexes
+        chroot.update(tmpl)
+        # only then query
+        rq = cli.query(
+            ["name", "version", "repositories"],
+            ["--match", "origin", tmpl.pkgname],
+            tmpl,
+            allow_local=False,
+            use_stage=False,
+        )
+        if rq is None:
+            raise errors.CbuildException(f"failed to query remote for '{pkgn}'")
+    else:
+        rq = []
+
+    # define a function we'll be using to dump both indexes and packages
+    def _adbdump(file):
+        sp = subprocess.run(
+            [paths.apk(), "adbdump", "--format=json", file],
+            capture_output=True,
+            check=False,
+        )
+        if sp.returncode != 0 or len(sp.stdout) == 0:
+            raise errors.CbuildException(f"failed to dump ADB '{file}'")
+        return json.loads(sp.stdout.decode())
+
+    # build a map of repo hashes for querying cache files
+    # then use it to build a mapping of pkg names to truncated hashes for cache
+    repoh = {}
+    pkg_hashes = {}
+    for entry in rq:
+        for rp in entry["repositories"]:
+            if rp not in repoh:
+                hf = hashlib.sha256(rp.encode()).hexdigest()[0:8]
+                idxp = acache / f"APKINDEX.{hf}.tar.gz"
+                if not idxp.is_file():
+                    raise errors.CbuildException(
+                        f"no matching index file for '{rp}'"
+                    )
+                repoh[rp] = idxp
+    for ip in repoh.values():
+        jl = _adbdump(ip)
+        if "packages" not in jl:
+            raise errors.CbuildException(f"malformed index '{ip}'")
+        for entry in jl["packages"]:
+            en = entry["name"]
+            eh = entry["hashes"][0:8]
+            pkg_hashes[en] = eh
+
+    trepo = tmpl.repository
+    repop = paths.repository()
+
+    def _resolve_pkg(
+        pkgname,
+        pkgver,
+        pkgrel,
+        repob,
+    ):
+        pkgf = f"{pkgname}-{pkgver}-r{pkgrel}.apk"
+        if pkgname.endswith("-dbg"):
+            return repob / "debug" / tarch / pkgf
+        return repob / tarch / pkgf
+
+    def _resolve_pkgs(pkg, pkgm):
+        pkgr = repop / trepo
+        mpkg = _resolve_pkg(pkg.pkgname, pkg.pkgver, pkg.pkgrel, pkgr)
+        if not mpkg.is_file():
+            raise errors.CbuildException(
+                f"'{pkg.pkgname}' does not exist in '{pkgr}'"
+            )
+        pkgm[pkg.pkgname] = mpkg
+        for apkg, adesc, iif, takef in template.autopkgs:
+            mpkg = _resolve_pkg(
+                f"{pkg.pkgname}-{apkg}", pkg.pkgver, pkg.pkgrel, pkgr
+            )
+            if mpkg.is_file():
+                pkgm[f"{pkg.pkgname}-{apkg}"] = mpkg
+
+    # resolve local package paths
+    lpkg_map = {}
+    _resolve_pkgs(tmpl, lpkg_map)
+    # resolve each subpackage
+    for sp in tmpl.subpkg_list:
+        _resolve_pkgs(sp, lpkg_map)
+
+    # resolve and fetch all remote packages, build an equivalent list
+    rpkg_map = {}
+    missing_list = []
+
+    # go over each remote entry and build its real filename and map it
+    # also build a list of missing packages to fetch
+    for entry in rq:
+        fn = f"{entry['name']}-{entry['version']}.{pkg_hashes[entry['name']]}.apk"
+        pkgp = acache / fn
+        rpkg_map[entry["name"]] = pkgp
+        if not pkgp.is_file():
+            missing_list.append(entry["name"])
+
+    # fetch anything that's missing
+    if missing_list:
+        fl = subprocess.run(
+            [
+                paths.apk(),
+                "fetch",
+                "-o",
+                acache,
+                "--pkgname-spec",
+                "${name}-${version}.${hash:8}.apk",
+                *missing_list,
+            ],
+            check=False,
+        )
+        if fl.returncode != 0:
+            raise errors.CbuildException("failed to fetch packages")
+
+    # verify we have everything
+    for en, pkgp in rpkg_map.items():
+        if not pkgp.is_file():
+            raise errors.CbuildException(f"missing remote file '{pkgp}'")
+
+    # also transform the adbdumps into something useful
+    def _dump_pkg(f):
+        ad = _adbdump(f)
+        inf = ad["info"]
+        # direct field mappings
+        res = {
+            "version": inf["version"],
+            "description": inf["description"],
+            "license": inf["license"],
+            "url": inf["url"],
+            "installed-size": int(inf["installed-size"]),
+        }
+        # any optional metadata we track
+        res["depends"] = inf.get("depends", [])
+        res["provides"] = inf.get("provides", [])
+        res["install-if"] = inf.get("install-if", [])
+        # now translate paths into something nicer
+        paths = []
+        for p in ad.get("paths", []):
+            if "name" not in p:
+                # root, skip it, we don't care
+                continue
+            # path (dirs end with /), acl, size; -1 size is a link
+            dpath = f"/{p['name']}"
+            pfiles = p.get("files", [])
+            paths.append((dpath, p["acl"], "directory", len(pfiles)))
+            # now files
+            for fp in pfiles:
+                fsz = -1
+                ftype = "link"
+                if "target" not in fp:
+                    # not a symlink
+                    fsz = int(fp["size"])
+                    ftype = "file"
+                paths.append((f"{dpath}/{fp['name']}", fp["acl"], ftype, fsz))
+        # sort the paths in reverse order so we can drop extra directories
+        paths.sort(key=lambda v: v[0], reverse=True)
+        defacl = {"mode": 0o755, "user": "root", "group": "root"}
+        # now go over it and if we encounter a directory with default mode
+        # (root:root 755) that has files, drop its entry; additionally, for
+        # any directory entry first encountered, drop any parent entries
+        # that have no files and have default mode
+        maxl = len(paths)
+        for idx in range(maxl):
+            if paths[idx] is None:
+                # skip over whatever may have been removed before
+                continue
+            path, acl, ftype, fsz = paths[idx]
+            if ftype != "directory":
+                continue
+            if fsz != 0 and acl == defacl:
+                paths[idx] = None
+            # now descend
+            spath = path
+            for sidx in range(idx + 1, maxl):
+                rsl = spath.rfind("/")
+                if rsl < 0:
+                    break
+                spath = spath[0:rsl]
+                ppath, pacl, pftype, pfsz = paths[sidx]
+                if ppath != spath:
+                    # we encountered probably a file; handle on parent iter
+                    break
+                if pftype != "directory":
+                    # this should never happen given the above but
+                    break
+                if pfsz != 0 or pacl != defacl:
+                    # non-empty or different acl; handle on next iter
+                    break
+                # else this matches, drop the entry
+                paths[sidx] = None
+        # now remove gaps
+        npaths = []
+        for p in paths:
+            if p is None:
+                continue
+            npaths.append(p)
+        res["paths"] = npaths
+        return res
+
+    ldumps = {}
+    rdumps = {}
+
+    for en, pkgp in lpkg_map.items():
+        ldumps[en] = _dump_pkg(pkgp)
+    for en, pkgp in rpkg_map.items():
+        rdumps[en] = _dump_pkg(pkgp)
+
+    log = logger.get()
+    need_nl = False
+
+    # initial comparison: check if the package list changed at all
+    lpkgs = sorted(lpkg_map.keys())
+    rpkgs = sorted(rpkg_map.keys())
+    if lpkgs != rpkgs:
+        dropped = []
+        added = []
+        for p in rpkgs:
+            if p not in lpkg_map:
+                dropped.append(p)
+        for p in lpkgs:
+            if p not in rpkg_map:
+                added.append(p)
+        if added or dropped:
+            log.out_plain("\f[bold]ADDED/REMOVED PACKAGES:\f[]")
+        for d in dropped:
+            log.out_plain(f" \f[bold,red]- {d}\f[]")
+        for d in added:
+            log.out_plain(f" \f[bold,green]+ {d}\f[]")
+        # marker
+        need_nl = True
+
+    # just so it's easier to compare
+    dummy_pkg = {
+        "version": None,
+        "description": None,
+        "license": None,
+        "url": None,
+        "installed-size": None,
+        "paths": [],
+    }
+
+    # make a sorted list of all package names (on either end)
+    # and build a map containing 2-tuples, with each (may be None)
+    allpkgs = {}
+    allnames = {}
+    for pn in lpkgs:
+        allnames[pn] = True
+    for pn in rpkgs:
+        allnames[pn] = True
+    for pn in sorted(allnames.keys()):
+        allpkgs[pn] = (rdumps.get(pn, dummy_pkg), ldumps.get(pn, dummy_pkg))
+
+    def _compare_field(fname, remote, local):
+        remote = remote[fname]
+        local = local[fname]
+        # now compare
+        if local == remote:
+            return False
+        elif local and remote and local != remote:
+            log.out_plain(f"  -{fname}: \f[red]{remote}\f[]")
+            log.out_plain(f"  +{fname}: \f[green]{local}\f[]")
+        elif local:
+            log.out_plain(f"  +{fname}: \f[green]{local}\f[]")
+        else:
+            log.out_plain(f"  -{fname}: \f[red]{remote}\f[]")
+        return True
+
+    def _humanize(bsz):
+        if abs(bsz) > (1024 * 1024):
+            return f"{bsz / (1024 * 1024):.2f} MiB"
+        elif abs(bsz) > 1024:
+            return f"{bsz / 1024:.2f} KiB"
+        else:
+            return f"{bsz} B"
+
+    def _compare_size(fname, remote, local):
+        remote = remote[fname] or 0
+        local = local[fname] or 0
+        diff = local - remote
+        pfx = "~"
+        if diff == 0:
+            return False
+        elif diff > 0:
+            color = "green"
+            prn = f"+{_humanize(diff)}"
+            if not remote:
+                pfx = "+"
+        else:
+            color = "red"
+            prn = _humanize(diff)
+            if not local:
+                pfx = "-"
+        log.out_plain(
+            f"  {pfx}{fname}: {_humanize(local)} (\f[{color}]{prn}\f[])"
+        )
+
+    def _compare_deps(fname, fdesc, remote, local):
+        remote = remote.get(fname, [])
+        local = local.get(fname, [])
+        added = []
+        removed = []
+        for d in remote:
+            if d not in local:
+                removed.append(d)
+        for d in local:
+            if d not in remote:
+                added.append(d)
+        if removed:
+            log.out_plain(f"\n  \f[bold]Removed {fdesc}:\f[]")
+            for d in sorted(removed):
+                log.out_plain(f"    \f[red]-{d}\f[]")
+        if added:
+            log.out_plain(f"\n  \f[bold]Added {fdesc}:\f[]")
+            for d in sorted(added):
+                log.out_plain(f"    \f[green]+{d}\f[]")
+        return (len(added) + len(removed)) > 0
+
+    def _strmode(mode):
+        ret = []
+        ret.append("r" if mode & stat.S_IRUSR else "-")
+        ret.append("w" if mode & stat.S_IWUSR else "-")
+        match mode & (stat.S_IXUSR | stat.S_ISUID):
+            case 0:
+                ret.append("-")
+            case stat.S_IXUSR:
+                ret.append("x")
+            case stat.S_ISUID:
+                ret.append("S")
+            case _:
+                ret.append("s")
+        ret.append("r" if mode & stat.S_IRGRP else "-")
+        ret.append("w" if mode & stat.S_IWGRP else "-")
+        match mode & (stat.S_IXGRP | stat.S_ISGID):
+            case 0:
+                ret.append("-")
+            case stat.S_IXGRP:
+                ret.append("x")
+            case stat.S_ISGID:
+                ret.append("S")
+            case _:
+                ret.append("s")
+        ret.append("r" if mode & stat.S_IROTH else "-")
+        ret.append("w" if mode & stat.S_IWOTH else "-")
+        match mode & (stat.S_IXOTH | stat.S_ISVTX):
+            case 0:
+                ret.append("-")
+            case stat.S_IXOTH:
+                ret.append("x")
+            case stat.S_ISVTX:
+                ret.append("T")
+            case _:
+                ret.append("t")
+        return "".join(ret)
+
+    def _compare_path(remf, locf, oldsz=None):
+        if remf is None:
+            path, acl, ftype, fsz = locf
+            color = "green"
+            sign = "+"
+        elif locf is None:
+            path, acl, ftype, fsz = remf
+            color = "red"
+            sign = "-"
+        else:
+            _compare_path(remf, None)
+            _compare_path(None, locf, remf[3])
+            return
+        # print one path
+        stype = ftype[0].upper()
+        smode = _strmode(acl["mode"])
+        bstr = f"\f[{color},bold]{sign}{stype}:\f[] {path}"
+        if stype != "L":
+            bstr += f" [\f[bold]{smode}\f[]]"
+        bstr += f" {{\f[bold]{acl['user']}:{acl['group']}\f[]}}"
+        if stype == "D" and fsz > 0:
+            bstr += f" (\f[bold]{fsz} entries\f[])"
+        elif stype == "F":
+            diffs = None
+            if oldsz:
+                diff = fsz - oldsz
+                if diff > 0:
+                    diffs = f"\f[green]+{_humanize(diff)}\f[]"
+                elif diff < 0:
+                    diffs = f"\f[red]{_humanize(diff)}\f[]"
+            if diffs:
+                bstr += f" (\f[bold]{_humanize(fsz)}, {diffs})"
+            else:
+                bstr += f" (\f[bold]{_humanize(fsz)}\f[])"
+        log.out_plain(f"    {bstr}")
+
+    def _compare_paths(remote, local):
+        remote = remote["paths"]
+        local = local["paths"]
+        # build a combined path map
+        pathmap = {}
+        for p in remote:
+            pathmap[p[0]] = (p, None)
+        for p in local:
+            pn = p[0]
+            if pn in pathmap:
+                # remote path exists
+                remp = pathmap[pn][0]
+                if remp == p:
+                    # remote path is identical so we don't care
+                    del pathmap[pn]
+                else:
+                    # local path is changed from remote
+                    pathmap[pn] = (pathmap[pn][0], p)
+            else:
+                # only local path exists
+                pathmap[pn] = (None, p)
+        # flatten it and sort for presentation
+        pathlist = sorted(pathmap.keys())
+        if len(pathlist) > 0:
+            log.out_plain("\n  \f[bold]Changed paths:\f[]")
+        else:
+            # bail
+            return False
+        # now dump the information
+        for cp in pathlist:
+            _compare_path(*pathmap[cp])
+        return True
+
+    # now we can finally do some comparisons...
+    for pn, ptup in allpkgs.items():
+        changed = False
+        if need_nl:
+            log.out_plain("")
+        need_nl = True
+        # deconstruct to get each side
+        rpkg, lpkg = ptup
+        log.out_plain(f"\f[bold]{pn}:\f[]")
+        # mandatory: version, description, license, url, installed-size
+        if _compare_field("version", rpkg, lpkg):
+            changed = True
+        if _compare_field("description", rpkg, lpkg):
+            changed = True
+        if _compare_field("license", rpkg, lpkg):
+            changed = True
+        if _compare_field("url", rpkg, lpkg):
+            changed = True
+        if _compare_size("installed-size", rpkg, lpkg):
+            changed = True
+        # optional: depends, provides, install-if
+        if _compare_deps("depends", "dependencies", rpkg, lpkg):
+            changed = True
+        if _compare_deps("provides", "providers", rpkg, lpkg):
+            changed = True
+        if _compare_deps("install-if", "install-if", rpkg, lpkg):
+            changed = True
+        # finally, paths
+        if _compare_paths(rpkg, lpkg):
+            changed = True
+        if not changed:
+            log.out_plain(" No changes.")
 
 
 def do_interactive(tgt):
@@ -2802,6 +3300,7 @@ command_handlers = {
     "chroot": (do_pkg, "Enter an interactive bldroot chroot"),
     "clean": (do_clean, "Clean the build directory"),
     "commit": (do_commit, "Commit the changes in the template"),
+    "compare": (do_compare, "Compare the local build with the remote repo"),
     "configure": (do_pkg, "Run up to configure phase of a template"),
     "cycle-check": (
         do_cycle_check,
@@ -2988,10 +3487,12 @@ def fire():
         )
         sys.exit(1)
 
-    build.register_hooks()
+    if not build.register_hooks():
+        sys.exit(1)
+
     template.register_cats(opt_allowcat.strip().split())
 
-    ret, failed, retcode = fire_cmd()
+    _, failed, retcode = fire_cmd()
 
     if failed:
         sys.exit(1)

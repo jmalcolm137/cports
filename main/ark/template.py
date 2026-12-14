@@ -1,5 +1,5 @@
 pkgname = "ark"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # kerfuffle-extracttest: needs arj/unar etc
@@ -37,11 +37,11 @@ pkgdesc = "KDE archive manager"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/ark"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/ark-{pkgver}.tar.xz"
-sha256 = "ef1e6c47fb17e57271917f71d72cd093eee7c88bcdf679753958498dae6d43a0"
+sha256 = "09bf4fb6e0a5624c20de58c15fcbfce9e9d55ae5df9daeed289a253cea4dd463"
 options = ["etcfiles"]
 
 
-@subpackage("ark-computils")
+@split("computils")
 def _(self):
     self.subdesc = "default de/compression utilities"
     self.install_if = [self.parent]

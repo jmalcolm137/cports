@@ -1,5 +1,5 @@
 pkgname = "khelpcenter"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -34,4 +34,4 @@ pkgdesc = "KDE application documentation viewer"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/khelpcenter"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/khelpcenter-{pkgver}.tar.xz"
-sha256 = "3be3417b8326ee49a02e83a6187698d777207f97d2ed8973b3375524798eb44c"
+sha256 = "06eb7b7e87472022abaad5af41c9f4f588e596adb74f93fc840155acf6fa39a3"

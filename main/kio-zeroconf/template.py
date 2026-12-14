@@ -1,5 +1,5 @@
 pkgname = "kio-zeroconf"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DBUILD_WITH_QT6=ON"]
@@ -23,5 +23,5 @@ url = "https://invent.kde.org/network/kio-zeroconf"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kio-zeroconf-{pkgver}.tar.xz"
 )
-sha256 = "bdd749cfa7d4fca112413cf844c9619f031adb025bd4d48f9f575d5afad53aa2"
+sha256 = "aa2498151152d37862ec286964c1babef804d538d03f6ffffeeb2007549d7198"
 hardening = ["vis"]

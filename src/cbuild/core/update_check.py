@@ -255,7 +255,7 @@ class UpdateCheck:
         if not req:
             return ret
 
-        reqs = list(set(map(lambda v: v[1], re.findall(rx, req))))
+        reqs = list({v[1] for v in re.findall(rx, req)})
         if len(reqs) == 0:
             return ret
 
@@ -291,7 +291,7 @@ class UpdateCheck:
             # TODO: cran, crates.io
             if "sourceforge.net/sourceforge" in url:
                 pn = url.split("/")[4]
-                url = f"https://sourceforge.net/projects/{pn}/rss?limit=200"
+                url = f"https://sourceforge.net/projects/{pn}/rss?limit=100"
             elif "launchpad.net" in url:
                 pn = url.split("/")[3]
                 url = f"https://launchpad.net/{pn}/+download"
@@ -407,9 +407,9 @@ class UpdateCheck:
         reqs = re.findall(rx, req)
 
         if rxg is not None:
-            vl = list(map(lambda v: v[rxg].replace("_", "."), reqs))
+            vl = [v[rxg].replace("_", ".") for v in reqs]
         else:
-            vl = list(map(lambda v: v.replace("_", "."), reqs))
+            vl = [v.replace("_", ".") for v in reqs]
 
         # record for a summary
         self.status[url] = (True, succ, len(vl))

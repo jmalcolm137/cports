@@ -1,5 +1,5 @@
 pkgname = "akonadi-mime"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # broken for some reason
@@ -31,10 +31,10 @@ url = "https://community.kde.org/KDE_PIM"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/akonadi-mime-{pkgver}.tar.xz"
 )
-sha256 = "1f260c099b01ff5eefcba3c9d706b7ece17b251a5719afa43d8f40cdef0daaf5"
+sha256 = "c3ef3578ee9a9cd3318f877eda316d2dfdaa2067c81517c5ea743a49c1d0d74a"
 
 
-@subpackage("akonadi-mime-devel")
+@split("devel")
 def _(self):
     self.depends += ["akonadi-devel"]
     return self.default_devel()

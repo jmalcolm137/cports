@@ -1,5 +1,5 @@
 pkgname = "kwalletmanager"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -31,5 +31,5 @@ url = "https://invent.kde.org/utilities/kwalletmanager"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kwalletmanager-{pkgver}.tar.xz"
 )
-sha256 = "579cf90c9d6e9aa9ff103747208c66a172efcf3338a5f0d7384e63c79e17b66a"
+sha256 = "ab0d9448c5208431171083a52d94bef1d81b926f25c81a5cdb41e782a4e4f311"
 hardening = ["vis"]

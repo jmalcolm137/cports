@@ -1,6 +1,6 @@
 pkgname = "polkit"
 pkgver = "128"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 configure_args = [
     "-Dsession_tracking=elogind",
@@ -57,6 +57,6 @@ def post_install(self):
     self.install_service(self.files_path / "polkitd")
 
 
-@subpackage("polkit-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

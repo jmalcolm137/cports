@@ -1,5 +1,5 @@
 pkgname = "kweathercore"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # needs to get location
@@ -23,10 +23,10 @@ url = "https://invent.kde.org/libraries/kweathercore"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kweathercore-{pkgver}.tar.xz"
 )
-sha256 = "a8a5ad8ab8c10f3e8352aaa6e0bdf746a489b78f3ebed7e53e4d42d520994961"
+sha256 = "c93183c1df4690381c1aee31b73d8218f236dce2e2819b80269a14f0f55428ad"
 
 
-@subpackage("kweathercore-devel")
+@split("devel")
 def _(self):
     self.depends += ["qt6-qtbase-devel"]
     return self.default_devel()

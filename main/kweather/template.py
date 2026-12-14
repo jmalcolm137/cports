@@ -1,6 +1,6 @@
 pkgname = "kweather"
-pkgver = "26.08.2"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
     "cmake",
@@ -28,4 +28,4 @@ pkgdesc = "KDE Weather application"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kweather"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kweather-{pkgver}.tar.xz"
-sha256 = "b666c8f4f8bc6669512ec244f119bfdb2256338595f2cd2c58095c9a2349bdf1"
+sha256 = "7e7c9a42076f41d104c4e64cf21f84d68e8344c3e6317c7c74f7fac33561848f"

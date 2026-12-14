@@ -1,5 +1,5 @@
 pkgname = "libkcddb"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = ["-DQT_MAJOR_VERSION=6"]
@@ -26,10 +26,10 @@ pkgdesc = "KDE library for retrieving audio metadata"
 license = "GPL-2.0-or-later AND LGPL-2.0-or-later"
 url = "https://invent.kde.org/multimedia/libkcddb"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libkcddb-{pkgver}.tar.xz"
-sha256 = "cf1594adca2444aef8fadfc1c19bb9e803cae5f43de44a46871fc6cf48121e21"
+sha256 = "64b05d782567ed3d16776f5cb04c1f1db20d0772af32a883328c91c49a88e150"
 
 
-@subpackage("libkcddb-devel")
+@split("devel")
 def _(self):
     self.depends += ["kconfig-devel"]
     return self.default_devel()

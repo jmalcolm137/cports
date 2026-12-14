@@ -1,6 +1,6 @@
 # update linux-rpi-zfs-bin when bumping
 pkgname = "linux-rpi"
-pkgver = "6.18.60"
+pkgver = "6.18.67"
 pkgrel = 0
 archs = ["aarch64"]
 build_style = "linux_kernel"
@@ -8,7 +8,7 @@ configure_args = ["FLAVOR=rpi", f"RELEASE={pkgrel}"]
 make_dir = "build"
 # necessary for efistub
 make_env = {"CBUILD_BYPASS_STRIP_WRAPPER": "1"}
-_commit = "31a34885388835dce2460744d7961f2b9e7dc416"
+_commit = "7b0090ac2e6ef164e94320a1a8e1617f542510f7"
 hostmakedepends = ["base-kernel-devel"]
 depends = ["base-kernel"]
 provides = ["linux"]
@@ -18,7 +18,7 @@ pkgdesc = (
 license = "GPL-2.0-only"
 url = "https://github.com/raspberrypi/linux"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "aee7b071ba21be6cb034cc716504fd9184b2551b6198eddaaf8050ca07c0ee20"
+sha256 = "47e1b722b750642d04b4977725c9aa12bc347d00954cc7a8890118cc17fa57b3"
 # no meaningful checking to be done
 options = [
     "!ci",
@@ -34,7 +34,7 @@ options = [
 ]
 
 if self.current_target == "custom:generate-configs":
-    hostmakedepends += ["base-cross", "ncurses-devel"]
+    hostmakedepends += ["llvm-clang-cross", "ncurses-devel"]
 elif self.profile.cross:
     broken = "linux-devel does not come out right"
 
@@ -44,14 +44,14 @@ def post_patch(self):
     self.rm("arch/arm64/boot/dts/overlays/README")
 
 
-@subpackage("linux-rpi-devel")
+@split("devel")
 def _(self):
-    self.depends += ["clang"]
+    self.depends += ["llvm-clang"]
     self.options = ["foreignelf", "execstack", "!scanshlibs"]
     return ["usr/src", "usr/lib/modules/*/build"]
 
 
-@subpackage("linux-rpi-dbg", self.build_dbg)
+@split("dbg", self.build_dbg)
 def _(self):
     self.options = [
         "!scanrundeps",

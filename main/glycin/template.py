@@ -1,6 +1,6 @@
 # keep in sync with glycin-gtk4 and glycin-loaders
 pkgname = "glycin"
-pkgver = "2.2.1"
+pkgver = "2.2.6"
 pkgrel = 0
 build_style = "meson"
 prepare_after_patch = True
@@ -32,7 +32,7 @@ pkgdesc = "Sandboxed and extendable image decoding"
 license = "MPL-2.0 OR LGPL-2.1-or-later"
 url = "https://gitlab.gnome.org/GNOME/glycin"
 source = f"$(GNOME_SITE)/glycin/{pkgver[:-2]}/glycin-{pkgver}.tar.xz"
-sha256 = "937ae571d76c0de5e59db944d1194981360be37ee97875729781bc3816ddeafe"
+sha256 = "6a114aa1117ec2d7bd578c8cefd235d993304dedfd1a62575dc31be9a146b791"
 # gobject-introspection
 # check: for some divine reason, it always passes locally and never on the builders (??)
 options = ["!cross", "!check"]
@@ -53,7 +53,7 @@ def init_build(self):
     del self.make_env["CARGO_BUILD_TARGET"]
 
 
-@subpackage("glycin-devel")
+@split("devel")
 def _(self):
     # transitional
     self.provides = [self.with_pkgver("libglycin-devel")]
@@ -61,7 +61,7 @@ def _(self):
     return self.default_devel()
 
 
-@subpackage("glycin-loaders-none")
+@split("loaders-none")
 def _(self):
     self.subdesc = "no additional loaders"
     self.depends = [self.parent]

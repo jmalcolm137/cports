@@ -1,5 +1,5 @@
 pkgname = "podman"
-pkgver = "6.1.4"
+pkgver = "6.2.1"
 pkgrel = 0
 build_style = "go"
 # for install.bin compat
@@ -27,6 +27,7 @@ makedepends = [
     "lvm2-devel",
     "sqlite-devel",
 ]
+checkdepends = ["perl"]
 depends = [
     "aardvark-dns",
     "catatonit",
@@ -50,7 +51,7 @@ pkgdesc = "Container and image management tool"
 license = "Apache-2.0"
 url = "https://podman.io"
 source = f"https://github.com/containers/podman/archive/v{pkgver}.tar.gz"
-sha256 = "200fd9b4b6d820cae24fc99d8e290ec945512365cf3cda8283b3905c0c284ea8"
+sha256 = "10a56f6a36c4f7ea19956d7298615a6ff1f46978fc36d31dfe31be14899d10fb"
 # nah
 options = ["!check"]
 
@@ -71,14 +72,14 @@ def install(self):
     )
     self.install_service(self.files_path / "podman")
     self.install_service(self.files_path / "podman.user")
-    self.install_service(self.files_path / "podman-docker")
-    self.install_service(self.files_path / "podman-restart")
-    self.install_file(
-        self.files_path / "podman-docker.libexec",
-        "usr/lib",
-        name="podman-docker",
-        mode=0o755,
-    )
+    for f in ["docker", "healthcheck", "restart"]:
+        self.install_service(self.files_path / f"podman-{f}")
+        self.install_file(
+            self.files_path / f"podman-{f}.libexec",
+            "usr/lib",
+            name=f"podman-{f}",
+            mode=0o755,
+        )
 
     self.uninstall("usr/share/man/man?/podman-quadlet*", glob=True)
     self.uninstall("usr/share/man/man?/quadlet.*", glob=True)

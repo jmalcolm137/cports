@@ -1,6 +1,6 @@
 pkgname = "fcitx5-qt"
 pkgver = "5.1.14"
-pkgrel = 2
+pkgrel = 3
 build_style = "cmake"
 configure_args = [
     "-DBUILD_SHARED_LIBS=ON",
@@ -38,6 +38,6 @@ def post_install(self):
     self.install_license("LICENSES/BSD-3-Clause.txt")
 
 
-@subpackage("fcitx5-qt-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

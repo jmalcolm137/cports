@@ -1,35 +1,39 @@
 pkgname = "rust"
-pkgver = "1.99.1"
+pkgver = "1.100.1"
 pkgrel = 0
+_llvm_majver = 23
 hostmakedepends = [
     "cargo-bootstrap",
     "cmake",
     "curl",
     "libffi8-devel",
     "libxml2-devel",
-    "llvm-devel",
-    "llvm-tools",
+    f"llvm{_llvm_majver}-devel",
+    "llvm-clang-wasi",
     "ncurses-devel",
     "pkgconf",
     "python",
-    "wasi-clang",
     "zlib-ng-compat-devel",
     "zstd-devel",
 ]
 makedepends = [
     "libffi8-devel",
     "libxml2-devel",
-    "llvm-devel",
+    f"llvm{_llvm_majver}-devel",
     "ncurses-devel",
     "zlib-ng-compat-devel",
     "zstd-devel",
 ]
-depends = [self.with_pkgver("rust-std"), "clang", "musl-devel"]
+depends = [
+    f"llvm{_llvm_majver}-clang",
+    "musl-devel",
+    self.with_pkgver("rust-std"),
+]
 pkgdesc = "Rust programming language"
 license = "MIT OR Apache-2.0"
 url = "https://rust-lang.org"
 source = f"https://static.rust-lang.org/dist/rustc-{pkgver}-src.tar.xz"
-sha256 = "6451598a99e77f07571960f6b21d577399d3a30f33e80cbd2e3a4aae6535d265"
+sha256 = "0478d9d8c0e462dfc51bc277c77dab80de8f93d83a39ad8f258bf92e6678a5ad"
 tool_flags = {
     "RUSTFLAGS": [
         # make the std debugging symbols point to rust-src
@@ -42,12 +46,13 @@ env = {
     "OPENSSL_NO_VENDOR": "1",
     "RUST_BACKTRACE": "1",
     "WASI_SDK_PATH": "/usr",
+    "RUST_MIN_STACK": "8388608",
 }
 # disable check at least for now
 # lto always breaks across major llvm vers because of consumer/reader mismatch,
 # because it builds some not useful C stuff that is part of rust
 # we manually enable it below for librustc_driver itself
-options = ["!check", "!lto"]
+options = ["!check", "!lto", "llvmflags"]
 
 if self.profile.cross:
     hostmakedepends += ["rust"]
@@ -63,8 +68,8 @@ if self.current_target == "custom:bootstrap":
     #
     # since there is just one static switch, we need static llvm
     # for both host and target rustc builds
-    hostmakedepends += ["llvm-devel-static", "xz"]
-    makedepends += ["llvm-devel-static"]
+    hostmakedepends += [f"llvm{_llvm_majver}-devel-static", "xz"]
+    makedepends += [f"llvm{_llvm_majver}-devel-static"]
     # avoid debug cflags and so on for vendor libs
     options += ["!debug"]
 
@@ -76,14 +81,11 @@ def post_patch(self):
     cargo.clear_vendor_checksums(self, "libc-0.2.155")
     cargo.clear_vendor_checksums(self, "libc-0.2.158")
     cargo.clear_vendor_checksums(self, "libc-0.2.164")
-    cargo.clear_vendor_checksums(self, "libc-0.2.168")
     cargo.clear_vendor_checksums(self, "libc-0.2.169")
     cargo.clear_vendor_checksums(self, "libc-0.2.172")
-    cargo.clear_vendor_checksums(self, "libc-0.2.183")
     cargo.clear_vendor_checksums(self, "libc-0.2.184")
     cargo.clear_vendor_checksums(self, "libc-0.2.186")
     cargo.clear_vendor_checksums(self, "libc-0.2.189")
-    cargo.clear_vendor_checksums(self, "cc-1.2.0")
     cargo.clear_vendor_checksums(self, "cc-1.2.13")
     cargo.clear_vendor_checksums(self, "cc-1.2.16")
     cargo.clear_vendor_checksums(self, "cc-1.2.19")
@@ -164,7 +166,7 @@ unsafe extern "C" {}
     # check src/bootstrap/src/utils/change_tracker.rs
     with open(self.cwd / "bootstrap.toml", "w") as cfg:
         cfg.write(f"""
-change-id = 160100
+change-id = 162423
 
 [llvm]
 ninja = false
@@ -192,7 +194,7 @@ vendor = true
 
 extended = {_extended}
 
-tools = [{", ".join(map(lambda v: '"' + v + '"', _tools))}]
+tools = [{", ".join(('"' + v + '"') for v in _tools)}]
 
 profiler = {_profiler}
 
@@ -238,10 +240,10 @@ compression-profile = 'fast'
 
 cc = '{self.get_tool("CC", target="host")}'
 cxx = '{self.get_tool("CXX", target="host")}'
-ar = '/usr/bin/llvm-ar'
-ranlib = '/usr/bin/llvm-ranlib'
+ar = '/usr/bin/llvm-ar-{_llvm_majver}'
+ranlib = '/usr/bin/llvm-ranlib-{_llvm_majver}'
 linker = '{self.get_tool("CC", target="host")}'
-llvm-config = '/usr/bin/llvm-config'
+llvm-config = '/usr/bin/llvm-config-{_llvm_majver}'
 crt-static = false
 
 """)
@@ -252,10 +254,10 @@ crt-static = false
 
 cc = '{self.get_tool("CC")}'
 cxx = '{self.get_tool("CXX")}'
-ar = '/usr/bin/llvm-ar'
-ranlib = '/usr/bin/llvm-ranlib'
+ar = '/usr/bin/llvm-ar-{_llvm_majver}'
+ranlib = '/usr/bin/llvm-ranlib-{_llvm_majver}'
 linker = '{self.get_tool("CC")}'
-llvm-config = '/usr/bin/llvm-config'
+llvm-config = '/usr/bin/llvm-config-{_llvm_majver}'
 crt-static = false
 """)
         # wasm targets for non-bootstrap
@@ -444,16 +446,16 @@ def install(self):
         f.symlink_to(rlibf.relative_to(f.parent))
 
 
-@subpackage("rust-wasm")
+@split("wasm")
 def _(self):
     self.pkgdesc = "WebAssembly targets"
-    self.depends = [self.parent, "lld", "wasi-libc"]
+    self.depends = [self.parent, "llvm-lld", "wasi-libc"]
     self.options = ["!strip"]
 
     return ["usr/lib/rustlib/wasm32-*"]
 
 
-@subpackage("rust-clippy")
+@split("clippy")
 def _(self):
     self.pkgdesc = "Lints to catch common mistakes"
     self.depends = [self.parent]
@@ -464,7 +466,7 @@ def _(self):
     ]
 
 
-@subpackage("rust-rustfmt")
+@split("rustfmt")
 def _(self):
     self.pkgdesc = "Rust code formatter"
     self.depends = [self.parent]
@@ -476,7 +478,7 @@ def _(self):
     ]
 
 
-@subpackage("rust-std")
+@split("std")
 def _(self):
     self.subdesc = "static rlibs"
     self.options = ["!strip"]
@@ -487,7 +489,7 @@ def _(self):
     ]
 
 
-@subpackage("rust-src")
+@split("src")
 def _(self):
     self.subdesc = "source"
 

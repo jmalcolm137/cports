@@ -1,6 +1,6 @@
 pkgname = "unbound"
 pkgver = "1.26.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-cachedb",
@@ -34,7 +34,7 @@ makedepends = [
     "libexpat-devel",
     "libsodium-devel",
     "nghttp2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "protobuf-c-devel",
 ]
 depends = ["dns-root-data"]
@@ -58,15 +58,15 @@ def post_install(self):
     self.install_service(self.files_path / "unbound")
 
 
-@subpackage("unbound-libs")
+@split("libs")
 def _(self):
     self.renames = ["libunbound"]
 
     return self.default_libs()
 
 
-@subpackage("unbound-devel")
+@split("devel")
 def _(self):
-    self.depends += ["openssl3-devel", "libsodium-devel"]
+    self.depends += ["openssl4-devel", "libsodium-devel"]
 
     return self.default_devel()

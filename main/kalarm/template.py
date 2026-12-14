@@ -1,5 +1,5 @@
 pkgname = "kalarm"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -19,7 +19,6 @@ makedepends = [
     "akonadi-mime-devel",
     "kauth-devel",
     "kcalendarcore-devel",
-    "kcalutils-devel",
     "kcodecs-devel",
     "kcompletion-devel",
     "kconfig-devel",
@@ -58,5 +57,5 @@ pkgdesc = "KDE personal alarm scheduler"
 license = "LGPL-2.0-or-later AND GPL-2.0-or-later"
 url = "https://apps.kde.org/kalarm"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kalarm-{pkgver}.tar.xz"
-sha256 = "b8b68cf4c20903adecdacf867df0fe3c538593fca0506a3719fe7d249dd917c4"
+sha256 = "fd03632277bdd3826ae27f9016656f4da11c070ff1eee3cfffd795a6bf536d64"
 options = ["etcfiles"]

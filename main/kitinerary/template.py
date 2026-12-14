@@ -1,6 +1,6 @@
 pkgname = "kitinerary"
-pkgver = "26.08.2"
-pkgrel = 0
+pkgver = "26.12.0"
+pkgrel = 1
 build_style = "cmake"
 # extractortest: difference in AT/österreich key
 # knowledgedbtest: flaky SIBBUS crash in ki18n IsoCodesCache::subdivisionCount from accessing cache (weird pointer stuff)
@@ -21,7 +21,7 @@ makedepends = [
     "kpkpass-devel",
     "libphonenumber-devel",
     "libxml2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "poppler-devel",
     "qt6-qtdeclarative-devel",
     "shared-mime-info",
@@ -32,10 +32,10 @@ pkgdesc = "KDE travel reservation parsing library"
 license = "LGPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kitinerary-{pkgver}.tar.xz"
-sha256 = "5e1f0aeec768747a8e5e93d2e0759fa220f37191c9ce1ca3ffa15898a98a1f43"
+sha256 = "fa4c716bcb6787105d6c541abbfee21b67260465b673853636e926899e8ab1f6"
 
 
-@subpackage("kitinerary-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "kcalendarcore-devel",

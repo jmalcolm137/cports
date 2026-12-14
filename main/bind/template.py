@@ -1,6 +1,6 @@
 pkgname = "bind"
 pkgver = "9.20.30"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = ["--with-libidn2"]
 make_dir = "."
@@ -27,7 +27,7 @@ makedepends = [
     "libxml2-devel",
     "lmdb-devel",
     "nghttp2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "userspace-rcu-devel",
 ]
 checkdepends = ["python-pytest", "python-dnspython"]
@@ -50,19 +50,19 @@ def post_install(self):
     self.install_link("usr/bin/ddns-confgen", "tsig-keygen")
 
 
-@subpackage("bind-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
 
 
-@subpackage("bind-libs")
+@split("libs")
 def _(self):
     # bind has libfoo.so as the symlink,
     # and libfoo-version.so as the main lib
     return ["usr/lib/lib*-*.so"]
 
 
-@subpackage("bind-progs")
+@split("progs")
 def _(self):
     # "cli" utilities that can be used standalone,
     # the rest of the progs are for running bind itself

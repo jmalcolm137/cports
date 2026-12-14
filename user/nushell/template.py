@@ -1,6 +1,6 @@
 pkgname = "nushell"
-pkgver = "0.116.1"
-pkgrel = 0
+pkgver = "0.117.0"
+pkgrel = 1
 build_style = "cargo"
 prepare_after_patch = True
 make_build_args = [
@@ -25,7 +25,7 @@ make_check_args = [
 hostmakedepends = ["cargo-auditable", "pkgconf"]
 makedepends = [
     "libgit2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
     "sqlite-devel",
     "zstd-devel",
@@ -34,7 +34,9 @@ pkgdesc = "Shell with a focus on structured data"
 license = "MIT"
 url = "https://www.nushell.sh"
 source = f"https://github.com/nushell/nushell/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "0cca0c5bc9d9eb608dee00c75b6b511917df6e66c784b034468bab2ff0fbb9b4"
+sha256 = "ccb5640f8f88b48787c946daf87a349972b939c2edbc5a3b4ca6fc0921bddd6b"
+# error: profile name `build` is reserved
+options = ["!check"]
 _plugins = [
     "polars",
     "formats",
@@ -70,7 +72,7 @@ def post_install(self):
 
 
 def _genmod(pname):
-    @subpackage(f"nushell-plugin-{pname}")
+    @split(f"plugin-{pname}")
     def _(self):
         self.subdesc = f"{pname} plugin"
         # The scripts enabling the nushell plugins automatically are no completions

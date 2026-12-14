@@ -1,6 +1,6 @@
 pkgname = "iptables"
 pkgver = "1.8.13"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--enable-devel",
@@ -36,24 +36,16 @@ sha256 = "1afcd33da9e8f913ace6a2126788162e207e26f5d5e29c6573c0e581ffc58b99"
 options = ["etcfiles", "!check"]
 
 
-@subpackage("iptables-libs")
+@split("libs")
 def _(self):
-    # transitional
-    self.provides = [
-        self.with_pkgver("libiptc"),
-        self.with_pkgver("libxtables"),
-    ]
+    self.renames = ["libiptc", "libxtables"]
 
     return self.default_libs()
 
 
-@subpackage("iptables-devel")
+@split("devel")
 def _(self):
-    # transitional
-    self.provides = [
-        self.with_pkgver("libiptc-devel"),
-        self.with_pkgver("libxtables-devel"),
-    ]
+    self.renames = ["libiptc-devel", "libxtables-devel"]
 
     return self.default_devel()
 
@@ -80,7 +72,7 @@ def post_install(self):
         self.uninstall(f"usr/bin/ip6{f}")
 
 
-@subpackage("iptables-nft")
+@split("nft")
 def _(self):
     self.subdesc = "use nftables"
     self.install_if = [self.parent]  # prefer
@@ -95,7 +87,7 @@ def _(self):
     ]
 
 
-@subpackage("iptables-legacy")
+@split("legacy")
 def _(self):
     self.subdesc = "use legacy"
 

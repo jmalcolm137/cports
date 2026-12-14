@@ -1,12 +1,12 @@
 pkgname = "openvpn"
-pkgver = "2.7.7"
+pkgver = "2.7.10"
 pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--disable-systemd",
     "--enable-x509-alt-username",
     "--enable-iproute2",
-    "--with-openssl-engine",
+    "--without-openssl-engine",
     "--with-crypto-library=openssl",
 ]
 make_dir = "."
@@ -25,7 +25,7 @@ makedepends = [
     "linux-pam-devel",
     "lz4-devel",
     "lzo-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcre2-devel",
     "python-docutils",
 ]
@@ -36,7 +36,7 @@ url = "https://openvpn.net"
 source = (
     f"https://github.com/OpenVPN/openvpn/archive/refs/tags/v{pkgver}.tar.gz"
 )
-sha256 = "b56dd6c4e8b38ce43e6f4a901435a41b0b646bd90ec050b38ea2ee5e94e81bde"
+sha256 = "27c9fd1a8cadbd39de8e0922f804955fe077c272eb86b06ebf2df45f5cb4afb0"
 options = ["etcfiles"]
 
 

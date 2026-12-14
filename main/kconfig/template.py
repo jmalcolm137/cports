@@ -1,6 +1,6 @@
 pkgname = "kconfig"
-pkgver = "6.31.0"
-pkgrel = 0
+pkgver = "6.32.0"
+pkgrel = 1
 build_style = "cmake"
 # FIXME: kconfigtest can work with right env
 make_check_args = ["-E", "kconfigcore-(kconfigtest|test_kconf_update)"]
@@ -17,11 +17,11 @@ pkgdesc = "KDE Persistent platform-independent application settings"
 license = "LGPL-2.0-or-later AND LGPL-2.0-only AND LGPL-2.1-or-later"
 url = "https://community.kde.org/Frameworks"
 source = f"$(KDE_SITE)/frameworks/{pkgver[: pkgver.rfind('.')]}/kconfig-{pkgver}.tar.xz"
-sha256 = "5572e3e098f7cf5d06c78cd941924333c0e84646d2a18aa6b4c9a6f7eae8a5c9"
+sha256 = "5ec91eeb6b02db8a8c2e31e3ffdd85165bfa815729a45ca11922369098fd3fcf"
 hardening = ["vis"]
 
 
-@subpackage("kconfig-devel")
+@split("devel")
 def _(self):
     self.depends += ["qt6-qtdeclarative-devel"]
 

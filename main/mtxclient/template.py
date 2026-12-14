@@ -1,6 +1,6 @@
 pkgname = "mtxclient"
 pkgver = "0.10.1"
-pkgrel = 4
+pkgrel = 6
 build_style = "cmake"
 configure_args = ["-DBUILD_LIB_EXAMPLES=OFF"]
 make_check_args = [
@@ -17,11 +17,12 @@ makedepends = [
     "boost-devel",
     "coeurl-devel",
     "curl-devel",
+    "fmt-devel",
     "gtest-devel",
     "libevent-devel",
     "nlohmann-json",
     "olm-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "re2-devel",
 ]
 pkgdesc = "Client API library for the Matrix protocol"
@@ -35,6 +36,6 @@ def post_install(self):
     self.install_license("LICENSE")
 
 
-@subpackage("mtxclient-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

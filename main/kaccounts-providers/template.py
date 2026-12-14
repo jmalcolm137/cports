@@ -1,5 +1,5 @@
 pkgname = "kaccounts-providers"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -22,7 +22,7 @@ pkgdesc = "KDE providers for online accounts"
 license = "GPL-2.0-or-later"
 url = "https://invent.kde.org/network/kaccounts-providers"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kaccounts-providers-{pkgver}.tar.xz"
-sha256 = "356e8ebbd6793a2f6231f526277d5d390b897a788cbe09e2e4e5cf352bf0d0ce"
+sha256 = "b8280a06b5fafb39da52cfb758df7f71ff027ed07f8a80701e39c7c0729f854d"
 hardening = ["vis"]
 options = ["etcfiles"]
 

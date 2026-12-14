@@ -1,6 +1,6 @@
 pkgname = "flac"
 pkgver = "1.5.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = [
     "--disable-rpath",
@@ -35,14 +35,13 @@ def post_install(self):
     self.install_license("COPYING.Xiph")
 
 
-@subpackage("flac-libs")
+@split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libflac")]
+    self.renames = ["libflac"]
 
     return self.default_libs()
 
 
-@subpackage("flac-devel")
+@split("devel")
 def _(self):
     return self.default_devel(extra=["usr/share/doc"])

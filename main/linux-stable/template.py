@@ -1,6 +1,6 @@
 # update linux-stable-zfs-bin when bumping
 pkgname = "linux-stable"
-pkgver = "7.3.3"
+pkgver = "7.3.8"
 pkgrel = 0
 archs = [
     "aarch64",
@@ -20,7 +20,7 @@ pkgdesc = f"Linux kernel {pkgver[0 : pkgver.rfind('.')]}.x"
 license = "GPL-2.0-only"
 url = "https://kernel.org"
 source = f"https://cdn.kernel.org/pub/linux/kernel/v{pkgver[0]}.x/linux-{pkgver}.tar.xz"
-sha256 = "79c66dde66cd96877fcde8f7d36aec946b1f423d2b97b5a7b1751b75c764f3d1"
+sha256 = "92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec"
 # no meaningful checking to be done
 options = [
     "!ci",
@@ -36,19 +36,19 @@ options = [
 ]
 
 if self.current_target == "custom:generate-configs":
-    hostmakedepends += ["base-cross", "ncurses-devel"]
+    hostmakedepends += ["llvm-clang-cross", "ncurses-devel"]
 elif self.profile.cross:
     broken = "linux-devel does not come out right"
 
 
-@subpackage("linux-stable-devel")
+@split("devel")
 def _(self):
-    self.depends += ["clang"]
+    self.depends += ["llvm-clang"]
     self.options = ["foreignelf", "execstack", "!scanshlibs"]
     return ["usr/src", "usr/lib/modules/*/build"]
 
 
-@subpackage("linux-stable-dbg", self.build_dbg)
+@split("dbg", self.build_dbg)
 def _(self):
     self.options = [
         "!scanrundeps",

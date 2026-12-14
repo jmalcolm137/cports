@@ -1,5 +1,5 @@
 pkgname = "akonadi-search"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # sqlite: fails instantly (?)
@@ -40,7 +40,7 @@ url = "https://community.kde.org/KDE_PIM"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/akonadi-search-{pkgver}.tar.xz"
 )
-sha256 = "7508de35606f31bd9cfa2804a3686f232e50721cf7ad206603bdfc2b8bc48dca"
+sha256 = "7c25601f0240c5b59af4023f7692fb6e4e3931781af63b59610a062d78ab2b35"
 
 
 def prepare(self):
@@ -68,7 +68,7 @@ def init_build(self):
     self.make_env.update(renv)
 
 
-@subpackage("akonadi-search-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "akonadi-devel",

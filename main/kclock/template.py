@@ -1,6 +1,6 @@
 pkgname = "kclock"
-pkgver = "26.08.2"
-pkgrel = 1
+pkgver = "26.12.0"
+pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
     "cmake",
@@ -33,6 +33,6 @@ pkgdesc = "KDE clock"
 license = "GPL-3.0-or-later AND LGPL-2.1-or-later"
 url = "https://apps.kde.org/kclock"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kclock-{pkgver}.tar.xz"
-sha256 = "87118a36faa3c24dbec85769544d16f73a35fed65ef2afe11607ba6427d8107c"
+sha256 = "b46fc77a9dda69aa41086ecd79d3a7f25daba110a20d73f124384a66c2084c78"
 hardening = ["vis"]
 options = ["etcfiles"]

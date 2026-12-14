@@ -839,9 +839,7 @@ Keep in mind that default values may be overridden by build styles.
   constraints (e.g. `foo<=1.0-r1`) and conflicts (`!foo`). You can also
   specify dependencies on `pkgconf` files (`pc:foo`), executable commands
   (`cmd:foo`) and shared libraries (`so:libfoo.so.1`, though this is not
-  recommended), as well as virtual packages (`virtual:foo`). It is also
-  possible to specify SONAME dependencies tracked via `makedepends`, e.g.
-  like `soname:libfoo.so` which will resolve to `so:libfoo.so.N`. Any virtual
+  recommended), as well as virtual packages (`virtual:foo`). Any virtual
   dependencies must explicitly specify a non-virtual provider, which is not
   included in the final package metadata, but is used at build-time to check
   availability of at least one provider; you can specify that with `!` after
@@ -904,6 +902,10 @@ Keep in mind that default values may be overridden by build styles.
   installed in the build container itself rather than target sysroot,
   even if cross compiling. Typically contains runnable tools. This is
   not installed during stage 0 bootstrap, since they come from the host.
+* `dynamic_shlibs` *(list)* A list of shared libraries (`NEEDED` values)
+  to consider in runtime dependency scan on top of the ones resolved from
+  ELF files, typically for libraries loaded at runtime that should still
+  become real package dependencies.
 * `ignore_shlibs` *(list)* A list of shared libraries (`NEEDED` values)
   to ignore in runtime dependency scan.
 * `install_if` *(list)* A list of package names or version constraints that
@@ -1486,17 +1488,19 @@ In the template file, you use a decorator. The decorator is available globally
 during the time a package is initialized. The syntax works like this:
 
 ```
-@subpackage("mysubpackage")
+@split("sub")
 def _(self):
     ...
 ```
 
 The function name must be a single underscore. The subpackage name follows the
-same conventions as the main package (notably, it must be lowercase). In order
-to cover more cases, the subpackage definition can also be conditional:
+same conventions as the main package (notably, it must be lowercase). Using the
+decorator already facilitates properly prefixing the package, so in this case
+the declared subpackage is called `somepackage-sub`. In order to cover more
+cases, the subpackage definition can also be conditional:
 
 ```
-@subpackage("mysubpackage", foo == bar)
+@split("sub", foo == bar)
 def ...
 ```
 
@@ -1511,12 +1515,12 @@ for better introspection/analysis by tooling.
 The subpackage body function can look like this:
 
 ```
-@subpackage("foo-devel")
+@split("sub")
 def _(self):
     self.depends = [...]
     self.options = ["textrels"]
 
-    return ["usr/include", "usr/lib/*.so", "usr/lib/*.a"]
+    return ["cmd:foo", "usr/share/foo"]
 ```
 
 How this works should be fairly self-explanatory, but to make it clearer,
@@ -1737,16 +1741,6 @@ The filename is scanned for version. For example, `libfoo.so.1.2.3` with
 is provided in the filename, `0` is used. If a version is found, it must
 validate as an `apk` version number.
 
-Explicit runtime dependencies specified as `soname:libfoo.so` will get
-resolved from installed devel package symlinks to their `so:libfoo.so.N`
-(or whatever `SONAME` it has) form. By default, they are assumed to be
-in `/usr/lib`. For resolution of libraries in other locations, you can
-specify `soname:/absolute/path/to/libfoo.so`. This is a convenience feature
-that utilizes partial scanning, so that templates do not have to mention
-explicit `SONAME` for runtime dependencies that are dynamically opened
-or otherwise cannot be scanned (as the `SONAME` can change and easily be
-forgotten).
-
 The package is then scanned for `.pc` files to be provided. Only two paths
 are considered, `usr/lib/pkgconfig` and `usr/share/pkgconfig`. IT is an error
 for the same `.pc` file to exist in both paths. The `.pc` files are scanned
@@ -1853,6 +1847,8 @@ the template including for subpackages:
   on to make profiling of resultant binaries easier.
 * `fullrustflags` *(false)* If enabled, RUSTFLAGS will also contain
   the same optimisation flags that are normally set for cargo only.
+* `llvmflags` *(false)* If enabled, compiler and linker flags will
+  be automatically set up for linking against the available LLVM toolchain.
 * `sanruntime` *(false)* If enabled, the full sanitizer runtime will
   be linked in and the code will be compiled without trapping. This allows
   for better diagnostics for debugging hardening issues, but should not
@@ -1901,6 +1897,11 @@ for subpackages separately if needed:
   `/usr/share/icons/hicolor` (typically in scalable and bitmap versions).
   However, some packages use it privately and not for standard application
   icons, so it may be disabled.
+* `looseshlibs` *(false)* Normally, during shlib resolution, libraries
+  found in other subpackages in the template will resolve directly rather
+  than through virtual `so:` packages. Sometimes this is unwanted, so
+  one can specify this on the subpackage providing the shlib to prevent
+  others from directly resolving to it.
 * `scantrigdeps` *(true)* This specifies whether trigger dependencies should
   be scanned. See the `src/cbuild/hooks/pre_pkg/007_trigger_deps.py` for
   detailed list.
@@ -1965,7 +1966,6 @@ Several others are available that are not on by default:
 
 * `vis` Build with `-fvisibility=hidden` in default flags.
 * `cfi` Enables Clang Control Flow Integrity (needs `vis`, `x86_64` and `aarch64`)
-* `sst` Enables Clang SafeStack (`x86_64`, `aarch64`)
 
 Hardening options that are not supported on a platform are silently disabled,
 but their dependency relationships are always checked.
@@ -2487,7 +2487,7 @@ to access them from inside functions.
 <a id="api_builtins"></a>
 ### Builtins
 
-#### @subpackage(name, cond = True)
+#### @split(name, cond = True)
 
 This is a subpackage decorator, see [Subpackages](#subpackages).
 
@@ -2899,6 +2899,12 @@ packages will be stored, i.e. for the main package as well as subpackages.
 ##### self.chroot_destdir_base
 
 Like `destdir_base`, but when viewed from inside the sandbox.
+
+##### self.llvm_version
+
+These variables are available from `configure` stage onwards assuming there
+is a working LLVM toolchain. It's a number specifying the LLVM major version
+(or -1 if not present).
 
 ##### self.python_version, self.python_major, self.python_minor
 

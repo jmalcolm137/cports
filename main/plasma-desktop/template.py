@@ -1,6 +1,6 @@
 pkgname = "plasma-desktop"
-pkgver = "6.8.2"
-pkgrel = 0
+pkgver = "6.8.3"
+pkgrel = 1
 build_style = "cmake"
 # FIXME: missing layout memory xml file? QTemporaryFile broken?
 # tst_calibrationtool: broken on ppc64le
@@ -114,7 +114,7 @@ pkgdesc = "KDE Plasma Desktop"
 license = "GPL-2.0-only AND LGPL-2.1-only"
 url = "https://kde.org/plasma-desktop"
 source = f"$(KDE_SITE)/plasma/{pkgver}/plasma-desktop-{pkgver}.tar.xz"
-sha256 = "fff6177d217e60ab747cb34e35ef249afab41c72bbd5ea61d3471ef88864bd80"
+sha256 = "aa050cfb1005d6f806dc347bb11bc583d5360dd11d51b4501f6328aa7b26d370"
 hardening = ["vis"]
 options = ["etcfiles"]
 
@@ -133,7 +133,7 @@ def post_install(self):
     self.uninstall("usr/lib/systemd/user/plasma-kaccess.service")
 
 
-@subpackage("plasma-desktop-meta")
+@split("meta")
 def _(self):
     self.subdesc = "recommends package"
     self.install_if = [self.parent]
@@ -186,7 +186,7 @@ def _(self):
     return []
 
 
-@subpackage("plasma-desktop-apps-meta")
+@split("apps-meta")
 def _(self):
     self.subdesc = "apps recommends package"
     self.install_if = [self.with_pkgver("plasma-desktop-meta")]
@@ -252,7 +252,7 @@ def _(self):
     return []
 
 
-@subpackage("plasma-desktop-multimedia-meta")
+@split("multimedia-meta")
 def _(self):
     self.subdesc = "multimedia recommends package"
     self.install_if = [self.with_pkgver("plasma-desktop-meta")]
@@ -271,7 +271,7 @@ def _(self):
     return []
 
 
-@subpackage("plasma-desktop-devtools-meta")
+@split("devtools-meta")
 def _(self):
     self.subdesc = "devtools recommends package"
     self.install_if = [self.with_pkgver("plasma-desktop-meta")]
@@ -284,7 +284,7 @@ def _(self):
     return []
 
 
-@subpackage("plasma-desktop-games-meta")
+@split("games-meta")
 def _(self):
     self.subdesc = "games recommends package"
     self.install_if = [self.with_pkgver("plasma-desktop-meta")]
@@ -295,7 +295,7 @@ def _(self):
     return []
 
 
-@subpackage("plasma-desktop-accessibility-meta")
+@split("accessibility-meta")
 def _(self):
     self.subdesc = "accessibility recommends package"
     self.install_if = [self.with_pkgver("plasma-desktop-meta")]
@@ -311,7 +311,7 @@ def _(self):
     return []
 
 
-@subpackage("plasma-desktop-kdepim-meta", _have_kdepim)
+@split("kdepim-meta", _have_kdepim)
 def _(self):
     # contact/calendar/etc
     self.subdesc = "kdepim recommends package"
@@ -336,7 +336,7 @@ def _(self):
     return []
 
 
-@subpackage("plasma-desktop-sddm-meta")
+@split("sddm-meta")
 def _(self):
     self.subdesc = "SDDM recommends package"
     self.install_if = [self.parent]

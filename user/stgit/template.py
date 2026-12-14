@@ -1,6 +1,6 @@
 pkgname = "stgit"
 pkgver = "2.7.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cargo"
 hostmakedepends = [
     "asciidoc",
@@ -10,7 +10,7 @@ hostmakedepends = [
     "xmlto",
 ]
 makedepends = [
-    "openssl3-devel",
+    "openssl4-devel",
     "rust-std",
 ]
 pkgdesc = "Manage git commits as a stack of patches"
@@ -65,7 +65,7 @@ def install(self):
     )
 
 
-@subpackage("stgit-emacs")
+@split("emacs")
 def _(self):
     self.depends = [self.parent]
     self.subdesc = "emacs stgit"
@@ -73,7 +73,7 @@ def _(self):
     return ["usr/share/emacs"]
 
 
-@subpackage("stgit-vim")
+@split("vim")
 def _(self):
     self.depends = [self.parent]
     self.subdesc = "vim stgit"

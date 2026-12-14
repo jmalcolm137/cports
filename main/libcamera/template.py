@@ -1,6 +1,6 @@
 pkgname = "libcamera"
-pkgver = "0.7.2"
-pkgrel = 0
+pkgver = "0.8.0"
+pkgrel = 1
 build_style = "meson"
 configure_args = [
     "-Dtest=true",
@@ -17,17 +17,16 @@ makedepends = [
     "gstreamer-devel",
     "gtest-devel",
     "libevent-devel",
-    "libunwind-devel",
     "libyaml-devel",
     "mesa-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "udev-devel",
 ]
 pkgdesc = "Open source camera stack and framework"
 license = "LGPL-2.1-or-later AND GPL-2.0-or-later"
 url = "https://libcamera.org"
 source = f"https://github.com/libcamera-org/libcamera/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "edc431e93c5a4030480a0784300486507662fa0bce910e203a5643861828528f"
+sha256 = "5ecea748d40d531ba1c977f56aab7180ce81871f6267e672968c7ace2a8dfdfd"
 nostrip_files = ["usr/lib/libcamera/ipa*.so"]
 
 
@@ -46,7 +45,7 @@ def post_install(self):
         )
 
 
-@subpackage("libcamera-gstreamer")
+@split("gstreamer")
 def _(self):
     self.subdesc = "GStreamer support"
     self.install_if = [self.parent, "gstreamer"]
@@ -54,6 +53,6 @@ def _(self):
     return ["usr/lib/gstreamer-1.0"]
 
 
-@subpackage("libcamera-devel")
+@split("devel")
 def _(self):
     return self.default_devel(extra=["usr/bin/lc-compliance"])

@@ -1,7 +1,8 @@
 pkgname = "kunifiedpush"
-pkgver = "26.08.2"
-pkgrel = 0
+pkgver = "26.12.0"
+pkgrel = 1
 build_style = "cmake"
+make_check_args = ["-E", "multiconnectortest"]
 make_check_wrapper = ["dbus-run-session", "--"]
 hostmakedepends = [
     "cmake",
@@ -16,6 +17,7 @@ makedepends = [
     "kcrash-devel",
     "ki18n-devel",
     "kservice-devel",
+    "openssl4-devel",
     "qt6-qtbase-devel",
     "qt6-qtwebsockets-devel",
     "solid-devel",
@@ -27,7 +29,7 @@ url = "https://invent.kde.org/libraries/kunifiedpush"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kunifiedpush-{pkgver}.tar.xz"
 )
-sha256 = "52d9c7a2555890834b4ea773b0968e2748bccababdd8c06d076ba8e628acd02b"
+sha256 = "d882e16ee5cf6dadacb089cb503a517c6c3b2975a95c5141bb3a03ba6bdf94e1"
 options = ["etcfiles"]
 
 
@@ -35,7 +37,7 @@ def post_install(self):
     self.uninstall("usr/lib/systemd/user")
 
 
-@subpackage("kunifiedpush-devel")
+@split("devel")
 def _(self):
     self.depends += ["qt6-qtbase-devel"]
     return self.default_devel()

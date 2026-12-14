@@ -1,5 +1,5 @@
 pkgname = "kpublictransport"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # at least updatetest & cachetest flaky when parallel
@@ -26,10 +26,10 @@ url = "https://community.kde.org/KDE_PIM"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kpublictransport-{pkgver}.tar.xz"
 )
-sha256 = "929b0e12494892b4e3066919006e0d8f47d361111e42bde0502dfb638e93fe60"
+sha256 = "6aed7d3384d588c6ea3382d8ba3652689f137a5e57d5293217e8002fd251d75b"
 
 
-@subpackage("kpublictransport-devel")
+@split("devel")
 def _(self):
     self.depends += ["qt6-qtbase-devel", "zlib-ng-compat-devel"]
     return self.default_devel()

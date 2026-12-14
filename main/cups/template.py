@@ -1,6 +1,6 @@
 pkgname = "cups"
 pkgver = "2.4.20"
-pkgrel = 1
+pkgrel = 3
 build_style = "gnu_configure"
 configure_args = [
     "--enable-relro",
@@ -30,7 +30,7 @@ make_dir = "."
 make_check_args = ["-j1"]
 hostmakedepends = [
     "avahi-bootstrap",
-    "openssl3-devel",
+    "openssl4-devel",
     "pkgconf",
     "xdg-utils",
 ]
@@ -45,7 +45,7 @@ makedepends = [
     "libusb-devel",
     "linux-headers",
     "linux-pam-devel",
-    "openssl3-devel",
+    "openssl4-devel",
 ]
 depends = ["xdg-utils", "virtual:cups-filters!cups-filters-none"]
 pkgdesc = "Common Unix Printing System"
@@ -96,7 +96,7 @@ def post_install(self):
     self.uninstall("etc/xinetd.d")
 
 
-@subpackage("cups-libs")
+@split("libs")
 def _(self):
     return self.default_libs(
         extra=[
@@ -107,14 +107,14 @@ def _(self):
     )
 
 
-@subpackage("cups-devel")
+@split("devel")
 def _(self):
     self.depends += ["zlib-ng-compat-devel"]
 
     return self.default_devel()
 
 
-@subpackage("cups-filters-none")
+@split("filters-none")
 def _(self):
     self.subdesc = "no filters"
     self.provides = ["cups-filters=0"]

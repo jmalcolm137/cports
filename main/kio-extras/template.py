@@ -1,5 +1,5 @@
 pkgname = "kio-extras"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # thumbnail: fails for some reason
@@ -50,12 +50,12 @@ pkgdesc = "KDE KIO additional plugins"
 license = "LGPL-3.0-or-later"
 url = "https://invent.kde.org/network/kio-extras"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kio-extras-{pkgver}.tar.xz"
-sha256 = "b5fc98552eea1f9279fb1f03c7e3ffb36a46ffddd0bf0bba9868331d8c461e6e"
+sha256 = "03aaf123292172b189d22f2591fa6aded3cd97be0647998d7290aabed53f2883"
 hardening = ["vis"]
 # TODO
 options = ["!cross"]
 
 
-@subpackage("kio-extras-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

@@ -44,11 +44,7 @@ makedepends = [
     "pipewire-jack-devel",
     "wayland-devel",
 ]
-depends = [
-    # dynamically loaded
-    "soname:libGL.so!libglvnd",
-    "soname:libGLESv2.so!libglvnd",
-]
+dynamic_shlibs = ["libGL.so.1", "libGLESv2.so.2"]
 pkgdesc = "Simple DirectMedia Layer version 3"
 license = "Zlib"
 url = "https://libsdl.org"
@@ -60,14 +56,14 @@ def post_install(self):
     self.install_license("LICENSE.txt")
 
 
-@subpackage("sdl3-devel-static")
+@split("devel-static")
 def _(self):
     self.subdesc = "static libraries"
 
     return ["usr/lib/*.a"]
 
 
-@subpackage("sdl3-devel")
+@split("devel")
 def _(self):
     # cmake dependencies shenanigans
     self.depends += [self.with_pkgver("sdl3-devel-static")]

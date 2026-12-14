@@ -1,6 +1,6 @@
 pkgname = "libktorrent"
-pkgver = "26.08.2"
-pkgrel = 0
+pkgver = "26.12.0"
+pkgrel = 1
 build_style = "cmake"
 # flakes sometimes
 make_check_args = ["-E", "superseedtest"]
@@ -20,6 +20,7 @@ makedepends = [
     "ki18n-devel",
     "kio-devel",
     "libgcrypt-devel",
+    "openssl4-devel",
     "qt6-qt5compat-devel",
     "qt6-qtbase-devel",
     "solid-devel",
@@ -29,10 +30,10 @@ pkgdesc = "KDE torrent library"
 license = "GPL-2.0-or-later"
 url = "https://invent.kde.org/network/libktorrent"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/libktorrent-{pkgver}.tar.xz"
-sha256 = "140a8e90b2b0d2f91ad12a9d0ff9687aceac44ede0c06e00d7f41ca999340b5e"
+sha256 = "a8a8a82d59098ccd3af6fd8a3c414e499dbd98ffbf813c8412b7aab1fb74f988"
 
 
-@subpackage("libktorrent-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "boost-devel",

@@ -1,6 +1,6 @@
 pkgname = "spice"
 pkgver = "0.15.2"
-pkgrel = 3
+pkgrel = 4
 build_style = "gnu_configure"
 configure_args = [
     "--disable-static",
@@ -26,7 +26,7 @@ makedepends = [
     "libjpeg-turbo-devel",
     "libsasl-devel",
     "lz4-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "opus-devel",
     "pixman-devel",
     "spice-protocol",
@@ -43,6 +43,6 @@ if self.profile.endian == "big":
     broken = "only supports little-endian"
 
 
-@subpackage("spice-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

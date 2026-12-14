@@ -1,5 +1,5 @@
 pkgname = "transmission"
-pkgver = "4.1.4"
+pkgver = "4.1.5"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -33,6 +33,7 @@ makedepends = [
     "libpsl-devel",
     "linux-headers",
     "miniupnpc-devel",
+    "openssl4-devel",
     "qt6-qtbase-devel",
     "qt6-qtsvg-devel",
     "qt6-qttools-devel",
@@ -41,7 +42,7 @@ pkgdesc = "BitTorrent client"
 license = "GPL-2.0-or-later"
 url = "https://github.com/transmission/transmission"
 source = f"{url}/releases/download/{pkgver}/transmission-{pkgver}.tar.xz"
-sha256 = "86e7aa020cdf64826447034bc85f4d3b7c848d8c0891d9dc9b9fddfb2c805d22"
+sha256 = "187b86e72850fad36d0cc29ec8a7e7983668c497c674c09247be881efe386105"
 # FIXME miscompiles:
 # https://gist.github.com/q66/f390de866e5bb9848715bb037e91bd0e
 # https://gist.github.com/q66/619638ff860450b0313eccff3beaa7c9
@@ -54,19 +55,19 @@ def pre_install(self):
     self.install_service(self.files_path / "transmission-daemon")
 
 
-@subpackage("transmission-devel-static")
+@split("devel-static")
 def _(self):
     return ["lib:libtransmission.a"]
 
 
-@subpackage("transmission-devel")
+@split("devel")
 def _(self):
     # static-only lib so just pull it
     self.depends = [self.with_pkgver("transmission-devel-static")]
     return self.default_devel()
 
 
-@subpackage("transmission-daemon")
+@split("daemon")
 def _(self):
     self.subdesc = "daemon"
     return [
@@ -78,7 +79,7 @@ def _(self):
     ]
 
 
-@subpackage("transmission-qt")
+@split("qt")
 def _(self):
     self.subdesc = "QT client"
     # icons left in base package
@@ -90,7 +91,7 @@ def _(self):
     ]
 
 
-@subpackage("transmission-gtk")
+@split("gtk")
 def _(self):
     self.subdesc = "GTK client"
     # icons left in base package
@@ -103,7 +104,7 @@ def _(self):
     ]
 
 
-@subpackage("transmission-progs")
+@split("progs")
 def _(self):
     self.subdesc = "CLI tools"
     return [

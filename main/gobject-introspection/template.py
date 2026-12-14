@@ -1,6 +1,6 @@
 pkgname = "gobject-introspection"
 pkgver = "1.86.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 hostmakedepends = [
     "bison",
@@ -44,7 +44,7 @@ def post_install(self):
     python.precompile(self, f"usr/lib/{pkgname}/giscanner")
 
 
-@subpackage("gobject-introspection-freedesktop")
+@split("freedesktop")
 def _(self):
     self.pkgdesc = "Introspection data for some freedesktop components"
     # transitional
@@ -53,19 +53,17 @@ def _(self):
     return ["usr/lib/girepository-1.0"]
 
 
-@subpackage("gobject-introspection-libs")
+@split("libs")
 def _(self):
     self.depends += [self.with_pkgver("gobject-introspection-freedesktop")]
-    # transitional
-    self.provides = [self.with_pkgver("libgirepository")]
+    self.renames = ["libgirepository"]
 
     return self.default_libs()
 
 
-@subpackage("gobject-introspection-devel")
+@split("devel")
 def _(self):
     self.depends += ["cairo-devel", "libffi8-devel"]
-    # transitional
-    self.provides = [self.with_pkgver("libgirepository-devel")]
+    self.renames = ["libgirepository-devel"]
 
     return self.default_devel()

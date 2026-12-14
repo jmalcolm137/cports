@@ -1,6 +1,6 @@
 pkgname = "digikam"
 pkgver = "9.1.0"
-pkgrel = 4
+pkgrel = 5
 build_style = "cmake"
 configure_args = [
     "-DBUILD_TESTING=ON",
@@ -101,6 +101,6 @@ if self.profile.arch in [
     makedepends += ["libomp-devel"]
 
 
-@subpackage("digikam-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

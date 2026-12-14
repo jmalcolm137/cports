@@ -76,14 +76,13 @@ def invoke(pkg):
             # in any case continue
             continue
 
-        soname, needed, pname, static, etype, interp, foreign = vt
+        _, _, _, static, etype, interp, _ = vt
 
         # strip static executable
         if static:
             _sanitize_exemode(pkg, v, str(vr))
             log.out_plain(f"  \f[green]static executable:\f[] {vr}")
             strip_list.append(vr)
-            strip_noslist.append(vr)
             continue
 
         # pie or nopie?

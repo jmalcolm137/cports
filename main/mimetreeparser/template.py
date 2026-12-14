@@ -1,5 +1,5 @@
 pkgname = "mimetreeparser"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # unable to detect a launcher
@@ -32,10 +32,10 @@ url = "https://invent.kde.org/pim/mimetreeparser"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/mimetreeparser-{pkgver}.tar.xz"
 )
-sha256 = "82b4e37cb59b7264ef13b6e8c18be7d59666f4cbfb51b5ae0f1d7ab6ea35cd09"
+sha256 = "7b56c1fd94d6261ada7af3911ebe0b82ef416f0ee6376d78441c4315ed500c54"
 
 
-@subpackage("mimetreeparser-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "ki18n-devel",

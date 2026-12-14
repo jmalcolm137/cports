@@ -1,5 +1,5 @@
 pkgname = "qpdf"
-pkgver = "12.2.0"
+pkgver = "12.4.3"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -14,7 +14,7 @@ hostmakedepends = [
 ]
 makedepends = [
     "libjpeg-turbo-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 checkdepends = ["perl"]
@@ -22,19 +22,17 @@ pkgdesc = "Command-line tool and C++ library for PDF files"
 license = "Apache-2.0"
 url = "https://github.com/qpdf/qpdf"
 source = f"{url}/releases/download/v{pkgver}/qpdf-{pkgver}.tar.gz"
-sha256 = "b3d1575b2218badc3549d6977524bb0f8c468c6528eebc8967bbe3078cf2cace"
-# for some reason some tests have an empty output for diff
-options = ["!check"]
+sha256 = "c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563"
 
 
-@subpackage("qpdf-devel")
+@split("devel")
 def _(self):
     self.renames = ["libqpdf-devel"]
 
     return self.default_devel()
 
 
-@subpackage("qpdf-libs")
+@split("libs")
 def _(self):
     self.renames = ["libqpdf-libs"]
 

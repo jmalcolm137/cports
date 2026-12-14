@@ -29,7 +29,7 @@ def post_install(self):
 
 
 def _gensub(subn, subd, subc, sube):
-    @subpackage(f"fonts-noto-sans-cjk-{subn}")
+    @split(subn)
     def _(self):
         self.subdesc = subd
         self.depends = [self.parent, f"!{pkgname}-{subc}"]
@@ -41,7 +41,7 @@ def _gensub(subn, subd, subc, sube):
             f"usr/share/fonts/noto/Noto*-Regular.{sube}",
         ]
 
-    @subpackage(f"fonts-noto-sans-cjk-extra-{subn}")
+    @split(f"extra-{subn}")
     def _(self):
         self.subdesc = f"{subd} (additional variants"
         self.depends = [
@@ -62,7 +62,7 @@ for _subn, _subd, _subc, _sube in [
     _gensub(_subn, _subd, _subc, _sube)
 
 
-@subpackage("fonts-noto-sans-cjk-extra")
+@split("extra")
 def _(self):
     self.subdesc = "additional variants"
     self.depends = [self.parent]

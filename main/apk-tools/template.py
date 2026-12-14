@@ -1,5 +1,5 @@
 pkgname = "apk-tools"
-pkgver = "3.0.9"
+pkgver = "3.0.12"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -15,22 +15,22 @@ hostmakedepends = [
     "pkgconf",
     "scdoc",
 ]
-makedepends = ["openssl3-devel", "zlib-ng-compat-devel"]
+makedepends = ["openssl4-devel", "zlib-ng-compat-devel"]
 pkgdesc = "Alpine package manager"
 license = "GPL-2.0-only"
 url = "http://git.alpinelinux.org/cgit/apk-tools"
 source = f"https://gitlab.alpinelinux.org/alpine/apk-tools/-/archive/v{pkgver}/apk-tools-v{pkgver}.tar.gz"
-sha256 = "0063029a3eb228fd494b6804613ac53c30372a1a79ac83e23cefa78368767726"
+sha256 = "23c761663a0a754a599b3fbf99624364522aed19f0d08439658d7938234de81d"
 compression = "deflate"
 options = ["bootstrap"]
 
 if self.stage > 0:
     makedepends += [
         "libatomic-chimera-devel-static",
-        "libunwind-devel-static",
         "linux-headers",
+        "llvm-runtimes-devel-static",
         "musl-devel-static",
-        "openssl3-devel-static",
+        "openssl4-devel-static",
         "zlib-ng-compat-devel-static",
         "zstd-devel-static",
     ]
@@ -99,19 +99,19 @@ def post_install(self):
     self.install_file(self.files_path / "config", "usr/lib/apk")
 
 
-@subpackage("apk-tools-devel", self.stage > 0)
+@split("devel", self.stage > 0)
 def _(self):
     return self.default_devel()
 
 
-@subpackage("apk-tools-static-bin", self.stage > 0)
+@split("static-bin", self.stage > 0)
 def _(self):
     self.subdesc = "static binary"
 
     return ["usr/bin/apk.static"]
 
 
-@subpackage("apk-tools-cache", self.stage > 0)
+@split("cache", self.stage > 0)
 def _(self):
     self.subdesc = "transitional metapackage"
     self.depends = [self.parent]
@@ -120,7 +120,7 @@ def _(self):
     return []
 
 
-@subpackage("apk-tools-interactive", self.stage > 0)
+@split("interactive", self.stage > 0)
 def _(self):
     self.subdesc = "transitional metapackage"
     self.depends = [self.parent]

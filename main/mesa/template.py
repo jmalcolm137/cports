@@ -1,6 +1,6 @@
 pkgname = "mesa"
-pkgver = "26.2.5"
-pkgrel = 1
+pkgver = "26.3.1"
+pkgrel = 0
 build_style = "meson"
 configure_args = [
     "-Db_ndebug=true",
@@ -27,11 +27,11 @@ hostmakedepends = [
     "python-ply",
     "python-pycparser",
     "python-pyyaml",
+    "venus-protocol",
     "wayland-progs",
     "wayland-protocols",
 ]
 makedepends = [
-    "clang-devel",
     # misc libs
     "elfutils-devel",
     "libarchive-devel",
@@ -40,6 +40,8 @@ makedepends = [
     "libexpat-devel",
     "libffi8-devel",
     "libglvnd-devel",
+    # prevent pulling in mesa back
+    "libglvnd-vendor-none",
     # video accel
     "libva-bootstrap",
     # x11
@@ -53,6 +55,7 @@ makedepends = [
     "libxshmfence-devel",
     "libxv-devel",
     "libxxf86vm-devel",
+    "llvm-clang-devel",
     "llvm-devel",
     "lm-sensors-devel",
     "lua5.4-devel",
@@ -69,12 +72,19 @@ pkgdesc = "Mesa 3D Graphics Library"
 license = "MIT"
 url = "https://www.mesa3d.org"
 source = f"https://archive.mesa3d.org/mesa-{pkgver.replace('_', '-')}.tar.xz"
-sha256 = "794b3d1729075dae7ebd47c7283b7ca0cdb5dec668f7f11cc0a5d82f6138a0a5"
+sha256 = "4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961"
 # lots of issues in swrast and so on
 hardening = ["!int"]
 # cba to deal with cross patching nonsense
 # they banned lto upstream lol
-options = ["!cross", "linkundefver", "fullrustflags", "!lto", "!scanshlibs"]
+options = [
+    "!cross",
+    "linkundefver",
+    "fullrustflags",
+    "llvmflags",
+    "!lto",
+    "!scanshlibs",
+]
 
 _gallium_drivers = []
 _vulkan_drivers = []
@@ -229,7 +239,7 @@ def post_install(self):
     self.install_license("docs/license.rst")
 
 
-@subpackage("mesa-gbm-libs")
+@split("gbm-libs")
 def _(self):
     self.pkgdesc = "Generic Buffer Management"
     self.renames = ["libgbm"]
@@ -240,7 +250,7 @@ def _(self):
     ]
 
 
-@subpackage("mesa-gbm-devel")
+@split("gbm-devel")
 def _(self):
     self.pkgdesc = "Generic Buffer Management"
     self.renames = ["libgbm-devel"]
@@ -252,7 +262,7 @@ def _(self):
     ]
 
 
-@subpackage("mesa-opencl", _have_opencl)
+@split("opencl", _have_opencl)
 def _(self):
     self.pkgdesc = "Mesa implementation of OpenCL"
     self.depends += [self.parent, "libclc"]
@@ -264,7 +274,7 @@ def _(self):
     ]
 
 
-@subpackage("mesa-libgallium")
+@split("libgallium")
 def _(self):
     self.pkgdesc = "Mesa gallium loader"
     self.renames = ["libglapi", "mesa-glapi-libs"]
@@ -272,7 +282,7 @@ def _(self):
     return ["usr/lib/libgallium-*.so"]
 
 
-@subpackage("mesa-dri")
+@split("dri")
 def _(self):
     self.pkgdesc = "Mesa DRI drivers"
     self.depends += [self.parent]
@@ -282,7 +292,7 @@ def _(self):
     return ["usr/lib/dri"]
 
 
-@subpackage("mesa-vulkan", _have_vulkan)
+@split("vulkan", _have_vulkan)
 def _(self):
     self.pkgdesc = "Mesa Vulkan drivers"
     self.depends += [self.parent]
@@ -299,7 +309,7 @@ def _(self):
     ]
 
 
-@subpackage("mesa-devel")
+@split("devel")
 def _(self):
     self.depends += [
         self.parent,

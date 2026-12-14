@@ -201,7 +201,7 @@ def post_install(self):
     self.uninstall("usr/bin/grub-sparc64-setup")
 
 
-@subpackage("grub-utils")
+@split("utils")
 def _(self):
     self.subdesc = "additional utilities"
     self.depends = [self.parent]
@@ -214,7 +214,7 @@ def _(self):
 
 
 def _genplatform(arch, platform, desc):
-    @subpackage(f"grub-{arch}-{platform}-dbg", arch in _archs)
+    @split(f"{arch}-{platform}-dbg", arch in _archs)
     def _(self):
         self.subdesc = f"{desc} debug files"
         self.depends = [self.with_pkgver(f"grub-{arch}-{platform}")]
@@ -229,7 +229,7 @@ def _genplatform(arch, platform, desc):
 
         return _install
 
-    @subpackage(f"grub-{arch}-{platform}", arch in _archs)
+    @split(f"{arch}-{platform}", arch in _archs)
     def _(self):
         self.subdesc = f"{desc} support"
         self.depends = [self.parent]

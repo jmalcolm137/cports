@@ -1,5 +1,5 @@
 pkgname = "kosmindoormap"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -29,10 +29,10 @@ url = "https://invent.kde.org/libraries/kosmindoormap"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kosmindoormap-{pkgver}.tar.xz"
 )
-sha256 = "229020496b84f899b57993e99c9c2f750989bcb6fbe709610b7813b01f038c1e"
+sha256 = "24fd619a242e1461cfabe55732a28ce74e4baa2efe5ed85ce0273459719ab1a8"
 
 
-@subpackage("kosmindoormap-devel")
+@split("devel")
 def _(self):
     self.depends += ["qt6-qtbase-devel"]
     return self.default_devel()

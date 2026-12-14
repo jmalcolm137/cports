@@ -23,7 +23,7 @@ configure_args = [
 configure_env = {"PKG_CONFIG_LIBDIR": "/usr/lib/pkgconfig"}
 # reconf is broken
 configure_gen = []
-hostmakedepends = ["pkgconf"]
+hostmakedepends = ["pkgconf-lite"]
 depends = [self.with_pkgver("ncurses-base")]
 # we generally want this in a proper system as a soft dep
 install_if = [self.with_pkgver("ncurses-libs"), "chimerautils"]
@@ -239,14 +239,14 @@ def post_install(self):
     self.uninstall("usr/lib/terminfo")
 
 
-@subpackage("ncurses-libtinfo-libs")
+@split("libtinfo-libs")
 def _(self):
     self.subdesc = "libtinfo.so symlink"
 
     return ["usr/lib/libtinfo*.so.*"]
 
 
-@subpackage("ncurses-libtinfo-devel")
+@split("libtinfo-devel")
 def _(self):
     self.subdesc = "libtinfo.so development files"
     self.depends += [self.with_pkgver("ncurses-devel")]
@@ -257,17 +257,17 @@ def _(self):
     ]
 
 
-@subpackage("ncurses-libs")
+@split("libs")
 def _(self):
     return self.default_libs()
 
 
-@subpackage("ncurses-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
 
 
-@subpackage("ncurses-base")
+@split("base")
 def _(self):
     self.subdesc = "base terminfo files"
     self.replaces = [
@@ -279,10 +279,10 @@ def _(self):
     ]
     self.options = ["hardlinks"]
 
-    return [*map(lambda v: f"usr/share/terminfo/{v}", _base_tinfos)]
+    return [f"usr/share/terminfo/{v}" for v in _base_tinfos]
 
 
-@subpackage("ncurses-term")
+@split("term")
 def _(self):
     self.subdesc = "full terminal descriptions"
     self.depends = [self.with_pkgver("ncurses-base")]

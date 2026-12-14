@@ -1,6 +1,6 @@
 pkgname = "lm-sensors"
 pkgver = "3.6.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "makefile"
 make_build_args = [f"MACHINE={self.profile.arch}"]
 make_install_args = ["SBINDIR=/usr/bin", "MANDIR=/usr/share/man"]
@@ -17,17 +17,15 @@ options = ["etcfiles", "!check"]
 # TODO: service for fancontrol
 
 
-@subpackage("lm-sensors-libs")
+@split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libsensors")]
+    self.renames = ["libsensors"]
 
     return self.default_libs()
 
 
-@subpackage("lm-sensors-devel")
+@split("devel")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libsensors-devel")]
+    self.renames = ["libsensors-devel"]
 
     return self.default_devel()

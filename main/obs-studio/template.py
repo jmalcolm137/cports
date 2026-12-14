@@ -1,6 +1,6 @@
 pkgname = "obs-studio"
 pkgver = "32.0.2"
-pkgrel = 8
+pkgrel = 9
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_COMPILE_WARNING_AS_ERROR=OFF",
@@ -75,6 +75,6 @@ hardening = ["vis", "!cfi"]
 options = ["!check"]
 
 
-@subpackage("obs-studio-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

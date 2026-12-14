@@ -25,7 +25,8 @@ def _lint_static(pkg):
 
 
 def _lint_license(pkg):
-    if not pkg._license_install or not pkg.options["distlicense"]:
+    # doc packages trigger false positives
+    if pkg.pkgname.endswith("-doc") or pkg.pkgname == "base-files":
         return
 
     has_license = False
@@ -38,10 +39,22 @@ def _lint_license(pkg):
             has_license = True
             break
 
-    if not has_license:
+    if not has_license and pkg._license_install:
+        if not pkg.options["distlicense"]:
+            return
         pkg.error(
             "license installation necessary but no license installed",
             hint="install it using self.install_license in the install phase",
+        )
+    elif has_license and not pkg._license_install:
+        pkg.error(
+            "license installation not necessary but license installed",
+            hint="remove install_license or fix the SPDX license expression",
+        )
+    elif has_license and not pkg.options["distlicense"]:
+        pkg.error(
+            "distlicense disabled but license file installed",
+            hint="remove !distlicense from options",
         )
 
 
@@ -228,6 +241,10 @@ def invoke(pkg):
         pkg.log_red(
             "'/etc' exists, verify if this is necessary and then set the 'etcfiles' option"
         )
+        lintfail = True
+
+    if (pkg.destdir / "etc/skel").exists():
+        pkg.log_red("forbidden path '/etc/skel' (reserved for machine admin)")
         lintfail = True
 
     if (

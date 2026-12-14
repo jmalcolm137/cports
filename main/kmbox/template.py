@@ -1,5 +1,5 @@
 pkgname = "kmbox"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -19,10 +19,10 @@ pkgdesc = "KDE PIM mbox access library"
 license = "LGPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kmbox-{pkgver}.tar.xz"
-sha256 = "a4b08915584d0b7ec5fa28adae1eb3d0bc63a1d95f15e40bfae529505d0307a5"
+sha256 = "662d03e2b2cd4bd4a429adacc9991d36c3b29c7480c6b8fcb82001fec00f7d0e"
 
 
-@subpackage("kmbox-devel")
+@split("devel")
 def _(self):
     self.depends += ["kmime-devel"]
     return self.default_devel()

@@ -1,5 +1,5 @@
 pkgname = "kontrast"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -25,4 +25,4 @@ pkgdesc = "KDE contrast inspection tool"
 license = "GPL-3.0-or-later"
 url = "https://apps.kde.org/kontrast"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kontrast-{pkgver}.tar.xz"
-sha256 = "9cb739637f4aa57ac50ac0f7fd371935fe0a7ea1d324b9e7b58ffbac2044ad48"
+sha256 = "a4232267ea9c3f3cfb609945bff0e3bb6bb00674816f915dc7997b6977b48e78"

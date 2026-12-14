@@ -1,5 +1,5 @@
 pkgname = "kimap"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # no valid mechs
@@ -23,15 +23,15 @@ pkgdesc = "KDE IMAP access API"
 license = "LGPL-2.0-or-later"
 url = "https://community.kde.org/KDE_PIM"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kimap-{pkgver}.tar.xz"
-sha256 = "7315fcb0c0b213275378229b7b31a4239acd398ffbf68fd494cb3aa662a51e91"
+sha256 = "c6f40a0aaf10782e80c724068fca42a7199d265af1c730e5a3d6dc0f47808d15"
 
 
-@subpackage("kimap-devel-static")
+@split("devel-static")
 def _(self):
     return ["usr/lib/*.a"]
 
 
-@subpackage("kimap-devel")
+@split("devel")
 def _(self):
     self.depends += [
         # for cmake detection.. static-only test lib

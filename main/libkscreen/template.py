@@ -1,6 +1,6 @@
 pkgname = "libkscreen"
-pkgver = "6.8.2"
-pkgrel = 0
+pkgver = "6.8.3"
+pkgrel = 1
 build_style = "cmake"
 # testbackendloader testEnv(xrandr 1.1) 'preferred.fileName().startsWith(backend)' returned FALSE, flaky tests when parallel
 # testqscreenbackend & testinprocess broken (even on upstream CI) since v6.5.0 / e394a4c ("Drop QScreen backend")
@@ -22,12 +22,12 @@ license = (
 )
 url = "https://invent.kde.org/plasma/libkscreen"
 source = f"$(KDE_SITE)/plasma/{pkgver}/libkscreen-{pkgver}.tar.xz"
-sha256 = "6229bbcde7664a14f9cbf1e4e241e3dd88186a96295004c2749bdd0bebd627e3"
+sha256 = "8f0e2157bb55aa36ac632c85bd4411bcbf2424c477cca3126b8b42ad33fa4fb8"
 # traps on some setups?
 # https://github.com/chimera-linux/cports/issues/4960
 hardening = ["!int"]
 
 
-@subpackage("libkscreen-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

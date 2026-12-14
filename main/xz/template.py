@@ -2,7 +2,7 @@ pkgname = "xz"
 pkgver = "5.8.4"
 pkgrel = 0
 build_style = "gnu_configure"
-hostmakedepends = ["automake", "libtool", "pkgconf"]
+hostmakedepends = ["automake", "libtool", "pkgconf-lite"]
 makedepends = []
 renames = ["liblzma"]
 pkgdesc = "XZ compression utilities"
@@ -40,7 +40,7 @@ def post_install(self):
         self.uninstall(f"usr/share/man/man1/{tool + '.1'}")
 
 
-@subpackage("xz-devel")
+@split("devel")
 def _(self):
     self.renames = ["liblzma-devel"]
 

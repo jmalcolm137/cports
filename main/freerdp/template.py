@@ -1,6 +1,6 @@
 pkgname = "freerdp"
 pkgver = "3.30.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_BUILD_TYPE=Release",
@@ -57,7 +57,7 @@ makedepends = [
     "libxrandr-devel",
     "libxv-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "pcsc-lite-devel",
     "pkcs11-helper-devel",
     "sdl2-compat-devel",  # no sdl3-ttf yet
@@ -74,11 +74,11 @@ sha256 = "e2687d02dea6fede004d36391dac1a74ce57a210f8867fd95033171d4909590c"
 tool_flags = {"CFLAGS": ["-DNDEBUG"]}
 
 
-@subpackage("freerdp-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
 
 
-@subpackage("freerdp-libs")
+@split("libs")
 def _(self):
     return self.default_libs()

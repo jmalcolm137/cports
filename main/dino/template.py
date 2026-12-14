@@ -1,6 +1,6 @@
 pkgname = "dino"
 pkgver = "0.5.1"
-pkgrel = 1
+pkgrel = 2
 build_style = "meson"
 configure_args = [
     "-Ddefault_library=shared",
@@ -42,7 +42,7 @@ if self.profile.endian != "big":
 
 
 def _genmod(pname, pdesc):
-    @subpackage(f"dino-plugin-{pname}")
+    @split(f"plugin-{pname}")
     def _(self):
         self.subdesc = f"{pdesc} plugin"
         # this is not normally built with default settings
@@ -62,6 +62,6 @@ for _plugin, _desc in [
     _genmod(_plugin, _desc)
 
 
-@subpackage("dino-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

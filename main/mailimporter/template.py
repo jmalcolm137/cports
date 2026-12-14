@@ -1,5 +1,5 @@
 pkgname = "mailimporter"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_wrapper = ["wlheadless-run", "--"]
@@ -29,10 +29,10 @@ url = "https://community.kde.org/KDE_PIM"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/mailimporter-{pkgver}.tar.xz"
 )
-sha256 = "7badf1e23f8a3660f20d9e36397bc6015dc70c0ba51825fd6f47ed405a55853c"
+sha256 = "b295504fd8d499ee1117531c6fd9289f7df1c908174245fe082f3dcdfd31bf6d"
 
 
-@subpackage("mailimporter-devel")
+@split("devel")
 def _(self):
     self.depends += ["karchive-devel"]
     return self.default_devel()

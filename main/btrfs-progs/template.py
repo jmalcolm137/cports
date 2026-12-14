@@ -1,6 +1,6 @@
 pkgname = "btrfs-progs"
-pkgver = "7.1"
-pkgrel = 0
+pkgver = "7.3"
+pkgrel = 1
 build_style = "gnu_configure"
 configure_args = ["--disable-backtrace", "--enable-python"]
 # build system assumes . is the root right off the bat
@@ -35,7 +35,7 @@ pkgdesc = "Btrfs file system utilities"
 license = "GPL-2.0-only AND LGPL-2.1-or-later"
 url = "https://btrfs.readthedocs.io/en/latest"
 source = f"$(KERNEL_SITE)/kernel/people/kdave/btrfs-progs/btrfs-progs-v{pkgver}.tar.xz"
-sha256 = "d1f55cc2971398c9142eaa79d203e63d586a3b4b867f956664a1d68322cd4e34"
+sha256 = "d37b63403d25fe025704c758e6a3da0979ae50c30c5f02aa78e4410e7b346e3a"
 hardening = ["vis", "!cfi"]
 # non-portable testsuite assumptions, possibly FIXME
 options = ["!check"]
@@ -45,33 +45,24 @@ def post_install(self):
     self.install_completion("btrfs-completion", "bash", "btrfs")
 
 
-@subpackage("btrfs-progs-libs")
+@split("libs")
 def _(self):
-    # transitional
-    self.provides = [
-        self.with_pkgver("libbtrfs"),
-        self.with_pkgver("libbtrfsutil"),
-    ]
+    self.renames = ["libbtrfs", "libbtrfsutil"]
 
     return self.default_libs()
 
 
-@subpackage("btrfs-progs-devel")
+@split("devel")
 def _(self):
-    # transitional
-    self.provides = [
-        self.with_pkgver("libbtrfs-devel"),
-        self.with_pkgver("libbtrfsutil-devel"),
-    ]
+    self.renames = ["libbtrfs-devel", "libbtrfsutil-devel"]
 
     return self.default_devel()
 
 
-@subpackage("btrfs-progs-python")
+@split("python")
 def _(self):
     self.subdesc = "python module"
-    # transitional
-    self.provides = [self.with_pkgver("python-btrfsutil")]
+    self.renames = ["python-btrfsutil"]
     self.depends += ["python"]
 
     return ["usr/lib/python*"]

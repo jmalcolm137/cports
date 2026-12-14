@@ -1,6 +1,6 @@
 pkgname = "kinfocenter"
-pkgver = "6.8.2"
-pkgrel = 0
+pkgver = "6.8.3"
+pkgrel = 1
 build_style = "cmake"
 hostmakedepends = [
     "cmake",
@@ -28,13 +28,13 @@ pkgdesc = "Utility providing information about your system"
 license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
 url = "https://invent.kde.org/plasma/kinfocenter"
 source = f"$(KDE_SITE)/plasma/{pkgver}/kinfocenter-{pkgver}.tar.xz"
-sha256 = "2782ff66388124529a5dc4ecff28b4c69f2dec4c7658a35c205932cd64e06716"
+sha256 = "f14e80ce9c634ed5316dba727e3216ef734c7f0827dd2140596215009ba31a03"
 # symlink to systemsettings, runtime dep provided
 broken_symlinks = ["usr/bin/kinfocenter"]
 hardening = ["vis"]
 
 
-@subpackage("kinfocenter-meta")
+@split("meta")
 def _(self):
     self.subdesc = "recommends package"
     self.install_if = [self.parent]
@@ -50,6 +50,7 @@ def _(self):
         "lm-sensors",
         # graphics
         "clinfo",
+        "libva-utils",
         "mesa-demos-core",
         "vulkan-tools",
         "wayland-utils",

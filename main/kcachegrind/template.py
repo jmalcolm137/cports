@@ -1,5 +1,5 @@
 pkgname = "kcachegrind"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -26,7 +26,7 @@ pkgdesc = "KDE profiling visualisation tool"
 license = "GPL-2.0-only"
 url = "https://apps.kde.org/kcachegrind"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kcachegrind-{pkgver}.tar.xz"
-sha256 = "641a809f7ba5a97637820222b6c7fc639d7bc5d4a1036c69c4886823edb0670a"
+sha256 = "51fa9ee671df8a92efedb343dbcd3ba17dbf060b4d0831bfcda9fe63ec56e028"
 hardening = ["vis"]
 
 
@@ -35,7 +35,7 @@ def post_install(self):
     self.uninstall("usr/bin/hotshot2calltree")
 
 
-@subpackage("kcachegrind-scripts")
+@split("scripts")
 def _(self):
     self.subdesc = "perl script utilities"
     self.install_if = [self.parent]

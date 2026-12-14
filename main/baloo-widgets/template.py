@@ -1,5 +1,5 @@
 pkgname = "baloo-widgets"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # flaky filemetadataitemcounttest when parallel
@@ -26,11 +26,11 @@ url = "https://community.kde.org/Baloo"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/baloo-widgets-{pkgver}.tar.xz"
 )
-sha256 = "445efd6a8e9aafcd2a86dd47ecc5459c39054303ba650c898893cde8db2f5bf6"
+sha256 = "3f300afcdf28a365760449ddadc41551c6882d4df8ed2afe0ee6622468b66748"
 hardening = ["vis"]
 
 
-@subpackage("baloo-widgets-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "kio-devel",

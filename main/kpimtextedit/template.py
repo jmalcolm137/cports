@@ -1,5 +1,5 @@
 pkgname = "kpimtextedit"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # hangs
@@ -32,9 +32,9 @@ url = "https://community.kde.org/KDE_PIM"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kpimtextedit-{pkgver}.tar.xz"
 )
-sha256 = "807837b312ab46abc8f94ac18e7f69b1da42b8b3e437ee5a628592c3023188d4"
+sha256 = "9d8f87845b54c5006d4542e7f8fdac22f20a8c258e1d558a90160f4400dea2e1"
 
 
-@subpackage("kpimtextedit-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

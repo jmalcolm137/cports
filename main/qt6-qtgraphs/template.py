@@ -1,5 +1,5 @@
 pkgname = "qt6-qtgraphs"
-pkgver = "6.12.0"
+pkgver = "6.12.1"
 pkgrel = 0
 build_style = "cmake"
 # hangs forever
@@ -20,7 +20,7 @@ license = (
 )
 url = "https://www.qt.io"
 source = f"https://download.qt.io/official_releases/qt/{pkgver[:-2]}/{pkgver}/submodules/qtgraphs-everywhere-src-{pkgver}.tar.xz"
-sha256 = "18c4e968785447051d94b01f8e3c975e31ddc46065c0777443cecc50753a4d8c"
+sha256 = "41bf52c13ab64e69037604187ba8d20463b9d1db292d8e2ad89e1be04a14298d"
 # FIXME? crashes with eg easyeffects
 hardening = ["!int"]
 
@@ -38,7 +38,7 @@ def post_install(self):
     self.uninstall("usr/tests")
 
 
-@subpackage("qt6-qtgraphs-devel")
+@split("devel")
 def _(self):
     self.depends += [
         f"qt6-qtbase-devel~{pkgver[:-2]}",

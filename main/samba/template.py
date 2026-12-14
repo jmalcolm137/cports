@@ -4,6 +4,16 @@ pkgver = "4.23.3"
 pkgrel = 3
 build_style = "waf"
 configure_script = "buildtools/bin/waf"
+# idmap_ad should go here if active directory is enabled
+_shared_mods = [
+    "idmap_ad",
+    "idmap_rid",
+    "idmap_adex",
+    "idmap_hash",
+    "idmap_ldap",
+    "idmap_tdb2",
+    "vfs_nfs4acl_xattr",
+]
 configure_args = [
     "--enable-fhs",
     "--sbindir=/usr/bin",
@@ -28,6 +38,7 @@ configure_args = [
     "--disable-fault-handling",
     "--without-systemd",
     "--bundled-libraries=libquic,NONE",
+    f"--with-shared-modules={','.join(_shared_mods)}",
     "--with-system-heimdalkrb5",
     "--with-cluster-support",
     "--with-automount",
@@ -101,22 +112,6 @@ env = {"PYTHONHASHSEED": "1"}
 # check needs --enable-selftest, which needs extra system dependencies
 options = ["etcfiles", "!cross", "!check", "!installroot", "linkundefver"]
 
-# idmap_ad should go here if active directory is enabled
-configure_args.append(
-    "--with-shared-modules="
-    + ",".join(
-        [
-            "idmap_ad",
-            "idmap_rid",
-            "idmap_adex",
-            "idmap_hash",
-            "idmap_ldap",
-            "idmap_tdb2",
-            "vfs_nfs4acl_xattr",
-        ]
-    )
-)
-
 
 def post_install(self):
     self.install_file("examples/smb.conf.default", "etc/samba", name="smb.conf")
@@ -132,7 +127,7 @@ def post_install(self):
     self.install_tmpfiles(self.files_path / "tmpfiles.conf")
 
 
-@subpackage("samba-common")
+@split("common")
 def _(self):
     self.subdesc = "common files and programs"
     self.depends = [self.with_pkgver("samba-libs")]
@@ -163,7 +158,7 @@ def _(self):
     ]
 
 
-@subpackage("samba-registry-progs")
+@split("registry-progs")
 def _(self):
     self.pkgdesc = "Tools for viewing and manipulating the Windows registry"
     self.depends = [self.with_pkgver("samba-libs")]
@@ -174,7 +169,7 @@ def _(self):
     ]
 
 
-@subpackage("samba-client-libs")
+@split("client-libs")
 def _(self):
     self.subdesc = "client library"
     self.depends = [self.with_pkgver("samba-libs")]
@@ -187,7 +182,7 @@ def _(self):
     ]
 
 
-@subpackage("samba-client-devel")
+@split("client-devel")
 def _(self):
     self.subdesc = "client library development files"
     # transitional
@@ -200,7 +195,7 @@ def _(self):
     ]
 
 
-@subpackage("samba-winbind-libs")
+@split("winbind-libs")
 def _(self):
     self.subdesc = "winbind client library"
     self.depends = [self.with_pkgver("samba-libs")]
@@ -210,7 +205,7 @@ def _(self):
     return ["usr/lib/libwbclient.so.*"]
 
 
-@subpackage("samba-winbind-devel")
+@split("winbind-devel")
 def _(self):
     self.subdesc = "winbind library development files"
     # transitional
@@ -224,7 +219,7 @@ def _(self):
     ]
 
 
-@subpackage("samba-winbind")
+@split("winbind")
 def _(self):
     self.pkgdesc = "Windows user and group information service"
     self.depends = [
@@ -249,7 +244,7 @@ def _(self):
     ]
 
 
-@subpackage("samba-winbind-pam")
+@split("winbind-pam")
 def _(self):
     self.pkgdesc = "Windows domain authentication integration plugin"
     self.depends = [self.with_pkgver("samba-winbind")]
@@ -264,7 +259,7 @@ def _(self):
     ]
 
 
-@subpackage("samba-winbind-nss")
+@split("winbind-nss")
 def _(self):
     self.pkgdesc = "Samba nameservice integration plugins"
     self.depends = [self.with_pkgver("samba-winbind")]
@@ -274,7 +269,7 @@ def _(self):
     return ["usr/lib/libnss_win*.so.*"]
 
 
-@subpackage("samba-client")
+@split("client")
 def _(self):
     self.subdesc = "client utilities"
     self.depends = [
@@ -310,7 +305,7 @@ def _(self):
     ]
 
 
-@subpackage("samba-vfs-modules")
+@split("vfs-modules")
 def _(self):
     self.subdesc = "virtual filesystem plugins"
     self.depends = [self.with_pkgver("samba-libs")]
@@ -322,7 +317,7 @@ def _(self):
     ]
 
 
-@subpackage("samba-testsuite")
+@split("testsuite")
 def _(self):
     self.subdesc = "test suite"
     self.depends = [
@@ -347,7 +342,7 @@ def _(self):
     ]
 
 
-@subpackage("samba-ctdb")
+@split("ctdb")
 def _(self):
     self.subdesc = "clustered TDB support"
     self.depends = [
@@ -376,12 +371,12 @@ def _(self):
     ]
 
 
-@subpackage("samba-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
 
 
-@subpackage("samba-ldb-progs")
+@split("ldb-progs")
 def _(self):
     self.pkgdesc = "LDAP-like database"
     # transitional
@@ -390,7 +385,7 @@ def _(self):
     return ["cmd:ldb*"]
 
 
-@subpackage("samba-python")
+@split("python")
 def _(self):
     self.subdesc = "Python bindings"
     self.depends = ["python", self.with_pkgver("samba-libs")]
@@ -398,6 +393,6 @@ def _(self):
     return ["usr/lib/python3*"]
 
 
-@subpackage("samba-libs")
+@split("libs")
 def _(self):
     return ["usr/lib"]

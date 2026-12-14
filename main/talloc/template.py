@@ -1,6 +1,6 @@
 pkgname = "talloc"
 pkgver = "2.5.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "waf"
 configure_script = "buildtools/bin/waf"
 configure_args = [
@@ -40,21 +40,20 @@ def configure(self):
     )
 
 
-@subpackage("talloc-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
 
 
-@subpackage("talloc-python-libs")
+@split("python-libs")
 def _(self):
     self.subdesc = "Python utility library"
-    # transitional
-    self.provides = [self.with_pkgver("libpytalloc-util")]
+    self.renames = ["libpytalloc-util"]
 
     return ["usr/lib/libpytalloc-util.so.*"]
 
 
-@subpackage("talloc-python")
+@split("python")
 def _(self):
     self.subdesc = "Python bindings"
 

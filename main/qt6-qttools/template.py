@@ -1,5 +1,5 @@
 pkgname = "qt6-qttools"
-pkgver = "6.12.0"
+pkgver = "6.12.1"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -19,7 +19,7 @@ hostmakedepends = [
     "qt6-qtdeclarative-devel",
 ]
 makedepends = [
-    "clang-devel",
+    "llvm-clang-devel",
     "llvm-devel",
     "qt6-qtbase-private-devel",
     "qt6-qtdeclarative-devel",
@@ -31,11 +31,11 @@ license = (
 )
 url = "https://www.qt.io"
 source = f"https://download.qt.io/official_releases/qt/{pkgver[:-2]}/{pkgver}/submodules/qttools-everywhere-src-{pkgver}.tar.xz"
-sha256 = "8dab8f3611496486a470ad5f115ceea584f36bc22a2b8b6f6ebdbafbb8160693"
+sha256 = "0d3d1a7eba32d1477f36211fb527c2c75f60cb10f3ddc41fdb804fd94147b640"
 # FIXME
 hardening = ["!int"]
 # TODO
-options = ["!check"]
+options = ["!check", "llvmflags"]
 
 
 def post_install(self):
@@ -44,7 +44,7 @@ def post_install(self):
     self.install_link("usr/lib/qt6/bin/qtdiag", "qtdiag6")
 
 
-@subpackage("qt6-qttools-qdbus")
+@split("qdbus")
 def _(self):
     self.subdesc = "qdbus"
 
@@ -54,12 +54,12 @@ def _(self):
     ]
 
 
-@subpackage("qt6-qttools-libs")
+@split("libs")
 def _(self):
     return self.default_libs()
 
 
-@subpackage("qt6-qttools-devel")
+@split("devel")
 def _(self):
     self.depends += [self.parent]
     return self.default_devel(

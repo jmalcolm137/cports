@@ -1,5 +1,5 @@
 pkgname = "okular"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 # FIXME segfaults/weird failures
@@ -58,14 +58,14 @@ pkgdesc = "KDE document viewer"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/okular"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/okular-{pkgver}.tar.xz"
-sha256 = "f9b39abcb7c6c3ace5d7acf669fa7ed47cf3aa7b932a8b6abe2abbd8075fc9f5"
+sha256 = "f082e32237f241631ff57e0bda49892450dea4d12f0ab305f5bee19f58243e0c"
 tool_flags = {"CFLAGS": ["-D_GNU_SOURCE"]}
 hardening = ["vis"]
 # TODO
 options = ["!cross"]
 
 
-@subpackage("okular-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "kconfig-devel",

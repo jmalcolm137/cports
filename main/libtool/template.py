@@ -1,6 +1,6 @@
 pkgname = "libtool"
 pkgver = "2.5.4"
-pkgrel = 5
+pkgrel = 8
 build_style = "gnu_configure"
 configure_gen = []
 hostmakedepends = [
@@ -30,10 +30,9 @@ def pre_configure(self):
         (self.cwd / "libltdl" / f).touch()
 
 
-@subpackage("libtool-devel")
+@split("devel")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libltdl-devel")]
+    self.renames = ["libltdl-devel"]
     # can't use default_devel, some aclocal stuff belongs in main package
     return [
         "usr/include",
@@ -44,9 +43,8 @@ def _(self):
     ]
 
 
-@subpackage("libtool-libs")
+@split("libs")
 def _(self):
-    # transitional
-    self.provides = [self.with_pkgver("libltdl")]
+    self.renames = ["libltdl"]
 
     return self.default_libs()

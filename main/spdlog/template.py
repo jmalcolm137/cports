@@ -1,6 +1,6 @@
 pkgname = "spdlog"
 pkgver = "1.17.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DSPDLOG_FMT_EXTERNAL=ON",
@@ -22,6 +22,6 @@ def post_install(self):
     self.install_license("LICENSE")
 
 
-@subpackage("spdlog-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

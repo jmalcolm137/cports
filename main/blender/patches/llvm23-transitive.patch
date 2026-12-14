@@ -1,0 +1,12 @@
+diff --git a/source/blender/editors/asset/intern/asset_indexer_remote_listing_v1.cc b/source/blender/editors/asset/intern/asset_indexer_remote_listing_v1.cc
+index 56730f4860a..d6cd9cea779 100644
+--- a/source/blender/editors/asset/intern/asset_indexer_remote_listing_v1.cc
++++ b/source/blender/editors/asset/intern/asset_indexer_remote_listing_v1.cc
+@@ -6,6 +6,7 @@
+  * \ingroup edasset
+  */
+ 
++#include <charconv>
+ #include <fmt/format.h>
+ 
+ #include "BLI_assert.hh"

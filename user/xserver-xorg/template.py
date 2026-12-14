@@ -1,5 +1,5 @@
 pkgname = "xserver-xorg"
-pkgver = "21.1.24"
+pkgver = "21.1.26"
 pkgrel = 1
 build_style = "meson"
 _fontroot = "/usr/share/fonts"
@@ -43,7 +43,7 @@ makedepends = [
     "libxxf86dga-devel",
     "mesa-devel",
     "nettle-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pixman-devel",
     "xcb-util-devel",
     "xcb-util-image-devel",
@@ -92,7 +92,7 @@ pkgdesc = "X.org X server"
 license = "MIT AND BSD-3-Clause"
 url = "https://xorg.freedesktop.org"
 source = f"https://gitlab.freedesktop.org/xorg/xserver/-/archive/xorg-server-{pkgver}/xserver-xorg-server-{pkgver}.tar.gz"
-sha256 = "5051b8a339b9497cb573b57871fa7311a2d55c39c3d1cecd051804bbfe9c18e2"
+sha256 = "83f31046a1d8656dfcd2e95b92c3eed7ef42a50af7ab1512d0af27d94b8c4f99"
 tool_flags = {
     "CFLAGS": ["-D_GNU_SOURCE", "-D__uid_t=uid_t", "-D__gid_t=gid_t"],
     "LDFLAGS": ["-Wl,-z,lazy"],  # must be set for modules to work
@@ -129,21 +129,21 @@ def post_install(self):
     self.install_man(self.files_path / "xvfb-run.1")
 
 
-@subpackage("xserver-xorg-xnest")
+@split("xnest")
 def _(self):
     self.pkgdesc = "Nested X server that runs as an X application"
 
     return ["usr/bin/Xnest", "usr/share/man/man1/Xnest.1"]
 
 
-@subpackage("xserver-xorg-xephyr")
+@split("xephyr")
 def _(self):
     self.pkgdesc = "X server outputting to a window on a pre-existing display"
 
     return ["usr/bin/Xephyr", "usr/share/man/man1/Xephyr.1"]
 
 
-@subpackage("xserver-xorg-xvfb")
+@split("xvfb")
 def _(self):
     self.pkgdesc = "Virtual framebuffer X server"
     self.depends += ["xkeyboard-config", "xauth", "ugetopt"]
@@ -156,12 +156,11 @@ def _(self):
     ]
 
 
-@subpackage("xserver-xorg-core")
+@split("core")
 def _(self):
     self.subdesc = "default server"
     # check if this needs to be updated when updating
     self.depends += [
-        "so:libEGL.so.1!mesa-egl-libs",
         "xserver-xorg-protocol>=20180227",
         "xkeyboard-config",
     ]
@@ -170,6 +169,7 @@ def _(self):
         "xserver-abi-input=24.4",
         "xserver-abi-video=25.2",
     ]
+    self.dynamic_shlibs = ["libEGL.so.1"]
     self.file_modes = {"usr/lib/Xorg.wrap": ("root", "root", 0o4755)}
 
     return [
@@ -183,7 +183,7 @@ def _(self):
     ]
 
 
-@subpackage("xserver-xorg-minimal")
+@split("minimal")
 def _(self):
     self.subdesc = "minimal metapackage"
     self.depends += [
@@ -197,7 +197,7 @@ def _(self):
     return []
 
 
-@subpackage("xserver-xorg-input-none")
+@split("input-none")
 def _(self):
     self.subdesc = "no input driver"
     self.provides = ["xserver-xorg-input-driver=0"]
@@ -206,7 +206,7 @@ def _(self):
     return []
 
 
-@subpackage("xserver-xorg-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "xorgproto",

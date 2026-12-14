@@ -1,6 +1,6 @@
 pkgname = "kdeconnect"
-pkgver = "26.08.2"
-pkgrel = 0
+pkgver = "26.12.0"
+pkgrel = 1
 build_style = "cmake"
 # needs more setup
 make_check_args = ["-E", "mdnstest"]
@@ -35,6 +35,7 @@ makedepends = [
     "libei-devel",
     "libfakekey-devel",
     "modemmanager-qt-devel",
+    "openssl4-devel",
     "pulseaudio-qt-devel",
     "qqc2-desktop-style-devel",
     "qt6-qtbase-private-devel",  # qtx11extras_p.h
@@ -55,7 +56,7 @@ url = "https://community.kde.org/KDEConnect"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kdeconnect-kde-{pkgver}.tar.xz"
 )
-sha256 = "efd9d58deea6857f18d0c77c8bc68192839a83e4d4a518fc829a725459a3dba5"
+sha256 = "8f0ee42ffd11885735bc0bb58efab56d82f0aa6a466fdc6fd60fed24cd30d245"
 options = ["etcfiles"]
 
 

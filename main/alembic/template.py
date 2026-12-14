@@ -1,6 +1,6 @@
 pkgname = "alembic"
 pkgver = "1.8.12"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = ["-DUSE_HDF5=ON"]
 # flaky in parallel
@@ -30,11 +30,11 @@ def post_install(self):
     self.install_license("LICENSE.txt")
 
 
-@subpackage("alembic-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
 
 
-@subpackage("alembic-progs")
+@split("progs")
 def _(self):
     return self.default_progs()

@@ -1,5 +1,5 @@
 pkgname = "kaddressbook"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 make_check_env = {"QT_QPA_PLATFORM": "offscreen"}
@@ -35,9 +35,9 @@ url = "https://apps.kde.org/kaddressbook"
 source = (
     f"$(KDE_SITE)/release-service/{pkgver}/src/kaddressbook-{pkgver}.tar.xz"
 )
-sha256 = "8d593ad344471cc9a7b0d3ef9d7a57d5299745c5adedd0676b9dc70d3e432376"
+sha256 = "ff1e89d54e602fb36bb59df2b8f6b77771926385ea0710ccac61b1febedd5e52"
 
 
-@subpackage("kaddressbook-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

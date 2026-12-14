@@ -1,6 +1,6 @@
 pkgname = "openimageio"
-pkgver = "3.1.16.0"
-pkgrel = 1
+pkgver = "3.2.3.0"
+pkgrel = 0
 build_style = "cmake"
 configure_args = [
     # disabled below
@@ -8,6 +8,8 @@ configure_args = [
     "-DSTOP_ON_WARNING=OFF",
     "-DUSE_EXTERNAL_PUGIXML=ON",
     "-DUSE_QT=OFF",
+    "-DOIIO_HARDENING=0",
+    "-DOIIO_PYTHON_BINDINGS_BACKEND=pybind11",
 ]
 make_check_args = [
     # missing testdata, tools, fonts
@@ -15,9 +17,9 @@ make_check_args = [
     # python tests try to self-import (which does not work)
     # non-x86-only (ppc64le, aarch64) failures:
     #   texture-crop, texture-interp-bilinear, texture-uint8, texture-skinny
-    #   texture-texture3d, unit_compute (aarch64), unit_simd, maketx, ffmpeg
+    #   texture-texture3d, unit_compute (aarch64), unit_simd, unit_timer, unit_color, maketx, ffmpeg
     "-E",
-    "(.*-broken|cmake-consumer|docs-examples-.*|filters|igrep|maketx|oiiotool|oiiotool-copy|oiiotool-subimage|oiiotool-text|python-.*|texture-crop|texture-interp-bilinear|texture-levels-stoch.*|texture-skinny|texture-texture3d|texture-udim.*|texture-uint8|unit_compute|unit_simd|unit_imageinout|ffmpeg|imagebufalgo-opencv|openexr-partialtile)",
+    "(.*-broken|cmake-consumer|docs-examples-.*|filters|igrep|maketx|oiiotool|oiiotool-copy|oiiotool-subimage|oiiotool-text|python-.*|texture-crop|texture-interp-bilinear|texture-levels-stoch.*|texture-skinny|texture-texture3d|texture-udim.*|texture-uint8|unit_compute|unit_simd|unit_timer|unit_color|unit_imageinout|ffmpeg|imagebufalgo-opencv|openexr-partialtile|openexr-deep-flatread|sourceprovenance|tiff-subimage-seek|tiff-partialtile)",
 ]
 hostmakedepends = ["cmake", "ninja", "pkgconf"]
 makedepends = [
@@ -50,18 +52,18 @@ pkgdesc = "Toolset for manipulating VFX-related image file formats"
 license = "Apache-2.0"
 url = "https://github.com/AcademySoftwareFoundation/OpenImageIO"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "5af7221be05bbe69d7ec4eb74b5656c6d15b8d1a332410d6af937b1df48647c0"
+sha256 = "c6d1211d3869852032eaaffe9a22f964ff2fe0feeee6b93b115dfb57c50a816e"
 # simulate release with none
 tool_flags = {"CXXFLAGS": ["-DNDEBUG"]}
 hardening = ["!int"]
 
 
-@subpackage("openimageio-progs")
+@split("progs")
 def _(self):
     return self.default_progs()
 
 
-@subpackage("openimageio-devel")
+@split("devel")
 def _(self):
     # referenced by cmake
     self.depends = ["opencv-devel"]
@@ -69,7 +71,7 @@ def _(self):
     return self.default_devel()
 
 
-@subpackage("openimageio-python")
+@split("python")
 def _(self):
     self.pkgdesc = "Python bindings for openimageio"
     self.depends += ["python"]

@@ -1,6 +1,6 @@
 pkgname = "openjdk25"
-pkgver = "25.0.5.0.3_p1"
-pkgrel = 0
+pkgver = "25.0.5.1_p2"
+pkgrel = 1
 _majver = pkgver.split(".")[0]
 _fver = pkgver.split("_")[0]
 _bver = pkgver.split("_p")[-1]
@@ -38,7 +38,6 @@ hostmakedepends = [
     "file",
     "libtool",
     "linux-headers",
-    "openssl3",
     "pkgconf",
     "zip",
     "zlib-ng-compat-devel",
@@ -65,7 +64,7 @@ pkgdesc = f"Oracle OpenJDK {_majver}"
 license = "GPL-2.0-only WITH Classpath-exception-2.0"
 url = "https://openjdk.org"
 source = f"https://github.com/openjdk/jdk{_majver}u/archive/jdk-{_fver}+{_bver}.tar.gz"
-sha256 = "957a4712571f8000851e5331a1b1510fe814771e05492b32ac828e5f55e6b4a6"
+sha256 = "b3ecd75437342ee932f71792bbbdd09cd336659324f94ad0e81e527af74d8c5c"
 _java_base = "usr/lib/jvm"
 _java_name = f"java-{_majver}-openjdk"
 _java_home = f"{_java_base}/{_java_name}"
@@ -180,21 +179,21 @@ def install(self):
     #    )
 
 
-@subpackage(f"openjdk{_majver}-demos")
+@split("demos")
 def _(self):
     self.subdesc = "demos"
 
     return [f"{_java_home}/demo"]
 
 
-@subpackage(f"openjdk{_majver}-jmods")
+@split("jmods")
 def _(self):
     self.subdesc = "jmods"
 
     return [f"{_java_home}/jmods"]
 
 
-@subpackage(f"openjdk{_majver}-src")
+@split("src")
 def _(self):
     self.subdesc = "sources"
     self.depends = [self.with_pkgver(f"openjdk{_majver}-jre-headless")]
@@ -202,7 +201,7 @@ def _(self):
     return [f"{_java_home}/lib/src.zip"]
 
 
-@subpackage(f"openjdk{_majver}-jre")
+@split("jre")
 def _(self):
     self.subdesc = "runtime"
     self.depends = [self.with_pkgver(f"openjdk{_majver}-jre-headless")]
@@ -218,7 +217,7 @@ def _(self):
     ]
 
 
-@subpackage(f"openjdk{_majver}-jre-headless")
+@split("jre-headless")
 def _(self):
     self.subdesc = "headless runtime"
     self.depends = ["java-cacerts", "java-common"]
@@ -253,7 +252,7 @@ def _(self):
     ]
 
 
-@subpackage(f"openjdk{_majver}-jdk")
+@split("jdk")
 def _(self):
     self.subdesc = "JDK"
     self.depends = [
@@ -269,7 +268,7 @@ def _(self):
     ]
 
 
-@subpackage(pkgname, alternative="java-jre-headless")
+@alternative("java-jre-headless")
 def _(self):
     # default version
     self.provider_priority = 140
@@ -289,7 +288,7 @@ def _(self):
     ]
 
 
-@subpackage(pkgname, alternative="java-jre")
+@alternative("java-jre")
 def _(self):
     # default version
     self.provider_priority = 140
@@ -304,7 +303,7 @@ def _(self):
     return []
 
 
-@subpackage(pkgname, alternative="java-jdk")
+@alternative("java-jdk")
 def _(self):
     # default version
     self.provider_priority = 140

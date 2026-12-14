@@ -1,7 +1,7 @@
 pkgname = "python"
-pkgver = "3.14.6"
+pkgver = "3.14.11"
 _majver = pkgver[: pkgver.rfind(".")]
-pkgrel = 2
+pkgrel = 0
 build_style = "gnu_configure"
 configure_args = [
     "--enable-ipv6",
@@ -38,6 +38,7 @@ make_check_args = [
     + "-i test_pgo_exclude "  # seems harmless?
     + "-i test_bang_completion_without_do_shell "  # dislikes our libedit
     + "-i test.test_strptime.StrptimeTests.test_date_locale2 "
+    + "-i test.test_sys.TestRemoteExec.test_remote_exec_deleted_libpython "  # openssl4
     # these need net
     + "-i test_urllib2 "
     + "-i test_urllibnet "
@@ -46,7 +47,7 @@ make_check_args = [
 hostmakedepends = [
     "autoconf-archive",
     "automake",
-    "pkgconf",
+    "pkgconf-lite",
 ]
 makedepends = [
     "bluez-headers",
@@ -55,7 +56,7 @@ makedepends = [
     "libexpat-devel",
     "libffi8-devel",
     "linux-headers",
-    "openssl3-devel",
+    "openssl4-devel",
     "sqlite-devel",
     "xz-devel",
     "zlib-ng-compat-devel",
@@ -69,7 +70,7 @@ pkgdesc = "Python programming language"
 license = "Python-2.0"
 url = "https://python.org"
 source = f"https://python.org/ftp/python/{pkgver}/Python-{pkgver}.tar.xz"
-sha256 = "143b1dddefaec3bd2e21e3b839b34a2b7fb9842272883c576420d605e9f30c63"
+sha256 = "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335"
 # use a chunky stack; python by default does not use more than 1 thread
 # but anything dlopened from it will be stuck with the default stacksize
 # (e.g. python gtk programs, gtk loads icons from a threadpool and it may
@@ -145,7 +146,7 @@ def install(self):
     self.install_link("usr/share/man/man1/python.1", "python" + _majver + ".1")
 
 
-@subpackage("python-devel")
+@split("devel")
 def _(self):
     self.depends = [self.parent]
 
@@ -163,7 +164,7 @@ def _(self):
     return install
 
 
-@subpackage("python-tests")
+@split("tests")
 def _(self):
     self.depends = [self.parent]
     self.subdesc = "test module"
@@ -171,7 +172,7 @@ def _(self):
     return ["usr/lib/python*/test"]
 
 
-@subpackage("python-meta")
+@split("meta")
 def _(self):
     self.subdesc = "recommends package"
     self.options = ["empty"]

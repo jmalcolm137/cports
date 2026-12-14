@@ -1,5 +1,5 @@
 pkgname = "kcharselect"
-pkgver = "26.08.2"
+pkgver = "26.12.0"
 pkgrel = 0
 build_style = "cmake"
 hostmakedepends = [
@@ -24,4 +24,4 @@ pkgdesc = "KDE character picker"
 license = "GPL-2.0-or-later"
 url = "https://apps.kde.org/kcharselect"
 source = f"$(KDE_SITE)/release-service/{pkgver}/src/kcharselect-{pkgver}.tar.xz"
-sha256 = "ce50299a111f8a6e346a52cbf65d77c90d991fb94c5219a19d339e17a6b3fa9b"
+sha256 = "ea16439ceb1c42860c7e4d3283705b82c2d26601ec5ec339a0402eb00614ee7d"
