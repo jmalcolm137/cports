@@ -1,6 +1,6 @@
-diff --git a/Services/WindowServer/src/chrome/Overlays.cpp b/Services/WindowServer/src/chrome/Overlays.cpp
---- a/Services/WindowServer/src/chrome/Overlays.cpp
-+++ b/Services/WindowServer/src/chrome/Overlays.cpp
+diff --git a/Services/WindowServer/src/unchecked/chrome/Overlays.cpp b/Services/WindowServer/src/unchecked/chrome/Overlays.cpp
+--- a/Services/WindowServer/src/unchecked/chrome/Overlays.cpp
++++ b/Services/WindowServer/src/unchecked/chrome/Overlays.cpp
 @@ -7,6 +7,7 @@
  #include "Overlays.h"
  
@@ -54,9 +54,9 @@ diff --git a/Services/WindowServer/src/chrome/Overlays.h b/Services/WindowServer
  // Snapshot a toplevel's rendered content, for the switcher's live thumbnails.
  //
  // The capture mechanism is undecided - composite the toplevel's scene subtree
-diff --git a/Services/WindowServer/src/input/Pointer.cpp b/Services/WindowServer/src/input/Pointer.cpp
---- a/Services/WindowServer/src/input/Pointer.cpp
-+++ b/Services/WindowServer/src/input/Pointer.cpp
+diff --git a/Services/WindowServer/src/unchecked/input/Pointer.cpp b/Services/WindowServer/src/unchecked/input/Pointer.cpp
+--- a/Services/WindowServer/src/unchecked/input/Pointer.cpp
++++ b/Services/WindowServer/src/unchecked/input/Pointer.cpp
 @@ -11,6 +11,7 @@
  #include "Frame.h"
  #include "Idle.h"
@@ -74,9 +74,9 @@ diff --git a/Services/WindowServer/src/input/Pointer.cpp b/Services/WindowServer
      if (!node || node->type != WLR_SCENE_NODE_BUFFER)
          return nullptr;
  
-diff --git a/Services/WindowServer/src/shell/SerenityWindow.cpp b/Services/WindowServer/src/shell/SerenityWindow.cpp
---- a/Services/WindowServer/src/shell/SerenityWindow.cpp
-+++ b/Services/WindowServer/src/shell/SerenityWindow.cpp
+diff --git a/Services/WindowServer/src/unchecked/shell/SerenityWindow.cpp b/Services/WindowServer/src/unchecked/shell/SerenityWindow.cpp
+--- a/Services/WindowServer/src/unchecked/shell/SerenityWindow.cpp
++++ b/Services/WindowServer/src/unchecked/shell/SerenityWindow.cpp
 @@ -335,7 +335,7 @@
      if (auto cursor = Core::ConfigFile::open(ByteString::formatted("{}/cursor.ini", Config::state_directory())); !cursor.is_error()) {
          add("cursor.theme"sv, cursor.value()->read_entry("Cursor"sv, "Theme"sv, "Default"sv));
@@ -86,9 +86,9 @@ diff --git a/Services/WindowServer/src/shell/SerenityWindow.cpp b/Services/Windo
      }
      // The output layout (R4.5): "main=<i>;<Mode>,<Device>,<Left>,<Top>,<W>,<H>,<Scale>;...".
      StringBuilder layout;
-diff --git a/Services/WindowServer/src/shell/XWayland.cpp b/Services/WindowServer/src/shell/XWayland.cpp
---- a/Services/WindowServer/src/shell/XWayland.cpp
-+++ b/Services/WindowServer/src/shell/XWayland.cpp
+diff --git a/Services/WindowServer/src/unchecked/shell/XWayland.cpp b/Services/WindowServer/src/unchecked/shell/XWayland.cpp
+--- a/Services/WindowServer/src/unchecked/shell/XWayland.cpp
++++ b/Services/WindowServer/src/unchecked/shell/XWayland.cpp
 @@ -9,6 +9,7 @@
  #include "InputMethod.h"
  #include "Keyboard.h"

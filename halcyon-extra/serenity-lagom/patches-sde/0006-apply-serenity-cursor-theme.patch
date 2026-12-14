@@ -1,5 +1,5 @@
---- a/Services/WindowServer/src/chrome/Appearance.cpp
-+++ b/Services/WindowServer/src/chrome/Appearance.cpp
+--- a/Services/WindowServer/src/unchecked/chrome/Appearance.cpp
++++ b/Services/WindowServer/src/unchecked/chrome/Appearance.cpp
 @@ -237,13 +237,22 @@
          return;
      auto theme = config.value()->read_entry("Cursor"sv, "Theme"sv, "Default"sv);
