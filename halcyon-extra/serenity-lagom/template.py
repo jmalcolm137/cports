@@ -632,6 +632,9 @@ def _(self):
 @split("serenity-desktop")
 def _(self):
     self.subdesc = "SerenityOS desktop environment on Wayland"
+    # This split carries the desktop license file installed by install(); the
+    # parent's SPDX expression is not inherited by split packages.
+    self.license = "BSD-2-Clause"
     self.options += ["etcfiles"]
     self.depends = [
         "at-spi2-core",
