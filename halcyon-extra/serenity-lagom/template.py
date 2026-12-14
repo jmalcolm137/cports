@@ -3,7 +3,7 @@ pkgver = "0.1.0"
 pkgrel = 24
 # The SDE release is built from these exact revisions; do not update one
 # without the other (see the upstream PKGBUILDs in Meta/packaging/aur).
-_libgui_commit = "1e6403284b3822bc36fae522496eb507913bb7db"
+_libgui_commit = "c7e7ba4346eb4c9f9a94362fa68d8c6d73b0c435"
 _serenity_commit = "cd727267b23cd0630e8f7bc5b73321ac598e06ed"
 _sde_commit = "35112449b4a9090b7b056762264353dac286fca4"
 # Used only as the source of the wlroots protocol XMLs. The library and public
@@ -95,7 +95,7 @@ source_paths = [
 sha256 = [
     "59e59fa465413f7e9ba1599213d4bf395acdb853ec4094eb9e6bf702c74f740c",
     "80c567d2ed4efb2cfa6b077f22c7a710d9c78ba4e185a75e8694001114af0733",
-    "86eb2793ab1214cb4d9fc1cff4990811615b2bda4abfe436c8895390ec9dbbdd",
+    "2ad6cca2b72875be654c72e60516816028d4eb780be3b0aa8bce39dc000d9cb6",
     "8211ba23f2c9353baa30518b53cbda26a81f697e20c16a2cf0378e37b144e465",
 ]
 hardening = ["!int"]
