@@ -5,7 +5,7 @@ pkgrel = 26
 # without the other (see the upstream PKGBUILDs in Meta/packaging/aur).
 _libgui_commit = "eaab568d63f87bff2257e9de4abad3c498015ab3"
 _serenity_commit = "cd727267b23cd0630e8f7bc5b73321ac598e06ed"
-_sde_commit = "be78e556669ee4f6cc5953d49054364fdfe5766e"
+_sde_commit = "bc355ec5e40de8659cefa9cb02eb165bd1afdf05"
 # Used only as the source of the wlroots protocol XMLs. The library and public
 # headers come from the distribution's wlroots0.20 packages.
 _wlroots_ver = "0.20.2"
@@ -93,7 +93,7 @@ source_paths = [
     "libgui-wayland/serenity",
 ]
 sha256 = [
-    "80efaceab9ebb261a0901e0c715cfd7a3e838e71bc78cddacf8edc4288276913",
+    "57d14c5d503c9aecdd8786aaaf7cfcabff6f4fbce9b1eb2d932c48351cb4d4f1",
     "80c567d2ed4efb2cfa6b077f22c7a710d9c78ba4e185a75e8694001114af0733",
     "c05394606f2a282943f729a56013b885da2a4481e7ec411ad6c2375d52be3745",
     "8211ba23f2c9353baa30518b53cbda26a81f697e20c16a2cf0378e37b144e465",
