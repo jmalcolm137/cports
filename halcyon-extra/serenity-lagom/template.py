@@ -694,7 +694,7 @@ def _(self):
     # The manuals are framework payload; keep one copy and let this package
     # preserve the historical name and pull it in.
     self.options += ["empty"]
-    self.depends = [self.with_pkgver("serenity-lagom-man")]
+    self.depends = ["serenity-lagom-man"]
     self.install_if = ["base-man", self.with_pkgver("serenity-desktop")]
     return []
 
