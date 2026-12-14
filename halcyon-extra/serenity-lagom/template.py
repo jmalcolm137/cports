@@ -635,6 +635,7 @@ def _(self):
     # This split carries the desktop license file installed by install(); the
     # parent's SPDX expression is not inherited by split packages.
     self.license = "BSD-2-Clause"
+    self._license_install = True
     self.options += ["etcfiles"]
     self.depends = [
         "at-spi2-core",
