@@ -1,0 +1,11 @@
+--- a/clang/utils/safe-cxx/safec++	2026-12-15 01:33:55.928677085 -0700
++++ b/clang/utils/safe-cxx/safec++	2026-12-15 01:33:58.570225299 -0700
+@@ -42,7 +42,7 @@
+ # a link flag went unused.
+ link=
+ if [ "$(uname)" != Darwin ] && [ -x "$root/bin/ld.lld" ]; then
+-  link="-fuse-ld=lld --rtlib=compiler-rt --unwindlib=none"
++  link="-fuse-ld=lld --rtlib=compiler-rt --unwindlib=none -lc++abi -lunwind"
+   for a in "$@"; do
+     case $a in -c | -S | -E | -fsyntax-only | -M | -MM) link= ;; esac
+   done

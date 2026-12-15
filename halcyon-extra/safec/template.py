@@ -1,6 +1,6 @@
 pkgname = "safec"
 pkgver = "0.5.20"
-pkgrel = 0
+pkgrel = 1
 archs = ["x86_64", "aarch64"]
 build_style = "cmake"
 cmake_dir = "llvm"
