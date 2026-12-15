@@ -1,12 +1,12 @@
 pkgname = "serenity-lagom"
 pkgver = "0.1.0"
-pkgrel = 28
+pkgrel = 29
 # The SDE release is built from these exact revisions; keep them in sync with
 # serenity-desktop-environment's Meta/release-manifest.json (validated by
 # scripts/check-release-pins.sh) and Meta/packaging/aur.
 _libgui_commit = "cf32b35f5e98a32f64e9f2b2f52021885700c1c9"
 _serenity_commit = "38aac4d0d986a9cf94f43515545388c969fa57a5"
-_sde_commit = "513582bf1136814a28c10e160aa08561be62bc1f"
+_sde_commit = "9b355b89f9780cb8140d9c71a90a481f48f8f70d"
 # Used only as the source of the wlroots protocol XMLs. The library and public
 # headers come from the distribution's wlroots0.20 packages.
 _wlroots_ver = "0.20.2"
@@ -94,7 +94,7 @@ source_paths = [
     "libgui-wayland/serenity",
 ]
 sha256 = [
-    "2e9fb8ac621ea280817b6421f589ef740ba952d4064b1bdc5cdf4e23b6e47833",
+    "15816a60062af82f2df99d7e70cee414d786090a8364acfbf072d0f599d5a3d0",
     "80c567d2ed4efb2cfa6b077f22c7a710d9c78ba4e185a75e8694001114af0733",
     "b3e627037d73aeec6eaeb4d40a3c2dfdb383900bd32edb70689aedcfb5a33656",
     "7b5eaf037efc8979ae839de2848f0b5b90099a8197e67080bb10b515c32d1dbe",
