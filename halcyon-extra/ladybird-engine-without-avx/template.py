@@ -1,6 +1,6 @@
 pkgname = "ladybird-engine-without-avx"
 pkgver = "0.1.0_git20261210"
-pkgrel = 2
+pkgrel = 3
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",
@@ -74,9 +74,9 @@ replaces = ["ladybird-engine", "ladybird-sde<0.1.0_git20261202-r0"]
 pkgdesc = "Ladybird web browser engine without AVX for older x86-64 CPUs"
 license = "BSD-2-Clause"
 url = "https://github.com/jmalcolm137/ladybird-sde"
-_commit = "854e8e6add7b52f98ee68b91397408f025386e94"
+_commit = "eaefa715f34c25034bad750f861437921ef64ac5"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "71e5546e6b9ead50a04fb2ca61f497f18199ca078c40067c110eb020670ebf5e"
+sha256 = "f5de498c8157f6e4721db2684e203e3b671fb8ad34bc3867c83516d55500b60f"
 # These are private, bundled copies and must not provide the system sonames.
 skip_providers = ["usr/lib/sde/lib/ladybird/*"]
 # vcpkg and the SDE framework make cross builds impractical.
