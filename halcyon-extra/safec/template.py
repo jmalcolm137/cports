@@ -1,5 +1,5 @@
 pkgname = "safec"
-pkgver = "0.5.11"
+pkgver = "0.5.20"
 pkgrel = 0
 archs = ["x86_64", "aarch64"]
 build_style = "cmake"
@@ -13,12 +13,16 @@ hostmakedepends = [
     "python",
     "zlib-ng-compat-devel",
 ]
-makedepends = ["zlib-ng-compat-devel", "libatomic-chimera-devel"]
+makedepends = [
+    "libatomic-chimera-devel",
+    "linux-headers",
+    "zlib-ng-compat-devel",
+]
 pkgdesc = "Compiler and static analyzer for memory-safe C and C++"
 license = "Apache-2.0 WITH LLVM-exception"
 url = "https://safe-c-project.github.io"
 source = f"https://github.com/safe-c-project/safe-c/archive/refs/tags/safe-c-v{pkgver}.tar.gz"
-sha256 = "a40156a3fdf97af3b99cd6d19f5aa3a4865558f1beb6f5c89535aef658012c7e"
+sha256 = "919c4c7faa9850fbd8fceb3172e48a7cbd5519f585331c18cacaf677ec7c8554"
 debug_level = 1
 tool_flags = {
     "CFLAGS": ["-fPIC"],
