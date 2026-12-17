@@ -2,7 +2,7 @@
 # hardware support. Keep the base version and patches in sync with linux-stable.
 pkgname = "linux-halcyon"
 pkgver = "7.3.7"
-pkgrel = 2
+pkgrel = 3
 archs = ["x86_64"]
 build_style = "linux_kernel"
 # Halcyon flavor: uname and /proc/version report e.g. 7.3.7-2-halcyon.
@@ -45,7 +45,7 @@ if self.current_target == "custom:generate-configs":
 
 @split("devel")
 def _(self):
-    self.depends += ["clang"]
+    self.depends += ["llvm-clang"]
     self.options = ["foreignelf", "execstack", "!scanshlibs"]
     return ["usr/src", "usr/lib/modules/*/build"]
 
