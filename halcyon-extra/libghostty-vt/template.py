@@ -106,6 +106,6 @@ def post_install(self):
             )
 
 
-@subpackage("libghostty-vt-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

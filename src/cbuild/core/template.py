@@ -1018,11 +1018,12 @@ class Template(Package):
             # construct the name, spb can only be None for alternatives
             if spb:
                 # Halcyon keeps the historical full subpackage names
-                # (serenity-desktop, serenity-lagom-devel) instead of upstream's
-                # parent-prefixed suffixes. A name that starts with the parent's
-                # family prefix is already complete.
-                family = f"{self.pkgname.split('-')[0]}-"
-                if spb.startswith(family):
+                # (ladybird, serenity-desktop, serenity-lagom-devel) instead of
+                # upstream's parent-prefixed suffixes. A name that is the
+                # parent's family name or starts with its family prefix is
+                # already complete.
+                family = self.pkgname.split('-')[0]
+                if spb == family or spb.startswith(f"{family}-"):
                     spn = spb
                 else:
                     spn = f"{self.pkgname}-{spb}"

@@ -43,14 +43,14 @@ if self.current_target == "custom:generate-configs":
     hostmakedepends += ["base-cross", "ncurses-devel"]
 
 
-@subpackage("linux-halcyon-devel")
+@split("devel")
 def _(self):
     self.depends += ["clang"]
     self.options = ["foreignelf", "execstack", "!scanshlibs"]
     return ["usr/src", "usr/lib/modules/*/build"]
 
 
-@subpackage("linux-halcyon-dbg", self.build_dbg)
+@split("dbg", self.build_dbg)
 def _(self):
     self.options = [
         "!scanrundeps",

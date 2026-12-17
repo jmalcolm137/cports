@@ -1,6 +1,6 @@
 pkgname = "cosmic-desktop"
 pkgver = "1.12.0"
-pkgrel = 0
+pkgrel = 1
 archs = ["x86_64", "aarch64"]
 prepare_after_patch = True
 hostmakedepends = [
@@ -38,7 +38,7 @@ makedepends = [
     "linux-pam-devel",
     "mesa-devel",
     "mesa-gbm-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "pipewire-devel",
     "pixman-devel",
     "rust-std",

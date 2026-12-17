@@ -351,7 +351,7 @@ def post_install(self):
                 )
 
 
-@subpackage("ladybird")
+@split("ladybird")
 def _(self):
     self.subdesc = "upstream Ladybird web browser"
     self.depends = [
@@ -373,7 +373,7 @@ def _(self):
     ]
 
 
-@subpackage("ladybird-sde")
+@split("ladybird-sde")
 def _(self):
     self.subdesc = "LibGUI frontend for the Serenity Desktop Environment"
     self.depends = [

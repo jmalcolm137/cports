@@ -97,7 +97,7 @@ def post_install(self):
     )
 
 
-@subpackage("bcachefs-ckms")
+@split("bcachefs-ckms")
 def _(self):
     self.subdesc = "kernel module sources"
     self.install_if = [self.parent, "ckms"]

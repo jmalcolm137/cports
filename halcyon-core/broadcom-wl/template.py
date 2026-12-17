@@ -85,7 +85,7 @@ def install(self):
     )
 
 
-@subpackage("broadcom-wl-ckms")
+@split("broadcom-wl-ckms")
 def _(self):
     self.subdesc = "kernel module sources"
     self.install_if = [self.parent, "ckms"]

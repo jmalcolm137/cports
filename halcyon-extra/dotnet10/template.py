@@ -1,6 +1,6 @@
 pkgname = "dotnet10"
 pkgver = "10.0.113"
-pkgrel = 0
+pkgrel = 1
 archs = ["x86_64"]
 prepare_after_patch = True
 _bootstrap = "10.0.113-r0"
@@ -34,7 +34,7 @@ makedepends = [
     "libucontext-devel",
     "libunwind-devel",
     "libxml2-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "rapidjson",
     "zlib-ng-compat-devel",
 ]
