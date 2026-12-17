@@ -1,5 +1,5 @@
 pkgname = "opencode"
-pkgver = "2.4.5"
+pkgver = "2.6.1"
 pkgrel = 0
 archs = ["x86_64"]
 _nodepty_ver = "1.2.0-beta.12"
@@ -7,11 +7,11 @@ _ffirs_commit = "d93e1748d68f5f688e9d57cb8efa8e4007ac29f4"
 hostmakedepends = [
     "bash",
     "cargo",
-    "clang",
     "git",
     "gmake",
-    "libcxx-devel",
     "libgcc-chimera",
+    "llvm-clang",
+    "llvm-runtimes-devel",
     "nodejs",
     "nodejs-devel",
     "python",
@@ -25,9 +25,7 @@ depends = [
     "ca-certificates",
     "curl",
     "libarchive-progs",
-    "libcxx",
-    "libcxxabi",
-    "libunwind",
+    "llvm-runtimes",
     "ripgrep",
 ]
 pkgdesc = "Open source AI coding agent"
@@ -40,7 +38,7 @@ source = [
 ]
 source_paths = [".", "node-pty", "ffi-rs"]
 sha256 = [
-    "053bcf461a4a9e9fdaa61a78e3b184689da1dbf91bded696b6dc29cd4843a20f",
+    "28af19eafe99ccda63df089a887b3e663a237263dc20322f41ff668fd342c078",
     "45a012e37699bb70c9050cbf2e06e71b0b842de4cda58e938e3de973f6d5a36a",
     "5015ad7c332562ca98ae1a99d816a3428f44e9a26982ed038c6efd5405936e2e",
 ]
@@ -195,6 +193,7 @@ def build(self):
         str(self.chroot_cwd / "node_modules/.bin/tsx"),
         "script/build-node.ts",
         "--skip-install",
+        "--skip-web-ui",
         wrksrc="packages/cli",
         env={
             "NODE_BIN": "/usr/bin/node",
