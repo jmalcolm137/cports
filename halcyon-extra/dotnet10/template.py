@@ -32,8 +32,8 @@ makedepends = [
     "icu-devel",
     "libgit2-devel",
     "libucontext-devel",
-    "libunwind-devel",
     "libxml2-devel",
+    "llvm-runtimes-devel",
     "openssl4-devel",
     "rapidjson",
     "zlib-ng-compat-devel",
@@ -246,7 +246,7 @@ def _build_env(self):
             [
                 str(auxc / "tools"),
                 str(auxc / "bootstrap"),
-                "/usr/lib/llvm22/bin",
+                "/usr/lib/llvm23/bin",
                 "/usr/bin",
                 "/bin",
             ]
