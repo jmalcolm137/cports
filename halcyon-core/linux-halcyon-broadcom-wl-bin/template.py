@@ -1,8 +1,8 @@
 pkgname = "linux-halcyon-broadcom-wl-bin"
-pkgver = "6.30.223.271.7.3.7"
+pkgver = "6.30.223.271.7.3.9"
 _wlver = ".".join(pkgver.split(".")[0:4])
 _kernver = pkgver[len(_wlver) + 1 :]
-pkgrel = 3
+pkgrel = 0
 archs = ["x86_64"]
 hostmakedepends = ["perl", "python", "ckms"]
 makedepends = ["linux-halcyon-devel", "broadcom-wl-ckms"]

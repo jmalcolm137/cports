@@ -1,8 +1,8 @@
 pkgname = "linux-halcyon-bcachefs-bin"
-pkgver = "1.39.7.7.3.7"
+pkgver = "1.40.2.7.3.9"
 _bcachefsver = ".".join(pkgver.split(".")[0:3])
 _kernver = pkgver[len(_bcachefsver) + 1 :]
-pkgrel = 3
+pkgrel = 0
 archs = ["x86_64"]
 hostmakedepends = ["perl", "python", "ckms"]
 makedepends = ["linux-halcyon-devel", "bcachefs-ckms"]

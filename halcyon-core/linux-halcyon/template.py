@@ -1,11 +1,11 @@
 # Fork of main/linux-stable with the CachyOS kernel patch set and Apple T2
 # hardware support. Keep the base version and patches in sync with linux-stable.
 pkgname = "linux-halcyon"
-pkgver = "7.3.7"
-pkgrel = 3
+pkgver = "7.3.9"
+pkgrel = 0
 archs = ["x86_64"]
 build_style = "linux_kernel"
-# Halcyon flavor: uname and /proc/version report e.g. 7.3.7-2-halcyon.
+# Halcyon flavor: uname and /proc/version report e.g. 7.3.9-0-halcyon.
 configure_args = ["FLAVOR=halcyon", f"RELEASE={pkgrel}"]
 make_dir = "build"
 make_install_env = {"ZSTD_CLEVEL": "9"}
@@ -24,7 +24,7 @@ pkgdesc = "Linux kernel with CachyOS and Apple T2 patches"
 license = "GPL-2.0-only"
 url = "https://kernel.org"
 source = f"https://cdn.kernel.org/pub/linux/kernel/v{pkgver[0]}.x/linux-{pkgver}.tar.xz"
-sha256 = "c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d"
+sha256 = "0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae"
 # no meaningful checking to be done
 options = [
     "!ci",
