@@ -1,11 +1,11 @@
 /*
  * SPDX-License-Identifier: MIT
  *
- * Minimal libstdc++ ABI compatibility shim for the prebuilt Bun musl binary.
+ * Minimal C++ runtime ABI compatibility shim for the prebuilt Bun musl binary.
  *
- * Bun is built against musl and dynamically links libstdc++.so.6, but only
- * imports 28 C++ runtime symbols. This file provides those symbols with the
- * same ABI, using only musl/pthreads and libc++abi. It is not GNU libstdc++.
+ * The upstream Bun binary only imports 28 C++ runtime symbols from its C++
+ * standard library. This file provides those symbols with the same ABI,
+ * using only musl/pthreads and the system libc++abi runtime.
  */
 
 #define _GNU_SOURCE
@@ -22,7 +22,7 @@
 /* std::condition_variable                                             */
 /* ------------------------------------------------------------------ */
 
-/* libstdc++ stores a pthread_cond_t at offset 0. */
+/* The ABI stores a pthread_cond_t at offset 0. */
 
 EXPORT void _ZNSt18condition_variableC1Ev(void *self)
     __asm__("_ZNSt18condition_variableC1Ev");
@@ -94,7 +94,7 @@ EXPORT size_t _ZSt11_Hash_bytesPKvmm(const void *ptr, size_t len,
 EXPORT size_t _ZSt11_Hash_bytesPKvmm(const void *ptr, size_t len,
                                      size_t seed)
 {
-    /* MurmurHash64A, the algorithm libstdc++ uses for _Hash_bytes. */
+    /* MurmurHash64A, the algorithm used by _Hash_bytes. */
     const uint64_t m = 0xc6a4a7935bd1e995ULL;
     const int r = 47;
     uint64_t h = (uint64_t)seed ^ ((uint64_t)len * m);

@@ -1,19 +1,17 @@
 pkgname = "bun"
-pkgver = "1.4.4"
+pkgver = "1.4.5"
 pkgrel = 0
 archs = ["x86_64"]
-hostmakedepends = ["patchelf"]
-makedepends = ["libcxxabi-devel"]
-depends = ["ca-certificates", "libcxxabi"]
+hostmakedepends = ["bun-bootstrap", "llvm-clang"]
+makedepends = ["llvm-runtimes-devel"]
+depends = ["ca-certificates", "llvm-runtimes"]
 pkgdesc = "Fast JavaScript runtime, bundler, test runner and package manager"
 license = "MIT AND LGPL-2.0-or-later"
 url = "https://bun.sh"
-source = [
-    f"https://github.com/oven-sh/bun/releases/download/bun-v{pkgver}/bun-linux-x64-musl.zip",
-]
-sha256 = ["a5a8ccc5e74dcb883fe974f125a7bdb3b41e5195ed1b870e73f17effd3eb2b2d"]
-# The prebuilt binary is stripped and its ABI shim is intentionally kept
-# outside the scan paths; dependencies are declared explicitly.
+# The binary built by the latest successful release is captured into
+# bun-bootstrap and used instead of downloading an upstream release binary.
+# The ABI shim is intentionally kept outside the scan paths; dependencies are
+# declared explicitly.
 options = [
     "!check",
     "!cross",
@@ -26,25 +24,25 @@ options = [
 
 
 def build(self):
-    # Bun's musl build imports a small subset of the libstdc++ ABI. Provide a
-    # self-contained shim for those symbols instead of depending on GCC's
-    # libstdc++ package.
-    self.cp(self.files_path / "libstdcxx_compat.c", ".")
+    self.do("cp", "/usr/lib/bun-bootstrap/bin/bun", "bun")
+    self.do("cp", "/usr/lib/bun-bootstrap/lib/libbun_cxxabi.so.6", ".")
+
+    # Bun's musl binary imports a small subset of the C++ runtime ABI.
+    # Provide a self-contained shim built with the system clang and
+    # libc++abi packages.
+    self.cp(self.files_path / "cxx_abi_compat.c", ".")
     self.do(
         "clang",
         "-shared",
         "-fPIC",
         "-O2",
+        "-Wl,-soname,libbun_cxxabi.so.6",
         "-o",
-        "libstdc++.so.6",
-        "libstdcxx_compat.c",
+        "libbun_cxxabi.so.6",
+        "cxx_abi_compat.c",
         "-Wl,--no-as-needed",
         "-lc++abi",
     )
-
-    # The shim lives in a private prefix next to the executable's sibling lib
-    # directory.
-    self.do("patchelf", "--set-rpath", "$ORIGIN/../lib/bun", "bun")
 
     for shell in ["bash", "fish", "zsh"]:
         self.do(
@@ -59,7 +57,7 @@ def install(self):
     self.install_link("usr/bin/bunx", "bun")
 
     self.install_dir("usr/lib/bun")
-    self.install_file("libstdc++.so.6", "usr/lib/bun", mode=0o755)
+    self.install_file("libbun_cxxabi.so.6", "usr/lib/bun", mode=0o755)
 
     self.install_file(
         "bun.bash", "usr/share/bash-completion/completions", name="bun"
@@ -70,3 +68,28 @@ def install(self):
     self.install_file("bun.zsh", "usr/share/zsh/site-functions", name="_bun")
 
     self.install_license(self.files_path / "LICENSE.md")
+
+
+@custom_target("bootstrap", "build")
+def _(self):
+    bdirn = f"bun-bootstrap-{pkgver}-{self.profile.arch}"
+    self.mkdir(f"{bdirn}/bin", parents=True)
+    self.mkdir(f"{bdirn}/lib")
+    self.cp("bun", f"{bdirn}/bin/bun")
+    self.cp("libbun_cxxabi.so.6", f"{bdirn}/lib/libbun_cxxabi.so.6")
+    self.cp(self.files_path / "LICENSE.md", f"{bdirn}/LICENSE.md")
+    outn = f"{bdirn}-r{pkgrel}.tar.zst"
+    self.do(
+        "tar",
+        "cvf",
+        outn,
+        "--zstd",
+        "--options",
+        f"zstd:compression-level=19,zstd:threads={self.make_jobs}",
+        bdirn,
+    )
+    self.rm(bdirn, recursive=True)
+    self.log_green(
+        f"SUCCESS: build done, upload {outn} to "
+        "halcyon:halcyon-repo/distfiles and update bun-bootstrap"
+    )
