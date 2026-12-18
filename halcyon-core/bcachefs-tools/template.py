@@ -1,6 +1,6 @@
 pkgname = "bcachefs-tools"
 pkgver = "1.40.2"
-pkgrel = 0
+pkgrel = 2
 build_style = "makefile"
 # the Makefile must be able to append its own flags to CFLAGS; passing the
 # cbuild flags on the command line would make those appends no-ops
@@ -97,10 +97,13 @@ def _(self):
     self.install_if = [self.parent, "ckms"]
     self.depends = [
         self.parent,
+        "cargo",
         "ckms",
         "gmake",
+        "gsed",
         "llvm-clang",
         "llvm-lld",
+        "pahole",
         "rust",
         "rust-bindgen",
         "rust-src",

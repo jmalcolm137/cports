@@ -1,0 +1,67 @@
+diff -ruN a/fs/Makefile.rust b/fs/Makefile.rust
+--- a/fs/Makefile.rust	2026-12-18 07:43:09.231817786 -0700
++++ b/fs/Makefile.rust	2026-12-18 07:43:09.239817387 -0700
+@@ -409,7 +409,7 @@
+ bch-hf-metas := $(bch-hf)/libcore.rmeta $(bch-hf)/libcompiler_builtins.rmeta
+ 
+ quiet_cmd_bch_hf_target = GEN     $@
+-      cmd_bch_hf_target = sed -e '/"rustc-abi"/d' -e 's/,\?+soft-float//' $< >$@; \
++      cmd_bch_hf_target = gsed -e '/"rustc-abi"/d' -e 's/,\?+soft-float//' $< >$@; \
+ 	if grep -q soft-float $@; then echo >&2 "bcachefs: $@ still soft-float"; rm $@; false; fi
+ $(bch-hf)/target.json: $(bch-kernel-target) FORCE
+ 	$(Q)mkdir -p $(@D)
+diff -ruN a/fs/Makefile.rust.vendor b/fs/Makefile.rust.vendor
+--- a/fs/Makefile.rust.vendor	2026-12-18 07:43:09.232817737 -0700
++++ b/fs/Makefile.rust.vendor	2026-12-18 07:43:09.242817238 -0700
+@@ -238,13 +238,13 @@
+ $(VRD)/rust/bindings/bindings_generated.rs $(VRD)/rust/uapi/uapi_generated.rs: \
+ 	private rs-bindgen-flags := $(vr-bindgen-params)
+ $(VRD)/rust/bindings/bindings_generated.rs: private rs-post = ; \
+-	sed -Ei 's/pub const RUST_CONST_HELPER_([a-zA-Z0-9_]*)/pub const \1/g' $@
++	gsed -Ei 's/pub const RUST_CONST_HELPER_([a-zA-Z0-9_]*)/pub const \1/g' $@
+ $(VRD)/rust/bindings/bindings_helpers_generated.rs: private rs-bindgen-flags := \
+ 	--blocklist-type '.*' --allowlist-var '' --allowlist-function 'rust_helper_.*'
+ $(VRD)/rust/bindings/bindings_helpers_generated.rs: private rs-bindgen-cflags := \
+ 	-I$(VRD)/rust/bindings -Wno-missing-prototypes -Wno-missing-declarations
+ $(VRD)/rust/bindings/bindings_helpers_generated.rs: private rs-post = ; \
+-	sed -Ei 's/pub fn rust_helper_([a-zA-Z0-9_]*)/#[link_name="rust_helper_\1"]\n    pub fn \1/g' $@
++	gsed -Ei 's/pub fn rust_helper_([a-zA-Z0-9_]*)/#[link_name="rust_helper_\1"]\n    pub fn \1/g' $@
+ 
+ $(VRD)/rust/bindings/bindings_generated.rs: $(VENDOR)/bindings/bindings_helper.h $(VENDOR)/bindgen_parameters $(BINDGEN) FORCE
+ 	$(Q)mkdir -p $(@D)
+diff -ruN a/os/linux_kernel/vendor/Makefile b/os/linux_kernel/vendor/Makefile
+--- a/os/linux_kernel/vendor/Makefile	2026-12-18 07:43:09.232817737 -0700
++++ b/os/linux_kernel/vendor/Makefile	2026-12-18 07:43:09.246817038 -0700
+@@ -203,7 +203,7 @@
+ 		done
+ 	$(Q)cp $(srctree)/Documentation/images/logo.svg $(rustdoc_output)/static.files/
+ 	$(Q)cp $(srctree)/Documentation/images/COPYING-logo $(rustdoc_output)/static.files/
+-	$(Q)find $(rustdoc_output) -name '*.html' -type f -print0 | xargs -0 sed -Ei \
++	$(Q)find $(rustdoc_output) -name '*.html' -type f -print0 | xargs -0 gsed -Ei \
+ 		-e 's:rust-logo-[0-9a-f]+\.svg:logo.svg:g' \
+ 		-e 's:favicon-[0-9a-f]+\.svg:logo.svg:g' \
+ 		-e 's:<link rel="alternate icon" type="image/png" href="[/.]+/static\.files/favicon-(16x16|32x32)-[0-9a-f]+\.png">::g' \
+@@ -527,12 +527,12 @@
+ 		--no-debug '.*' --enable-function-attribute-detection \
+ 		-o $@ -- $(bindgen_c_flags_final) -DMODULE \
+ 		$(bindgen_target_cflags) $(bindgen_target_extra); \
+-	sed -Ei 's/pub struct __BindgenOpaqueArray[0-9]* *< *T *> *\( *pub T *\) *;/$(pound)[derive(pin_init::Zeroable)] &/g' $@
++	gsed -Ei 's/pub struct __BindgenOpaqueArray[0-9]* *< *T *> *\( *pub T *\) *;/$(pound)[derive(pin_init::Zeroable)] &/g' $@
+ 
+ $(obj)/bindings/bindings_generated.rs: private bindgen_target_flags = \
+     $(shell grep -Ev '^#|^$$' $(src)/bindgen_parameters)
+ $(obj)/bindings/bindings_generated.rs: private bindgen_target_extra = ; \
+-    sed -Ei 's/pub const RUST_CONST_HELPER_([a-zA-Z0-9_]*)/pub const \1/g' $@
++    gsed -Ei 's/pub const RUST_CONST_HELPER_([a-zA-Z0-9_]*)/pub const \1/g' $@
+ $(obj)/bindings/bindings_generated.rs: $(src)/bindings/bindings_helper.h \
+     $(src)/bindgen_parameters FORCE
+ 	$(call if_changed_dep,bindgen)
+@@ -553,7 +553,7 @@
+ $(obj)/bindings/bindings_helpers_generated.rs: private bindgen_target_cflags = \
+     -I$(objtree)/$(obj) -Wno-missing-prototypes -Wno-missing-declarations
+ $(obj)/bindings/bindings_helpers_generated.rs: private bindgen_target_extra = ; \
+-    sed -Ei 's/pub fn rust_helper_([a-zA-Z0-9_]*)/#[link_name="rust_helper_\1"]\n    pub fn \1/g' $@
++    gsed -Ei 's/pub fn rust_helper_([a-zA-Z0-9_]*)/#[link_name="rust_helper_\1"]\n    pub fn \1/g' $@
+ $(obj)/bindings/bindings_helpers_generated.rs: $(src)/helpers/helpers.c FORCE
+ 	$(call if_changed_dep,bindgen)
+ 
