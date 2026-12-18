@@ -1,5 +1,5 @@
 pkgname = "crush"
-pkgver = "0.100.0"
+pkgver = "1.1.0"
 pkgrel = 0
 archs = ["x86_64"]
 depends = ["ca-certificates"]
@@ -7,7 +7,7 @@ pkgdesc = "Glamorous AI coding agent for the terminal"
 license = "custom:crush"
 url = "https://github.com/charmbracelet/crush"
 source = f"{url}/releases/download/v{pkgver}/crush_{pkgver}_Linux_x86_64.tar.gz"
-sha256 = "122d4afe0e3bb0fc4c571f58b0c08d485c8733f272e962a02064c2150cd7a152"
+sha256 = "240c0f0635f2817432b57e9decdbb3b55e14fd0716ae51c25b7165993a4233b9"
 # Prebuilt Go release binary; there is no test suite in the archive and the
 # binary is already stripped.
 options = ["!check", "!strip"]
