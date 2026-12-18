@@ -1,6 +1,6 @@
 pkgname = "safec"
-pkgver = "0.5.20"
-pkgrel = 1
+pkgver = "0.5.22"
+pkgrel = 0
 archs = ["x86_64", "aarch64"]
 build_style = "cmake"
 cmake_dir = "llvm"
@@ -22,7 +22,7 @@ pkgdesc = "Compiler and static analyzer for memory-safe C and C++"
 license = "Apache-2.0 WITH LLVM-exception"
 url = "https://safe-c-project.github.io"
 source = f"https://github.com/safe-c-project/safe-c/archive/refs/tags/safe-c-v{pkgver}.tar.gz"
-sha256 = "919c4c7faa9850fbd8fceb3172e48a7cbd5519f585331c18cacaf677ec7c8554"
+sha256 = "2e34843469f308c656fe9631b5ab7b0159222108999ca59f70a1e1163367edba"
 debug_level = 1
 tool_flags = {
     "CFLAGS": ["-fPIC"],
