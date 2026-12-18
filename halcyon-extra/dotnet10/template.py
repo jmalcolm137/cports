@@ -3,7 +3,7 @@ pkgver = "10.0.113"
 pkgrel = 1
 archs = ["x86_64"]
 prepare_after_patch = True
-_bootstrap = "10.0.113-r0"
+_bootstrap = "10.0.113-r1"
 _gccver = "15.2.0-r9"
 hostmakedepends = [
     "bash",
@@ -58,8 +58,8 @@ source_paths = [
 ]
 sha256 = [
     "5c3a5dcc776c94d314853ccf24d3a2b5627f2249c7defb8a8f0cbade8ecd4631",
-    "d16544ef7527bbbd1a653e00bac8d115250874446feea2b5a07e725107b169d5",
-    "82f2fccdd3c1faa7f0331c52a5ede15262c43539bf3a25b405d7817ed45fd506",
+    "705de653d699d5c4253332017a118d5f77a0cb6b1f82354ca92d889e879155d8",
+    "690644eea93dcb3b6aa9cf6a9e7fc79d504ba30c41fd30c79b718a0d697269f8",
     "adfebfc0c4b80c293be8cc802a7fb73d7f5854f01b47ff1f40282d18f255b357",
     "01c9609197de10519ceb204a09d1efa54baad145f65bf00ba0908086692ca3fe",
 ]
@@ -231,6 +231,7 @@ def _build_env(self):
         "CXXFLAGS": cxxflags,
         "LDFLAGS": self.get_ldflags(hardening=[], shell=True),
         "DOTNET_ROOT": str(auxc / "bootstrap"),
+        "DOTNET_OPENSSL_VERSION_OVERRIDE": "4",
         "DOTNET_CLI_HOME": str(auxc / "dotnet-home"),
         "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
         "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",

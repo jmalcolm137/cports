@@ -1,0 +1,63 @@
+diff --git a/src/runtime/src/native/libs/System.Security.Cryptography.Native/opensslshim.c b/src/runtime/src/native/libs/System.Security.Cryptography.Native/opensslshim.c
+--- a/src/runtime/src/native/libs/System.Security.Cryptography.Native/opensslshim.c
++++ b/src/runtime/src/native/libs/System.Security.Cryptography.Native/opensslshim.c
+@@ -105,6 +105,12 @@
+ 
+     if (libssl == NULL)
+     {
++        // Prefer OpenSSL 4.x
++        DlOpen(MAKELIB("4"));
++    }
++
++    if (libssl == NULL)
++    {
+         // Prefer OpenSSL 3.x
+         DlOpen(MAKELIB("3"));
+     }
+diff --git a/src/runtime/src/native/libs/System.Security.Cryptography.Native/openssl.c b/src/runtime/src/native/libs/System.Security.Cryptography.Native/openssl.c
+--- a/src/runtime/src/native/libs/System.Security.Cryptography.Native/openssl.c
++++ b/src/runtime/src/native/libs/System.Security.Cryptography.Native/openssl.c
+@@ -381,7 +381,7 @@
+         return 0;
+     }
+ 
+-    int length = asn1->length;
++    int length = ASN1_STRING_length(asn1);
+     assert(length >= 0);
+     if (length < 0)
+     {
+@@ -393,7 +393,7 @@
+         return -length;
+     }
+ 
+-    memcpy_s(pBuf, Int32ToSizeT(cBuf), asn1->data, Int32ToSizeT(length));
++    memcpy_s(pBuf, Int32ToSizeT(cBuf), ASN1_STRING_get0_data(asn1), Int32ToSizeT(length));
+     return 1;
+ }
+ 
+@@ -803,12 +803,12 @@
+ 
+             ipAddr = sanEntry->d.iPAddress;
+ 
+-            if (!ipAddr || !ipAddr->data || ipAddr->length != addressBytesLen)
++            if (!ipAddr || !ASN1_STRING_get0_data(ipAddr) || ASN1_STRING_length(ipAddr) != addressBytesLen)
+             {
+                 continue;
+             }
+ 
+-            if (!memcmp(addressBytes, ipAddr->data, (size_t)addressBytesLen))
++            if (!memcmp(addressBytes, ASN1_STRING_get0_data(ipAddr), (size_t)addressBytesLen))
+             {
+                 success = 1;
+                 break;
+@@ -833,8 +833,8 @@
+                 X509_NAME_ENTRY* nameEnt = X509_NAME_get_entry(subject, i);
+                 ASN1_STRING* cn = X509_NAME_ENTRY_get_data(nameEnt);
+ 
+-                if (cn->length == cchHostname &&
+-                    !strncasecmp((const char*)cn->data, hostname, (size_t)cchHostname))
++                if (ASN1_STRING_length(cn) == cchHostname &&
++                    !strncasecmp((const char*)ASN1_STRING_get0_data(cn), hostname, (size_t)cchHostname))
+                 {
+                     success = 1;
+                     break;
