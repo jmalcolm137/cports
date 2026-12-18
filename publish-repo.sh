@@ -245,16 +245,19 @@ publish_category() {
         pkg_flags+=(--ignore-existing)
     fi
     rclone copy "${rclone_dry[@]}" \
+        --s3-no-check-bucket \
         --header-upload "Cache-Control: $cache_pkg" \
         "${pkg_flags[@]}" \
         "$localdir" "$remotedir"
 
     echo "==> Uploading index to $remotedir..."
     rclone copyto "${rclone_dry[@]}" \
+        --s3-no-check-bucket \
         --header-upload "Cache-Control: $cache_idx" \
         "$idx" "$remotedir/Packages.adb"
     if [ -f "$localdir/APKINDEX.tar.gz" ]; then
         rclone copyto "${rclone_dry[@]}" \
+            --s3-no-check-bucket \
             --header-upload "Cache-Control: $cache_idx" \
             "$localdir/APKINDEX.tar.gz" "$remotedir/APKINDEX.tar.gz"
     fi
@@ -282,6 +285,7 @@ done
 pubname=$(basename "$PUBKEY")
 echo "==> Uploading public key as $REMOTE/$pubname..."
 rclone copyto "${rclone_dry[@]}" \
+    --s3-no-check-bucket \
     --header-upload "Cache-Control: public, max-age=300" \
     "$PUBKEY" "$REMOTE/$pubname"
 
