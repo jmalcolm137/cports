@@ -1,5 +1,5 @@
 pkgname = "bcachefs-tools"
-pkgver = "1.39.7"
+pkgver = "1.40.2"
 pkgrel = 0
 build_style = "makefile"
 # the Makefile must be able to append its own flags to CFLAGS; passing the
@@ -10,21 +10,15 @@ hostmakedepends = [
     "findutils",
     "git",
     "pkgconf",
-    "rust-bindgen",
 ]
 makedepends = [
-    "keyutils-devel",
-    "libaio-devel",
-    "libsodium-devel",
-    # bcachefs needs the standalone libunwind with libunwind.pc, not LLVM's
-    "libunwind-nongnu-devel",
     "linux-headers",
+    "llvm-clang-devel",
     "lz4-devel",
     "rust-std",
     "udev-devel",
     "userspace-rcu-devel",
     "util-linux-blkid-devel",
-    "util-linux-uuid-devel",
     "zlib-ng-compat-devel",
     "zstd-devel",
 ]
@@ -35,7 +29,7 @@ license = (
 )
 url = "https://bcachefs.org"
 source = f"https://github.com/koverstreet/bcachefs-tools/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "0d2d6f9689212cd1056137f932c6f786bc0c88ad569618b481ace52803c4e990"
+sha256 = "6938468dfc3f0f63236e491adb8922299706a079179038124c6f2e2b5d69c834"
 # no upstream test target; testing needs loop devices and root
 # upstream does not enable LTO for distribution builds yet
 options = ["!check", "!lto"]
@@ -104,9 +98,9 @@ def _(self):
     self.depends = [
         self.parent,
         "ckms",
-        "clang",
         "gmake",
-        "lld",
+        "llvm-clang",
+        "llvm-lld",
         "rust",
         "rust-bindgen",
         "rust-src",
