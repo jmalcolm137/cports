@@ -1,0 +1,16 @@
+#!/bin/sh
+# Wait for nvidia_rs to expose its control device on machines with an NVIDIA GPU.
+set -u
+
+if ! cat /sys/bus/pci/devices/*/vendor 2>/dev/null | grep -qx '0x10de'; then
+    exit 0
+fi
+
+i=0
+while [ "$i" -lt 60 ]; do
+    [ -c /dev/nvidia-rs-rmapi-ctl ] && break
+    sleep 1
+    i=$((i + 1))
+done
+
+exec /usr/lib/nvdriver/bind-dev-nodes --bind

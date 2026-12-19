@@ -1,0 +1,7 @@
+# Bind-mount nvidia_rs device nodes onto the standard /dev/nvidia* paths
+type = scripted
+command = /usr/lib/nvdriver/nvdriver-devnodes-start
+stop-command = /usr/lib/nvdriver/bind-dev-nodes --unbind
+logfile = /var/log/nvdriver-devnodes.log
+depends-on: early-modules.target
+before: login.target

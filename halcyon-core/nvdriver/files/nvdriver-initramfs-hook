@@ -1,0 +1,11 @@
+#!/bin/sh
+# Include nvdriver modules in the initramfs when they are installed.
+set -e
+
+. /usr/share/initramfs-tools/hook-functions
+
+for module in nvidia_rs nvidia_rs_modeset nvidia_rs_drm; do
+    if [ -n "$(find "/lib/modules/${version}" -name "${module}.ko*" -print -quit 2>/dev/null)" ]; then
+        manual_add_modules "$module"
+    fi
+done

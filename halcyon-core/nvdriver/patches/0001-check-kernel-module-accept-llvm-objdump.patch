@@ -1,0 +1,19 @@
+From: Halcyon Linux <packages@halcyon-linux.org>
+Subject: [PATCH] tools: accept LLVM objdump instruction line formatting
+
+Chimera and Halcyon default to llvm-binutils, whose objdump separates the
+address/bytes and mnemonic with spaces rather than a tab. Match any
+whitespace after the instruction address so the IBT/codegen validation
+gate can disassemble the Rust object.
+
+--- a/tools/check_kernel_module.py
++++ b/tools/check_kernel_module.py
+@@ -52,7 +52,7 @@
+ cur=None;entry=False;machine=run('readelf','-h',str(obj));x86_64='X86-64' in machine;aarch64='AArch64' in machine;naked_ret_fns=set();unhardened_sls_ret=set();prev_was_ret=False;has_arm64_neon_fp=False
+ _re_sec=re.compile(r'^Disassembly of section (\S+):')
+ _re_fn=re.compile(r'^([0-9a-f]+) <(.+)>:$')
+-_re_ins=re.compile(r'^\s+([0-9a-f]+):\t')
++_re_ins=re.compile(r'^\s+([0-9a-f]+):\s+')
+ _re_sub=re.compile(r'\bsub\s+\$0x([0-9a-f]+),%rsp')
+ _re_push=re.compile(r'\bpush\s')
+ _re_a64_ins=re.compile(r'^\s*([0-9a-f]+):\s+(?:(?:[0-9a-f]{2}\s+){4}|[0-9a-f]{8}\s+)(.+)$')
