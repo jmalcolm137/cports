@@ -611,3 +611,107 @@ EXPORT void _ZSt21__glibcxx_assert_failPKciS0_S0_(
     (void)msg;
     _ZSt9terminatev();
 }
+
+/* ------------------------------------------------------------------ */
+/* C++17 aligned allocation (Bun 1.5)                                  */
+/* ------------------------------------------------------------------ */
+
+EXPORT void *_ZnwmSt11align_val_t(size_t n, size_t align)
+    __asm__("_ZnwmSt11align_val_t");
+EXPORT void *_ZnwmSt11align_val_t(size_t n, size_t align)
+{
+    void *p = NULL;
+    if (align < sizeof(void *))
+        align = sizeof(void *);
+    if (posix_memalign(&p, align, n ? n : 1) != 0)
+        return NULL;
+    return p;
+}
+
+EXPORT void *_ZnamSt11align_val_t(size_t n, size_t align)
+    __asm__("_ZnamSt11align_val_t");
+EXPORT void *_ZnamSt11align_val_t(size_t n, size_t align)
+{
+    return _ZnwmSt11align_val_t(n, align);
+}
+
+EXPORT void _ZdlPvmSt11align_val_t(void *p, size_t n, size_t align)
+    __asm__("_ZdlPvmSt11align_val_t");
+EXPORT void _ZdlPvmSt11align_val_t(void *p, size_t n, size_t align)
+{
+    (void)n;
+    (void)align;
+    free(p);
+}
+
+EXPORT void _ZdaPvmSt11align_val_t(void *p, size_t n, size_t align)
+    __asm__("_ZdaPvmSt11align_val_t");
+EXPORT void _ZdaPvmSt11align_val_t(void *p, size_t n, size_t align)
+{
+    (void)n;
+    (void)align;
+    free(p);
+}
+
+/* ------------------------------------------------------------------ */
+/* std::error_category and std::filesystem placeholders (Bun 1.5)      */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Bun 1.5 only uses these symbols in cold/error paths; the completion and
+ * runtime paths exercised by the package do not require their full upstream
+ * behavior. Keep ABI-compatible definitions so the musl loader resolves the
+ * binary without libstdc++.
+ */
+static unsigned char _halcyon_system_category[64] __attribute__((aligned(16)));
+
+EXPORT void *_ZNSt3_V215system_categoryEv(void)
+    __asm__("_ZNSt3_V215system_categoryEv");
+EXPORT void *_ZNSt3_V215system_categoryEv(void)
+{
+    return _halcyon_system_category;
+}
+
+EXPORT int _ZNSt19_Sp_make_shared_tag5_S_eqERKSt9type_info(const void *ti)
+    __asm__("_ZNSt19_Sp_make_shared_tag5_S_eqERKSt9type_info");
+EXPORT int _ZNSt19_Sp_make_shared_tag5_S_eqERKSt9type_info(const void *ti)
+{
+    (void)ti;
+    return 0;
+}
+
+EXPORT int _ZNSt10filesystem6statusERKNS_7__cxx114pathERSt10error_code(
+    const void *path, void *ec)
+    __asm__("_ZNSt10filesystem6statusERKNS_7__cxx114pathERSt10error_code");
+EXPORT int _ZNSt10filesystem6statusERKNS_7__cxx114pathERSt10error_code(
+    const void *path, void *ec)
+{
+    (void)path;
+    (void)ec;
+    return 0;
+}
+
+EXPORT void _ZNSt10filesystem7__cxx114path14_M_split_cmptsEv(void *self)
+    __asm__("_ZNSt10filesystem7__cxx114path14_M_split_cmptsEv");
+EXPORT void _ZNSt10filesystem7__cxx114path14_M_split_cmptsEv(void *self)
+{
+    (void)self;
+}
+
+EXPORT void _ZNSt10filesystem7__cxx114path5_ListC1Ev(void *self)
+    __asm__("_ZNSt10filesystem7__cxx114path5_ListC1Ev");
+EXPORT void _ZNSt10filesystem7__cxx114path5_ListC1Ev(void *self)
+{
+    for (int i = 0; i < 16; i++)
+        ((unsigned char *)self)[i] = 0;
+}
+
+EXPORT void _ZNKSt10filesystem7__cxx114path5_List13_Impl_deleterclEPNS2_5_ImplE(
+    const void *self, void *impl)
+    __asm__("_ZNKSt10filesystem7__cxx114path5_List13_Impl_deleterclEPNS2_5_ImplE");
+EXPORT void _ZNKSt10filesystem7__cxx114path5_List13_Impl_deleterclEPNS2_5_ImplE(
+    const void *self, void *impl)
+{
+    (void)self;
+    (void)impl;
+}

@@ -1,5 +1,5 @@
 pkgname = "bun"
-pkgver = "1.4.5"
+pkgver = "1.5.0"
 pkgrel = 0
 archs = ["x86_64"]
 hostmakedepends = ["bun-bootstrap", "llvm-clang"]
