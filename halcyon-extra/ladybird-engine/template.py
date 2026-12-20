@@ -1,6 +1,6 @@
 pkgname = "ladybird-engine"
 pkgver = "0.1.0_git20261210"
-pkgrel = 0
+pkgrel = 1
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",
@@ -168,6 +168,18 @@ file(WRITE "${CURRENT_PACKAGES_DIR}/share/gn/version.txt" "system")
         cmake_options.read_text().replace(
             'set(LADYBIRD_PACKAGE_INSTALL_PREFIX "/opt/ladybird")',
             'set(LADYBIRD_PACKAGE_INSTALL_PREFIX "/usr/lib/sde")',
+        )
+    )
+
+    # The SDE framework moved WaylandClient.h into src/unchecked, but the
+    # LibGUI frontend's Makefile only adds src. Include the new location so
+    # the frontend builds against the current framework.
+    libgui_makefile = self.cwd / "UI/LibGUI/Makefile"
+    libgui_makefile.write_text(
+        libgui_makefile.read_text().replace(
+            "\t-I$(LIBGUI_WAYLAND_ROOT)/src \\\n",
+            "\t-I$(LIBGUI_WAYLAND_ROOT)/src \\\n"
+            "\t-I$(LIBGUI_WAYLAND_ROOT)/src/unchecked \\\n",
         )
     )
 
@@ -377,7 +389,9 @@ def _(self):
 def _(self):
     self.subdesc = "LibGUI frontend for the Serenity Desktop Environment"
     self.depends = [
-        self.with_pkgver("ladybird-engine"),
+        # Accept the compatibility engine package, which provides the r0 engine
+        # version under its own package name.
+        f"ladybird-engine>={self.pkgver}-r0",
         "serenity-lagom>=0.1.0-r1",
     ]
     # The SDE framework's unversioned libraries have no SONAME-based provider.

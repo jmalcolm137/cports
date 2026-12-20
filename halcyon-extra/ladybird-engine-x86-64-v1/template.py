@@ -1,6 +1,6 @@
 pkgname = "ladybird-engine-x86-64-v1"
 pkgver = "0.1.0_git20261210"
-pkgrel = 4
+pkgrel = 5
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",
@@ -67,7 +67,7 @@ makedepends = [
     "zlib-ng-compat-devel",
 ]
 depends = ["fonts-liberation"]
-provides = ["ladybird-engine=0.1.0_git20261210-r0"]
+provides = ["ladybird-engine=0.1.0_git20261210-r1"]
 # This is the x86-64-v1 (generic x86-64 baseline) engine profile for older
 # CPUs. It replaces the optimized engine at the same installed paths and
 # carries the rename from the old without-AVX package forward.
