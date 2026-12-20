@@ -1,6 +1,6 @@
-pkgname = "ladybird-engine-without-avx"
+pkgname = "ladybird-engine-x86-64-v1"
 pkgver = "0.1.0_git20261210"
-pkgrel = 3
+pkgrel = 4
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",
@@ -68,10 +68,16 @@ makedepends = [
 ]
 depends = ["fonts-liberation"]
 provides = ["ladybird-engine=0.1.0_git20261210-r0"]
-# This package is the compatibility build for pre-AVX x86-64 machines. It
-# replaces the optimized engine at the same installed paths.
-replaces = ["ladybird-engine", "ladybird-sde<0.1.0_git20261202-r0"]
-pkgdesc = "Ladybird web browser engine without AVX for older x86-64 CPUs"
+# This is the x86-64-v1 (generic x86-64 baseline) engine profile for older
+# CPUs. It replaces the optimized engine at the same installed paths and
+# carries the rename from the old without-AVX package forward.
+renames = ["ladybird-engine-without-avx"]
+replaces = [
+    "ladybird-engine",
+    "ladybird-sde<0.1.0_git20261202-r0",
+    "ladybird-engine-without-avx",
+]
+pkgdesc = "Ladybird web browser engine for the x86-64-v1 baseline CPU profile"
 license = "BSD-2-Clause"
 url = "https://github.com/jmalcolm137/ladybird-sde"
 _commit = "eaefa715f34c25034bad750f861437921ef64ac5"
@@ -91,6 +97,10 @@ def _env(self, offline=False):
         "VCPKG_DISABLE_METRICS": "true",
         "CARGO_HOME": str(self.chroot_cwd / ".cargo-home"),
         "VCPKG_MAX_CONCURRENCY": str(self.make_jobs),
+        # x86-64-v1 is the generic x86-64 baseline (SSE2 only). Compilers and
+        # rustc do not accept the name "x86-64-v1"; "-march=x86-64" and
+        # "-Ctarget-cpu=x86-64" select that profile. This keeps the engine
+        # usable on the 2009 Core 2 Penryn (SSE4.1, no SSE4.2/POPCNT/AVX).
         "CFLAGS": "-march=x86-64",
         "CXXFLAGS": "-march=x86-64",
         "LDFLAGS": "",
@@ -192,7 +202,7 @@ file(WRITE "${CURRENT_PACKAGES_DIR}/share/gn/version.txt" "system")
         "-DCMAKE_INSTALL_DATADIR=share",
         "-DLADYBIRD_BUILD_QT_UI=OFF",
         "-DLADYBIRD_PACKAGE_INSTALL_PREFIX=/usr/lib/sde",
-        # The 2009 Core 2 MacBook has SSE4.1 but no AVX and no SSE4.2/POPCNT.
+        # Select the x86-64-v1 baseline profile for both C++ and Rust.
         "-DLADYBIRD_MINIMAL_CPU_TARGET=ON",
         "-DENABLE_CLANG_PLUGINS=OFF",
         "-DENABLE_INSTALL_FREEDESKTOP_FILES=OFF",
@@ -231,7 +241,7 @@ def install(self):
         env={"DESTDIR": str(self.chroot_destdir)},
     )
 
-    # The compatibility package is only the engine host and its helpers. The
+    # This compatibility package is only the engine host and its helpers. The
     # SDE frontend and the Qt browser stay with their own packages.
     self.uninstall("usr/lib/sde/bin/ladybird-driver", missing_ok=True)
     self.install_file(
