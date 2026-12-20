@@ -1,6 +1,6 @@
 pkgname = "ladybird-engine"
-pkgver = "0.1.0_git20261210"
-pkgrel = 1
+pkgver = "0.1.0_git20261220"
+pkgrel = 0
 archs = ["x86_64"]
 hostmakedepends = [
     "autoconf",
@@ -73,9 +73,9 @@ replaces = ["ladybird-sde<0.1.0_git20261202-r0"]
 pkgdesc = "Ladybird web browser engine, helper processes and resources"
 license = "BSD-2-Clause"
 url = "https://github.com/jmalcolm137/ladybird-sde"
-_commit = "78841a2b516423db7e82ef329108fc12fc82a117"
+_commit = "96cccb8990f0ebc2427f638875328f055404aa32"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "097c002897dbf702667a177af6b3c8dbd3667baae0dbfdbee9023441de53acea"
+sha256 = "8a25c134a948cca1e44bef33cca29d112ff88a80cb9b192b0a9d79b6a0b6d881"
 # These are private, bundled copies and must not provide the system sonames.
 skip_providers = ["usr/lib/sde/lib/ladybird/*"]
 # vcpkg and the SDE framework make cross builds impractical.
