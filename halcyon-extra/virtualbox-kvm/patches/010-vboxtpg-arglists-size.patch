@@ -1,0 +1,11 @@
+--- a/src/bldprogs/VBoxTpG.cpp
++++ b/src/bldprogs/VBoxTpG.cpp
+@@ -657,7 +657,7 @@
+                     "; The argument lists.\n"
+                     ";\n"
+                     "ALIGNDATA(16)\n"
+-                    "VTG_GLOBAL g_aVTGArgLists, data, g_achVTGStringTable_End\n");
++                    "VTG_GLOBAL g_aVTGArgLists, data, g_aVTGArgLists_End\n");
+     uint32_t off = 0;
+     RTListForEach(&g_ProviderHead, pProvider, VTGPROVIDER, ListEntry)
+     {

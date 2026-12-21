@@ -1,0 +1,14 @@
+--- a/src/VBox/VMM/VMMR3/NEMR3NativeTemplate-linux.cpp.h
++++ b/src/VBox/VMM/VMMR3/NEMR3NativeTemplate-linux.cpp.h
+@@ -490,7 +490,11 @@
+ 
+     sev.sigev_notify = SIGEV_THREAD_ID;
+     sev.sigev_signo = iPokeSignal;
++#ifdef __GLIBC__
+     sev._sigev_un._tid = gettid();
++#else
++    sev.sigev_notify_thread_id = gettid();
++#endif
+ 
+     int rcTimer = timer_create(CLOCK_MONOTONIC, &sev, &pVCpu->nem.s.pTimer);
+     AssertLogRelMsgReturn(rcTimer == 0, ("Failed to create timer: %d", errno), VERR_NEM_INIT_FAILED);

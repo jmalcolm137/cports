@@ -1,0 +1,15 @@
+--- a/kbuild/src/kmk/glob/glob.c
++++ b/kbuild/src/kmk/glob/glob.c
+@@ -196,10 +196,8 @@
+ static void *
+ my_realloc (void *p, unsigned int n)
+ #  else
+-static char *
+-my_realloc (p, n)
+-     char *p;
+-     unsigned int n;
++static void *
++my_realloc (void *p, unsigned int n)
+ #  endif
+ {
+   /* These casts are the for sake of the broken Ultrix compiler,

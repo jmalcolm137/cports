@@ -1,0 +1,228 @@
+--- a/src/VBox/Devices/PC/ipxe/Makefile.kmk
++++ b/src/VBox/Devices/PC/ipxe/Makefile.kmk
+@@ -91,7 +91,7 @@
+ 	    $(filter %.def, $(othersrc))
+  TOOL_iPxeLinker_LINK_PROGRAM_DEPORD =
+  define TOOL_iPxeLinker_LINK_PROGRAM_CMDS
+-	$(QUIET)ld $(flags) -o $(out) $(objs)\
++	$(QUIET)ld.bfd $(flags) -o $(out) $(objs)\
+ 		$(foreach p,$(libpath), -L$(p))\
+ 		$(foreach lib,$(libs), $(if $(findstring $(lib),$(subst /,x,$(lib))), -l$(patsubst lib%,%,$(lib)), $(lib)))
+  endef
+@@ -121,6 +121,7 @@
+  TEMPLATE_iPxe_LNK_DEPS = $(VBOX_PATH_IPXE_SRC)/src/arch/x86/scripts/pcbios.lds
+  TEMPLATE_iPxe_CFLAGS  = \
+ 	-fno-pie \
++	-fno-pic \
+ 	-fcommon \
+ 	-ffreestanding \
+ 	-ffunction-sections \
+@@ -129,9 +130,8 @@
+ 	-fstrength-reduce \
+ 	-falign-jumps=1 \
+ 	-falign-loops=1 \
+-	-Os \
++	-Oz \
+ 	-falign-functions=1 \
+-	-mpreferred-stack-boundary=2 \
+ 	-mregparm=3 \
+ 	-mrtd \
+ 	-freg-struct-return \
+@@ -146,6 +146,7 @@
+ 	$(VBOX_GCC_fno-dwarf2-cfi-asm) \
+ 	$(VBOX_GCC_Wno-address)
+  TEMPLATE_iPxe_ASFLAGS = \
++	-fno-integrated-as \
+ 	-ffreestanding \
+ 	-ffunction-sections \
+ 	-march=i386 \
+@@ -154,7 +155,6 @@
+ 	-falign-jumps=1 \
+ 	-falign-loops=1 \
+ 	-falign-functions=1 \
+-	-mpreferred-stack-boundary=2 \
+ 	-mregparm=3 \
+ 	-mrtd \
+ 	-freg-struct-return \
+@@ -311,7 +311,6 @@
+ 	src/drivers/nvs/spi.c \
+ 	src/drivers/nvs/threewire.c \
+ 	src/hci/commands/autoboot_cmd.c \
+-	src/hci/commands/config_cmd.c \
+ 	src/hci/commands/ifmgmt_cmd.c \
+ 	src/hci/commands/dhcp_cmd.c \
+ 	src/hci/commands/image_cmd.c \
+@@ -326,12 +325,10 @@
+ 	src/hci/mucurses/winattrs.c \
+ 	src/hci/mucurses/wininit.c \
+ 	src/hci/readline.c \
+-	src/hci/jumpscroll.c \
+ 	src/hci/shell.c \
+ 	src/hci/strerror.c \
+ 	src/hci/tui/login_ui.c \
+ 	src/hci/tui/menu_ui.c \
+-	src/hci/tui/settings_ui.c \
+ 	src/image/segment.c \
+ 	src/interface/smbios/smbios.c \
+ 	src/interface/smbios/smbios_settings.c \
+--- a/src/VBox/Devices/PC/ipxe/src/arch/x86/core/x86_tcpip.c
++++ b/src/VBox/Devices/PC/ipxe/src/arch/x86/core/x86_tcpip.c
+@@ -108,22 +108,22 @@
+ 		  "mov %12, %3\n\t"
+ 		  "jmp *%4\n\t"
+ 		  "\nx86_tcpip_loop_start:\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
+-		  "lods%z2\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
++		  "lodsl\n\tadc %2, %0\n\t"
+ 		  "\nx86_tcpip_loop_end:\n\t"
+ 		  "loop x86_tcpip_loop_start\n\t"
+ 		  ".equ x86_tcpip_loop_step_size, "
+--- a/src/VBox/Devices/PC/ipxe/src/core/settings.c
++++ b/src/VBox/Devices/PC/ipxe/src/core/settings.c
+@@ -307,9 +307,10 @@
+ 					      const char *name ) {
+ 	struct {
+ 		struct autovivified_settings autovivified;
+-		char name[ strlen ( name ) + 1 /* NUL */ ];
++		char name[];
+ 	} *new_child;
+ 	struct settings *settings;
++	size_t name_len = strlen ( name ) + 1;
+ 
+ 	/* Find target parent settings block */
+ 	parent = settings_target ( parent );
+@@ -319,13 +320,13 @@
+ 		return settings;
+ 
+ 	/* Create new generic settings block */
+-	new_child = zalloc ( sizeof ( *new_child ) );
++	new_child = zalloc ( sizeof ( *new_child ) + name_len );
+ 	if ( ! new_child ) {
+ 		DBGC ( parent, "Settings %p could not create child %s\n",
+ 		       parent, name );
+ 		return NULL;
+ 	}
+-	memcpy ( new_child->name, name, sizeof ( new_child->name ) );
++	memcpy ( new_child->name, name, name_len );
+ 	ref_init ( &new_child->autovivified.refcnt,
+ 		   autovivified_settings_free );
+ 	generic_settings_init ( &new_child->autovivified.generic,
+--- a/src/VBox/Devices/PC/ipxe/src/hci/tui/settings_ui.c
++++ b/src/VBox/Devices/PC/ipxe/src/hci/tui/settings_ui.c
+@@ -44,6 +44,7 @@
+  */
+ 
+ /* Screen layout */
++#define SETTING_ROW_COLS	80
+ #define TITLE_ROW		1U
+ #define SETTINGS_LIST_ROW	3U
+ #define SETTINGS_LIST_COL	1U
+@@ -115,7 +116,7 @@
+  */
+ static unsigned int select_setting_row ( struct settings_ui *ui,
+ 					 unsigned int index ) {
+-	SETTING_ROW_TEXT ( COLS ) *text;
++	SETTING_ROW_TEXT ( SETTING_ROW_COLS ) *text;
+ 	struct settings *settings;
+ 	struct setting *setting;
+ 	struct setting *previous = NULL;
+@@ -195,7 +196,7 @@
+  * @v ui		Settings UI
+  */
+ static void draw_setting_row ( struct settings_ui *ui ) {
+-	SETTING_ROW_TEXT ( COLS ) text;
++	SETTING_ROW_TEXT ( SETTING_ROW_COLS ) text;
+ 	unsigned int curs_offset;
+ 	char *value;
+ 
+--- a/src/VBox/Devices/PC/ipxe/src/libgcc/implicit.c
++++ b/src/VBox/Devices/PC/ipxe/src/libgcc/implicit.c
+@@ -24,3 +24,59 @@
+ void * gcc_implicit_memset ( void *dest, int character, size_t len ) {
+ 	return memset ( dest, character, len );
+ }
++
++/*
++ * 64-bit shift helpers normally supplied by libgcc/compiler-rt.
++ * Implement them using 32-bit halves so clang -m32 does not emit
++ * recursive helper calls.
++ */
++unsigned long long __lshrdi3 ( unsigned long long value, int shift ) {
++	union { unsigned long long q; unsigned int w[2]; } u;
++	u.q = value;
++	if ( shift == 0 )
++		return u.q;
++	if ( shift >= 64 )
++		return 0;
++	if ( shift >= 32 ) {
++		u.w[0] = u.w[1] >> ( shift - 32 );
++		u.w[1] = 0;
++	} else {
++		u.w[0] = ( u.w[0] >> shift ) | ( u.w[1] << ( 32 - shift ) );
++		u.w[1] >>= shift;
++	}
++	return u.q;
++}
++
++unsigned long long __ashldi3 ( unsigned long long value, int shift ) {
++	union { unsigned long long q; unsigned int w[2]; } u;
++	u.q = value;
++	if ( shift == 0 )
++		return u.q;
++	if ( shift >= 64 )
++		return 0;
++	if ( shift >= 32 ) {
++		u.w[1] = u.w[0] << ( shift - 32 );
++		u.w[0] = 0;
++	} else {
++		u.w[1] = ( u.w[1] << shift ) | ( u.w[0] >> ( 32 - shift ) );
++		u.w[0] <<= shift;
++	}
++	return u.q;
++}
++
++long long __ashrdi3 ( long long value, int shift ) {
++	union { long long q; unsigned int w[2]; } u;
++	u.q = value;
++	if ( shift == 0 )
++		return u.q;
++	if ( shift >= 64 )
++		return ( value < 0 ) ? -1 : 0;
++	if ( shift >= 32 ) {
++		u.w[0] = ( (int) u.w[1] ) >> ( shift - 32 );
++		u.w[1] = ( value < 0 ) ? 0xffffffffU : 0;
++	} else {
++		u.w[0] = ( u.w[0] >> shift ) | ( u.w[1] << ( 32 - shift ) );
++		u.w[1] = ( (int) u.w[1] ) >> shift;
++	}
++	return u.q;
++}

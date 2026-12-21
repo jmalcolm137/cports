@@ -1,0 +1,15 @@
+--- a/configure
++++ b/configure
+@@ -3084,9 +3084,9 @@
+ 
+ # Linux-specific
+ if [ "$OS" = "linux" ]; then
+-  # don't check for the static libstdc++ in the PUEL version as we build the
+-  # additions at a dedicated box
+-  [ $OSE -ge 1 ] && check_staticlibstdcxx
++  # Static libstdc++ is only needed for the Linux Guest Additions, which
++  # Halcyon does not build (libc++ toolchain). Skip this check.
++  :
+   if [ $WITH_KMODS -eq 1 ]; then
+     check_linux
+   else

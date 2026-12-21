@@ -1,0 +1,13 @@
+--- a/src/VBox/NetworkServices/Dhcpd/Makefile.kmk
++++ b/src/VBox/NetworkServices/Dhcpd/Makefile.kmk
+@@ -66,8 +66,8 @@
+  VBoxNetDHCP_DEFS    += VBOX_WITH_XPCOM
+  VBoxNetDHCP_INCS    += $(VBOX_XPCOM_INCS)
+  ifneq ($(KBUILD_TARGET),darwin)
+-  # We want -std=c++11 for 4.7 and newer compilers, and -std=c++0x for older ones.
+-  VBoxNetDHCP_CXXFLAGS += -std=$(if $(VBOX_GCC_VERSION_CXX),$(if $(VBOX_GCC_VERSION_CXX) < 40700,c++0x,c++11),c++0x)
++  # Keep the C++ standard in sync with the lwIP library (C++17 changes noexcept mangling).
++  VBoxNetDHCP_CXXFLAGS += $(if $(VBOX_GCC_std),$(VBOX_GCC_std),-std=c++11)
+  endif
+ endif
+ VBoxNetDHCP_SDKS += VBoxLwipDhcp

@@ -1,0 +1,37 @@
+--- a/src/VBox/Installer/linux/VBox.sh
++++ b/src/VBox/Installer/linux/VBox.sh
+@@ -66,34 +66,6 @@
+ 
+ if [ "$1" = "shutdown" ]; then
+     SHUTDOWN="true"
+-elif ! lsmod|grep -q vboxdrv; then
+-    cat << EOF
+-WARNING: The vboxdrv kernel module is not loaded. Either there is no module
+-         available for the current kernel (`uname -r`) or it failed to
+-         load. Please recompile the kernel module and install it by
+-
+-           sudo /sbin/vboxconfig
+-
+-         You will not be able to start VMs until this problem is fixed.
+-EOF
+-elif [ ! -c /dev/vboxdrv ]; then
+-    cat << EOF
+-WARNING: The character device /dev/vboxdrv does not exist. Try
+-
+-           sudo /sbin/vboxconfig
+-
+-         and if that is not successful, try to re-install the package.
+-
+-         You will not be able to start VMs until this problem is fixed.
+-EOF
+-fi
+-
+-if [ -f /etc/vbox/module_not_compiled ]; then
+-    cat << EOF
+-WARNING: The compilation of the vboxdrv.ko kernel module failed during the
+-         installation for some reason. Starting a VM will not be possible.
+-         Please consult the User Manual for build instructions.
+-EOF
+ fi
+ 
+ # Get effective user name to use it in order to compose XPCOM IPC socket path.

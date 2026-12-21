@@ -1,0 +1,25 @@
+--- a/src/VBox/HostDrivers/adpctl/VBoxNetAdpCtl.cpp
++++ b/src/VBox/HostDrivers/adpctl/VBoxNetAdpCtl.cpp
+@@ -56,9 +56,9 @@
+ # include <linux/types.h>
+ /* Older versions of ethtool.h rely on these: */
+ typedef unsigned long long u64;
+-typedef __uint32_t u32;
+-typedef __uint16_t u16;
+-typedef __uint8_t u8;
++typedef uint32_t u32;
++typedef uint16_t u16;
++typedef uint8_t u8;
+ # include <limits.h> /* for INT_MAX */
+ # include <linux/ethtool.h>
+ # include <linux/sockios.h>
+--- a/src/VBox/Main/src-helper-apps/VBoxVolInfo/VBoxVolInfo.cpp
++++ b/src/VBox/Main/src-helper-apps/VBoxVolInfo/VBoxVolInfo.cpp
+@@ -31,6 +31,7 @@
+ *   Header Files                                                                                                                 *
+ *********************************************************************************************************************************/
+ #include <dirent.h>
++#include <limits.h>
+ #include <stdio.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>

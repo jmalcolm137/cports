@@ -1,0 +1,20 @@
+--- a/src/VBox/Runtime/r3/posix/tls-posix.cpp
++++ b/src/VBox/Runtime/r3/posix/tls-posix.cpp
+@@ -96,6 +96,8 @@
+ 
+ RTR3DECL(void *) RTTlsGet(RTTLS iTls)
+ {
++    if (RT_UNLIKELY(iTls == NIL_RTTLS))
++        return NULL;
+     return pthread_getspecific(iTls);
+ }
+ 
+@@ -111,6 +113,8 @@
+ 
+ RTR3DECL(int) RTTlsSet(RTTLS iTls, void *pvValue)
+ {
++    if (RT_UNLIKELY(iTls == NIL_RTTLS))
++        return VERR_INVALID_PARAMETER;
+     int rc = pthread_setspecific(iTls, pvValue);
+     if (RT_UNLIKELY(rc != 0))
+         return RTErrConvertFromErrno(rc);

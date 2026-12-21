@@ -1,0 +1,11 @@
+--- a/include/VBox/sup.h
++++ b/include/VBox/sup.h
+@@ -708,7 +708,7 @@
+ DECLINLINE(PSUPGLOBALINFOPAGE) SUPGetGIPHlp(void)
+ {
+     PSUPGLOBALINFOPAGE pGIP;
+-    __asm__ __volatile__ ("movabs $g_SUPGlobalInfoPage,%0\n\t"
++    __asm__ __volatile__ ("movq g_SUPGlobalInfoPage@GOTPCREL(%%rip),%0\n\t"
+                           : "=a" (pGIP));
+     return pGIP;
+ }

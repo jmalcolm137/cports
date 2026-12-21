@@ -1,0 +1,171 @@
+--- a/src/VBox/Runtime/r3/linux/RTFileCopyPartEx-linux.cpp
++++ b/src/VBox/Runtime/r3/linux/RTFileCopyPartEx-linux.cpp
+@@ -73,8 +73,8 @@
+ static int32_t volatile g_fCopyFileRangeSupported = -1;
+ 
+ 
+-DECLINLINE(loff_t)
+-MyCopyFileRangeSysCall(int fdIn, loff_t *poffIn, int fdOut, loff_t *poffOut, size_t cbChunk, unsigned int fFlags)
++DECLINLINE(off_t)
++MyCopyFileRangeSysCall(int fdIn, off_t *poffIn, int fdOut, off_t *poffOut, size_t cbChunk, unsigned int fFlags)
+ {
+     return syscall(__NR_copy_file_range, fdIn, poffIn, fdOut, poffOut, cbChunk, fFlags);
+ }
+@@ -154,8 +154,8 @@
+     do
+     {
+         size_t  cbThisCopy = (size_t)RT_MIN(cbToCopy - cbCopied, _1G);
+-        loff_t  offThisDst = offSrc + cbCopied;
+-        loff_t  offThisSrc = offDst + cbCopied;
++        off_t  offThisDst = offSrc + cbCopied;
++        off_t  offThisSrc = offDst + cbCopied;
+         ssize_t cbActual   = MyCopyFileRangeSysCall((int)RTFileToNative(hFileSrc), &offThisSrc,
+                                                     (int)RTFileToNative(hFileDst), &offThisDst,
+                                                     cbThisCopy, 0);
+--- a/src/VBox/Runtime/r3/linux/semeventmulti-linux.cpp
++++ b/src/VBox/Runtime/r3/linux/semeventmulti-linux.cpp
+@@ -36,7 +36,14 @@
+ 
+ 
+ #include <features.h>
+-#if __GLIBC_PREREQ(2,6) && !defined(IPRT_WITH_FUTEX_BASED_SEMS)
++#if defined(__GLIBC__)
++# if __GLIBC_PREREQ(2,6) && !defined(IPRT_WITH_FUTEX_BASED_SEMS)
++#  define RT_WITH_POSIX_SEM 1
++# endif
++#elif !defined(IPRT_WITH_FUTEX_BASED_SEMS)
++# define RT_WITH_POSIX_SEM 1
++#endif
++#if defined(RT_WITH_POSIX_SEM)
+ 
+ /*
+  * glibc 2.6 fixed a serious bug in the mutex implementation. We wrote this
+@@ -49,7 +56,9 @@
+  * against glibc < 2.6.
+  */
+ #include "../posix/semeventmulti-posix.cpp"
++# ifdef __GLIBC__
+ __asm__ (".global epoll_pwait");
++# endif
+ 
+ #else /* glibc < 2.6 */
+ 
+--- a/src/VBox/Runtime/r3/linux/semevent-linux.cpp
++++ b/src/VBox/Runtime/r3/linux/semevent-linux.cpp
+@@ -35,7 +35,14 @@
+  */
+ 
+ #include <features.h>
+-#if __GLIBC_PREREQ(2,6) && !defined(IPRT_WITH_FUTEX_BASED_SEMS)
++#if defined(__GLIBC__)
++# if __GLIBC_PREREQ(2,6) && !defined(IPRT_WITH_FUTEX_BASED_SEMS)
++#  define RT_WITH_POSIX_SEM 1
++# endif
++#elif !defined(IPRT_WITH_FUTEX_BASED_SEMS)
++# define RT_WITH_POSIX_SEM 1
++#endif
++#if defined(RT_WITH_POSIX_SEM)
+ 
+ /*
+  * glibc 2.6 fixed a serious bug in the mutex implementation. We wrote this
+@@ -47,7 +54,9 @@
+  * against glibc < 2.6.
+  */
+ # include "../posix/semevent-posix.cpp"
++# ifdef __GLIBC__
+ __asm__ (".global epoll_pwait");
++# endif
+ 
+ #else /* glibc < 2.6 */
+ 
+--- a/src/VBox/Runtime/r3/linux/thread-affinity-linux.cpp
++++ b/src/VBox/Runtime/r3/linux/thread-affinity-linux.cpp
+@@ -42,7 +42,14 @@
+ # define _GNU_SOURCE
+ #endif
+ #include <features.h>
+-#if __GLIBC_PREREQ(2,4)
++#if defined(__GLIBC__)
++# if __GLIBC_PREREQ(2,4)
++#  define RT_WITH_PTHREAD_AFFINITY 1
++# endif
++#elif !defined(RT_WITHOUT_PTHREAD_AFFINITY)
++# define RT_WITH_PTHREAD_AFFINITY 1
++#endif
++#if defined(RT_WITH_PTHREAD_AFFINITY)
+ 
+ #include <sched.h>
+ #include <unistd.h>
+--- a/src/VBox/Runtime/r3/posix/RTFsMountpointsEnum-posix.cpp
++++ b/src/VBox/Runtime/r3/posix/RTFsMountpointsEnum-posix.cpp
+@@ -72,7 +72,11 @@
+ #if defined(RT_OS_LINUX)
+     FILE *pFile = setmntent("/proc/mounts", "r");
+     if (!pFile)
++#ifdef _PATH_MOUNTED
+         pFile = setmntent(_PATH_MOUNTED, "r");
++#else
++        pFile = setmntent("/etc/mtab", "r");
++#endif
+     if (pFile)
+     {
+         struct mntent *pEntry;
+--- a/src/VBox/Runtime/include/internal/fs.h
++++ b/src/VBox/Runtime/include/internal/fs.h
+@@ -70,10 +70,14 @@
+ #endif /* RT_OS_WINDOWS */
+ 
+ #ifdef RT_OS_LINUX
+-# ifdef __USE_MISC
+-#  define HAVE_STAT_TIMESPEC_BRIEF
++# if defined(__GLIBC__)
++#  ifdef __USE_MISC
++#   define HAVE_STAT_TIMESPEC_BRIEF
++#  else
++#   define HAVE_STAT_NSEC
++#  endif
+ # else
+-#  define HAVE_STAT_NSEC
++#  define HAVE_STAT_TIMESPEC_BRIEF
+ # endif
+ #endif
+ 
+--- a/src/VBox/Main/src-server/linux/HostDnsServiceLinux.cpp
++++ b/src/VBox/Main/src-server/linux/HostDnsServiceLinux.cpp
+@@ -52,8 +52,10 @@
+ 
+ /* Workaround for <sys/cdef.h> defining __flexarr to [] which beats us in
+  * struct inotify_event (char name __flexarr). */
+-#include <sys/cdefs.h>
+-#undef __flexarr
++#ifdef __GLIBC__
++# include <sys/cdefs.h>
++# undef __flexarr
++#endif
+ #define __flexarr [RT_FLEXIBLE_ARRAY]
+ #include <sys/inotify.h>
+ #include <sys/types.h>
+--- a/src/VBox/Runtime/r3/posix/thread-posix.cpp
++++ b/src/VBox/Runtime/r3/posix/thread-posix.cpp
+@@ -666,15 +666,19 @@
+ RTDECL(RTTHREAD) RTThreadSelf(void)
+ {
+     /** @todo import alien threads? */
+-#if defined(RT_OS_DARWIN)
+-    /* On darwin, there seems to be input checking with pthread_getspecific.
++#if defined(RT_OS_DARWIN) || (defined(RT_OS_LINUX) && !defined(__GLIBC__))
++    /* On darwin and musl, pthread_getspecific() does not validate the key.
+        So, we must prevent using g_SelfKey before rtThreadNativeInit has run,
+        otherwise we might crash or starting working with total garbage pointer
+        values here (see _os_tsd_get_direct in znu/libsyscall/os/tsd.h).
+ 
+        Now, since the init value is a "negative" one, we just have to check
+        that it's positive or zero before calling the API. */
++#if defined(RT_OS_LINUX) && !defined(__GLIBC__)
++    if (RT_LIKELY((uintptr_t)g_SelfKey < (uintptr_t)PTHREAD_KEYS_MAX))
++#else
+     if (RT_LIKELY((intptr_t)g_SelfKey >= 0))
++#endif
+         return (PRTTHREADINT)pthread_getspecific(g_SelfKey);
+     return NIL_RTTHREAD;
+ #else

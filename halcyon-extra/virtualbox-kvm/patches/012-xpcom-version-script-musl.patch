@@ -1,0 +1,11 @@
+--- a/src/libs/xpcom18a4/xpcom-namespace-cleanup.map
++++ b/src/libs/xpcom18a4/xpcom-namespace-cleanup.map
+@@ -28,7 +28,7 @@
+ {
+     global:
+         _Z*; VBoxNs*;
+-        __bss_start; _edata; _end; _fini; _init;
++        _fini; _init;
+     local:
+         *;
+ };

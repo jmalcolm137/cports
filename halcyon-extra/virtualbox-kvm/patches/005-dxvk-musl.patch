@@ -1,0 +1,76 @@
+--- a/src/libs/dxvk-2.6.2/src/util/util_env.cpp
++++ b/src/libs/dxvk-2.6.2/src/util/util_env.cpp
+@@ -1,3 +1,7 @@
++#ifndef _GNU_SOURCE
++#define _GNU_SOURCE 1
++#endif
++#include <pthread.h>
+ #include <array>
+ #include <cstdlib>
+ #include <filesystem>
+--- a/src/libs/dxvk-2.6.2/src/util/config/config.cpp
++++ b/src/libs/dxvk-2.6.2/src/util/config/config.cpp
+@@ -1,3 +1,4 @@
++#include <algorithm>
+ #include <array>
+ #include <fstream>
+ #include <sstream>
+--- a/src/libs/dxvk-2.6.2/src/dxvk/dxvk_pipemanager.cpp
++++ b/src/libs/dxvk-2.6.2/src/dxvk/dxvk_pipemanager.cpp
+@@ -443,11 +443,7 @@
+ 
+     auto iter = m_shaderLibraries.emplace(
+       std::piecewise_construct,
+-#ifdef VBOX
+-      std::tuple{},
+-#else
+-      std::tuple(),
+-#endif
++      std::tuple(key),
+       std::tuple(m_device, this, key, layout));
+     return &iter.first->second;
+   }
+--- a/src/libs/dxvk-2.6.2/src/dxvk/dxvk_descriptor.cpp
++++ b/src/libs/dxvk-2.6.2/src/dxvk/dxvk_descriptor.cpp
+@@ -158,14 +158,7 @@
+     if (likely(pair != m_setMaps.end()))
+       return &pair->second;
+ 
+-    auto iter = m_setMaps.emplace(
+-      std::piecewise_construct,
+-      std::tuple(layout),
+-#ifdef VBOX
+-      std::tuple{});
+-#else
+-      std::tuple());
+-#endif
++    auto iter = m_setMaps.try_emplace(layout);
+ 
+     for (uint32_t i = 0; i < DxvkDescriptorSets::SetCount; i++) {
+       iter.first->second.sets[i] = (layout->getSetMask() & (1u << i))
+@@ -183,14 +176,7 @@
+     if (pair != m_setLists.end())
+       return &pair->second;
+ 
+-    auto iter = m_setLists.emplace(
+-      std::piecewise_construct,
+-      std::tuple(layout),
+-#ifdef VBOX
+-      std::tuple{});
+-#else
+-      std::tuple());
+-#endif
++    auto iter = m_setLists.try_emplace(layout);
+     return &iter.first->second;
+   }
+ 
+--- a/src/libs/dxvk-2.6.2/src/util/util_math.h
++++ b/src/libs/dxvk-2.6.2/src/util/util_math.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <cmath>
++#include <cstddef>
+ 
+ namespace dxvk {
+   
