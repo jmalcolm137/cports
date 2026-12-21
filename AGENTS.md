@@ -80,3 +80,28 @@ installed. Build and runtime dependencies are limited to the standard Chimera
 Linux `llvm-clang`, `llvm-runtimes-devel`, and `llvm-runtimes` packages
 (providing libc++abi); the private ABI shim is named `libbun_cxxabi.so.6` and
 compiled against the system libc++abi.
+
+## M3: Ladybird SDE builds must load live web pages
+
+Every new Ladybird SDE build — CI, Flatpak releases, and the Halcyon
+`ladybird-engine` packages (including the `x86-64-v1` baseline profile) — must
+pass the live web smoke test before it is published. The test lives at
+`scripts/test-web-smoke.py` in the `jmalcolm137/ladybird-sde` checkout and must
+prove that the build can:
+
+1. Load `https://en.wikipedia.org/wiki/Ladybird`.
+2. Click a link on that Wikipedia page and successfully load the new page.
+3. Load `https://news.ycombinator.com/` successfully.
+4. Load `https://lwn.net/` successfully.
+
+Run it against the built/installed engine, for example:
+
+```sh
+LADYBIRD_ENGINE_HOST=/usr/lib/sde/bin/ladybird-engine-host \
+    scripts/test-web-smoke.py
+```
+
+Do not skip this test or publish a build that fails it. Any problem loading
+those pages must be fixed immediately before publishing or handing the build
+over for testing. The test is wired into the SDE CI, Flatpak release workflow,
+and `scripts/test-browser-features.sh`; keep those hooks intact.
