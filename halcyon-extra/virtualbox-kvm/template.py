@@ -114,6 +114,16 @@ file_modes = {
 # FIXME: many warnings/UB in VirtualBox; tests require a running VM/GUI
 hardening = ["!int", "!vis", "!cfi"]
 # tests need a running VM and network; cross builds are not supported
+# Manual smoke tests required before publishing a new build on a KVM host:
+#   VBoxManage --version
+#   VBoxHeadless --version
+#   VBoxBugReport --help
+#   VBoxManage list systemproperties
+#   VBoxManage list hostinfo
+#   VBoxManage createvm --name testvm --ostype Other --register
+#   VBoxManage showvminfo testvm
+#   VBoxManage unregistervm testvm --delete
+# Also verify the packaged ELF binaries do not need libstdc++ or libgcc_s.
 options = ["!check", "!cross", "!debug", "!lto", "etcfiles"]
 
 
