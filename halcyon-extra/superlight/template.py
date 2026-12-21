@@ -1,6 +1,6 @@
 pkgname = "superlight"
 pkgver = "1.0.11"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = [
     "desktop-file-utils",
@@ -15,6 +15,7 @@ depends = [
     "python-cairo",
     "python-gobject",
     "python-setproctitle",
+    "python-xapp",
     "upower",
     "xapp",
     "xapp-symbolic-icons",

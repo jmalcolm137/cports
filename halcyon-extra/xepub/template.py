@@ -1,6 +1,6 @@
 pkgname = "xepub"
 pkgver = "1.0.9"
-pkgrel = 0
+pkgrel = 1
 build_style = "meson"
 hostmakedepends = [
     "desktop-file-utils",
@@ -15,6 +15,7 @@ depends = [
     "python",
     "python-gobject",
     "python-setproctitle",
+    "python-xapp",
     "webkitgtk",
     "xapp",
     "xapp-symbolic-icons",
