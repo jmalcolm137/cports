@@ -1,5 +1,5 @@
 pkgname = "opencode"
-pkgver = "2.6.6"
+pkgver = "2.6.7"
 pkgrel = 0
 archs = ["x86_64"]
 _nodepty_ver = "1.2.0-beta.12"
@@ -38,7 +38,7 @@ source = [
 ]
 source_paths = [".", "node-pty", "ffi-rs"]
 sha256 = [
-    "fa288235fea6b2f9c3d0dd0247ce2fec169098383017a6c1ef7fb341f4060372",
+    "9a8b45ef1992a4897a4551d725ed1a46b93970263c3b51a1a0b209c3cc8023c4",
     "45a012e37699bb70c9050cbf2e06e71b0b842de4cda58e938e3de973f6d5a36a",
     "5015ad7c332562ca98ae1a99d816a3428f44e9a26982ed038c6efd5405936e2e",
 ]
