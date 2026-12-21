@@ -1,12 +1,12 @@
 pkgname = "serenity-lagom"
 pkgver = "0.1.0"
-pkgrel = 32
+pkgrel = 33
 # The SDE release is built from these exact revisions; keep them in sync with
 # serenity-desktop-environment's Meta/release-manifest.json (validated by
 # scripts/check-release-pins.sh) and Meta/packaging/aur.
 _libgui_commit = "cf32b35f5e98a32f64e9f2b2f52021885700c1c9"
 _serenity_commit = "38aac4d0d986a9cf94f43515545388c969fa57a5"
-_sde_commit = "ef3a5f3642b1b96bedde63445d4ba60b114b7181"
+_sde_commit = "9c4d9e6a27e0afde21ac162d9ad25c80b0b0c3d9"
 # Used only as the source of the wlroots protocol XMLs. The library and public
 # headers come from the distribution's wlroots0.20 packages.
 _wlroots_ver = "0.20.2"
@@ -94,7 +94,7 @@ source_paths = [
     "libgui-wayland/serenity",
 ]
 sha256 = [
-    "6dcc0548c6cd77f54166b192e879ca2873cbffaff517c70599524dab8f13adf7",
+    "5f12528b0d2dcdb4ca71e266ffbc3906a2f1145514825b36d2f2c0bf8b028929",
     "80c567d2ed4efb2cfa6b077f22c7a710d9c78ba4e185a75e8694001114af0733",
     "b3e627037d73aeec6eaeb4d40a3c2dfdb383900bd32edb70689aedcfb5a33656",
     "7b5eaf037efc8979ae839de2848f0b5b90099a8197e67080bb10b515c32d1dbe",
@@ -668,6 +668,7 @@ def _(self):
         "python-gobject",
         self.with_pkgver("serenity-lagom"),
         self.with_pkgver("serenity-apps"),
+        self.with_pkgver("serenity-toolkit-theme"),
         "wayland",
         "wlroots0.20",
         "xcb-util-wm",
@@ -691,6 +692,17 @@ def _(self):
         "usr/share/polkit-1",
         "usr/share/xdg-desktop-portal",
     ]
+
+
+@split("serenity-toolkit-theme")
+def _(self):
+    self.subdesc = "SDE host toolkit theming bridge (GTK 3/4, Qt 6, KDE)"
+    self.license = "BSD-2-Clause"
+    self.depends = [
+        "dbus-libs",
+        self.with_pkgver("serenity-lagom"),
+    ]
+    return ["usr/lib/sde/bin/sde-theme-export"]
 
 
 @split("serenity-desktop-man")
