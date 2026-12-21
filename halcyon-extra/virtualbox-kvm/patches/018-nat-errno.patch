@@ -1,0 +1,10 @@
+--- a/src/VBox/NetworkServices/NAT/VBoxNetSlirpNAT.cpp
++++ b/src/VBox/NetworkServices/NAT/VBoxNetSlirpNAT.cpp
+@@ -99,6 +99,7 @@
+ #include <vector>
+ #include <iprt/sanitized/string>
+ 
++#include <errno.h>
+ #include <stdio.h>
+ 
+ #include "../NetLib/IntNetIf.h"

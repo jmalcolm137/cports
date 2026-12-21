@@ -1,6 +1,6 @@
 pkgname = "virtualbox-kvm"
 pkgver = "20261021"
-pkgrel = 0
+pkgrel = 1
 _vboxver = "7.2.22"
 _kbuild_commit = "796fb76dfbe4f806d37d30ac0ac1a05ef9f425ff"
 _kstuff_commit = "bfd84ef3a2434db5aabbed45a38d6049141997e1"
