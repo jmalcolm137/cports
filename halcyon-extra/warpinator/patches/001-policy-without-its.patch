@@ -1,0 +1,21 @@
+--- a/data/meson.build
++++ b/data/meson.build
+@@ -30,15 +30,10 @@
+     policyConf = configuration_data()
+     policyConf.set('libexecdir', install_libdir)
+ 
+-    merged_file = i18n.merge_file(
+-        input: configure_file(
+-            input : 'org.x.warpinator.policy.in.in',
+-            output: 'org.x.warpinator.policy.in',
+-            configuration: policyConf,
+-        ),
++    configure_file(
++        input: 'org.x.warpinator.policy.in.in',
+         output: 'org.x.warpinator.policy',
+-        type: 'xml',
+-        po_dir: join_paths(meson_source_root, 'po'),
++        configuration: policyConf,
+         install_dir: join_paths(get_option('datadir'), 'polkit-1', 'actions'),
+         install: true,
+     )

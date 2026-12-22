@@ -1,0 +1,13 @@
+--- a/src/grpcio-1.73.1/build_script.py
++++ b/src/grpcio-1.73.1/build_script.py
+@@ -13,8 +13,8 @@
+ 
+ try:
+     os.chdir(srcdir)
+-    os.environ["GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS"] = "2"
+-    subprocess.run(["python3", "setup.py", "build"])
++    os.environ["GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS"] = str(os.cpu_count() or 1)
++    subprocess.run(["python3", "setup.py", "build"], check=True)
+     subprocess.run("rm -rf %s && cp -r pyb/lib*/grpc %s" % (outdir, outdir), shell=True)
+ except Exception as e:
+     print(e)
