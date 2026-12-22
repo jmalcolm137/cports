@@ -1,4 +1,9 @@
-# cports
+# cports for Halcyon Linux
+
+This repository is the Halcyon Linux package tree. It is based on Chimera
+Linux's [cports](https://github.com/chimera-linux/cports) and retains the
+upstream `main` and `user` categories alongside Halcyon's additional
+`halcyon-core` and `halcyon-extra` categories.
 
 Cports is a collection of source package ports for Chimera. The system has been
 written specifically for the distribution using the Python scripting language.
@@ -18,11 +23,37 @@ Most people looking to get involved with the project should read both.
 
 To get started, read [`Usage.md`](Usage.md) first.
 
-## Using cports with Chimera
+## Categories and repositories
 
-You might want to test your built packages in an actual Chimera system. Since
-`cbuild` creates a regular `apk` repository for you, this is as simple as
-adding the repositories in your system.
+Halcyon Linux systems use the regular Chimera repositories together with the
+additional Halcyon repositories:
+
+| Category | Repository | Contents |
+| --- | --- | --- |
+| `main` | `https://repo.chimera-linux.org/current/main` | Upstream Chimera base packages |
+| `user` | `https://repo.chimera-linux.org/current/user` | Upstream Chimera user packages |
+| `halcyon-core` | `https://repo.halcyon-linux.org/halcyon-core` | Halcyon core packages, repository configuration and base overrides |
+| `halcyon-extra` | `https://repo.halcyon-linux.org/halcyon-extra` | Halcyon extra packages and desktop environment additions |
+
+The `halcyon-core` and `halcyon-extra` repositories are served from Cloudflare
+R2 at `repo.halcyon-linux.org` and use the APK v3 index (`Packages.adb`). On
+Halcyon clients they are configured by:
+
+* `halcyon-repo-core`, which installs
+  `/etc/apk/repositories.d/20-halcyon-core.list` and the Halcyon public key at
+  `/etc/apk/keys/halcyon-linux.rsa.pub`.
+* `halcyon-repo-extra`, which installs
+  `/etc/apk/repositories.d/21-halcyon-extra.list`.
+
+Their templates live in `halcyon-core`. See the [`halcyon-core`](halcyon-core/README.md)
+and [`halcyon-extra`](halcyon-extra/README.md) category READMEs for building
+and publishing those repositories.
+
+## Using cports with Halcyon Linux or Chimera
+
+You might want to test your built packages in an actual Halcyon Linux or
+Chimera system. Since `cbuild` creates a regular `apk` repository for you, this
+is as simple as adding the repositories in your system.
 
 Consider path to `cports` at `/home/user/cports`. The default repository path
 for `cbuild` is the `packages` directory directly in `cports`. This is not
@@ -36,14 +67,17 @@ the `.list` extension. Put something like this in there:
 ```
 /home/user/cports/packages/main
 /home/user/cports/packages/user
+/home/user/cports/packages/halcyon-core
+/home/user/cports/packages/halcyon-extra
 ```
 
-This will give `apk` access to the `main` and `user` packages of your local
-repository. You might want to restrict this list to only the repositories that
-you have.
+This will give `apk` access to the `main`, `user`, `halcyon-core` and
+`halcyon-extra` packages of your local repository. You might want to restrict
+this list to only the repositories that you have. The categories enabled for
+this tree are listed in `etc/config.ini`.
 
 If you want access to local `-dbg` packages, you will also want to add the `debug`
-sub-repositories, e.g. `/home/user/cports/packages/main/debug`.
+sub-repositories, e.g. `/home/user/cports/packages/halcyon-core/debug`.
 
 You will also want to drop your signing public key in `/etc/apk/keys`. The key
 can be located in `etc/keys` in the `cports` directory, with the `.pub` extension
@@ -63,8 +97,23 @@ from unpinned repositories preferentially, but pinned repositories will be used
 if necessary. This is not the case for dependencies of packages from unpinned
 repositories, which will only ever be pulled from unpinned repositories.
 
+## Publishing Halcyon repositories
+
+The Halcyon categories are published with `publish-repo.sh`:
+
+```
+./publish-repo.sh halcyon-core
+./publish-repo.sh halcyon-extra
+```
+
+See the category READMEs for prerequisites, signing and cache details.
+
 ## Bootstrapping installations from repositories
 
-For instructions on how to bootstrap the system into a target root as well as
-some more advanced tooling for e.g. creation of actual images, check out the
-[chimera-live](https://github.com/chimera-linux/chimera-live) repository.
+For Halcyon Linux installation and image tooling, see
+[halcyon-installer](https://github.com/jmalcolm137/halcyon-installer).
+
+For the upstream Chimera instructions on bootstrapping the system into a target
+root as well as some more advanced tooling for e.g. creation of actual images,
+check out the [chimera-live](https://github.com/chimera-linux/chimera-live)
+repository.
