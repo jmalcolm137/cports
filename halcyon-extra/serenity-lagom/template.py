@@ -1,12 +1,12 @@
 pkgname = "serenity-lagom"
 pkgver = "0.1.0"
-pkgrel = 33
+pkgrel = 34
 # The SDE release is built from these exact revisions; keep them in sync with
 # serenity-desktop-environment's Meta/release-manifest.json (validated by
 # scripts/check-release-pins.sh) and Meta/packaging/aur.
 _libgui_commit = "cf32b35f5e98a32f64e9f2b2f52021885700c1c9"
 _serenity_commit = "38aac4d0d986a9cf94f43515545388c969fa57a5"
-_sde_commit = "9c4d9e6a27e0afde21ac162d9ad25c80b0b0c3d9"
+_sde_commit = "9ad2a60bd07054acd274148dbb61398501d45bd2"
 # Used only as the source of the wlroots protocol XMLs. The library and public
 # headers come from the distribution's wlroots0.20 packages.
 _wlroots_ver = "0.20.2"
@@ -94,7 +94,7 @@ source_paths = [
     "libgui-wayland/serenity",
 ]
 sha256 = [
-    "5f12528b0d2dcdb4ca71e266ffbc3906a2f1145514825b36d2f2c0bf8b028929",
+    "d7c877ef5f58f8b6a10ba82bab1d3f21ede20d571a4bca496707e4bf2f101cc5",
     "80c567d2ed4efb2cfa6b077f22c7a710d9c78ba4e185a75e8694001114af0733",
     "b3e627037d73aeec6eaeb4d40a3c2dfdb383900bd32edb70689aedcfb5a33656",
     "7b5eaf037efc8979ae839de2848f0b5b90099a8197e67080bb10b515c32d1dbe",
@@ -703,6 +703,19 @@ def _(self):
         self.with_pkgver("serenity-lagom"),
     ]
     return ["usr/lib/sde/bin/sde-theme-export"]
+
+
+@split("serenity-toolkit-theme-kde")
+def _(self):
+    self.subdesc = "KDE/Plasma platform theme integration for SDE"
+    self.license = "BSD-2-Clause"
+    self.options += ["empty"]
+    self.depends = ["plasma-integration"]
+    self.install_if = [
+        self.with_pkgver("serenity-toolkit-theme"),
+        "kcolorscheme",
+    ]
+    return []
 
 
 @split("serenity-desktop-man")
