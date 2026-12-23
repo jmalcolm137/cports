@@ -1,8 +1,8 @@
 pkgname = "musl"
 pkgver = "1.2.6"
-pkgrel = 7
+pkgrel = 8
 _commit = "9fa28ece75d8a2191de7c5bb53bed224c5947417"
-_mimalloc_ver = "3.7.2"
+_mimalloc_ver = "3.7.3"
 build_style = "gnu_configure"
 _configure_base = ["--prefix=/usr", "--disable-gcc-wrapper"]
 configure_args = [*_configure_base]
@@ -22,7 +22,7 @@ source = [
 source_paths = [".", "mimalloc"]
 sha256 = [
     "d3baf222d234f2121e71b7eabd0c17667b7a3733b3077e99f9920c69cb5899df",
-    "17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb",
+    "c588f4c202a6e009258125f163b4964a435aa2c9abc0f158de2a7c8d2682e684",
 ]
 tool_flags = {"CFLAGS": []}
 compression = "deflate"

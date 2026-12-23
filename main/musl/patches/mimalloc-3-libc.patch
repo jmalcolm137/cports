@@ -1,7 +1,7 @@
-diff -ruN a/mimalloc/include/mimalloc/prim/prim-tls.h mi-work/mimalloc/include/mimalloc/prim/prim-tls.h
---- a/mimalloc/include/mimalloc/prim/prim-tls.h	2026-11-30 17:54:33.000000000 -0700
-+++ b/mimalloc/include/mimalloc/prim/prim-tls.h	2026-12-13 22:03:42.687667202 -0700
-@@ -53,7 +53,7 @@
+diff -ruN a/mimalloc/include/mimalloc/prim/prim-tls.h b/mimalloc/include/mimalloc/prim/prim-tls.h
+--- a/mimalloc/include/mimalloc/prim/prim-tls.h	2026-12-22 16:28:15.000000000 -0700
++++ b/mimalloc/include/mimalloc/prim/prim-tls.h	2026-12-23 02:02:46.682138729 -0700
+@@ -54,7 +54,7 @@
  
  
  // Default TLS model
@@ -10,7 +10,7 @@ diff -ruN a/mimalloc/include/mimalloc/prim/prim-tls.h mi-work/mimalloc/include/m
  #if defined(_WIN32)
  #define MI_TLS_MODEL_WIN32        1
  #elif defined(__APPLE__) || defined(__OpenBSD__) || defined(__ANDROID__)  // and FreeBSD?
-@@ -322,6 +322,19 @@
+@@ -327,6 +327,19 @@
    return __mi_theap_cached;
  }
  
@@ -30,10 +30,10 @@ diff -ruN a/mimalloc/include/mimalloc/prim/prim-tls.h mi-work/mimalloc/include/m
  #elif MI_TLS_MODEL_PTHREADS
  #if !MI_USE_PTHREADS
  #error MI_TLS_MODEL_PTHREADS requires MI_USE_PTHREADS
-diff -ruN a/mimalloc/src/prim/prim-tls.c mi-work/mimalloc/src/prim/prim-tls.c
---- a/mimalloc/src/prim/prim-tls.c	2026-11-30 17:54:33.000000000 -0700
-+++ b/mimalloc/src/prim/prim-tls.c	2026-12-13 22:00:57.549592232 -0700
-@@ -234,6 +234,8 @@
+diff -ruN a/mimalloc/src/prim/prim-tls.c b/mimalloc/src/prim/prim-tls.c
+--- a/mimalloc/src/prim/prim-tls.c	2026-12-22 16:28:15.000000000 -0700
++++ b/mimalloc/src/prim/prim-tls.c	2026-12-23 02:02:46.683138679 -0700
+@@ -250,6 +250,8 @@
    const mi_ptr_signed(mi_theap_t) x = mi_tls_sign(theap, MI_TLS_TAG_THEAP_CACHED);
    #if MI_TLS_MODEL_LOCAL
      __mi_theap_cached = x;
@@ -42,7 +42,7 @@ diff -ruN a/mimalloc/src/prim/prim-tls.c mi-work/mimalloc/src/prim/prim-tls.c
    #elif MI_TLS_MODEL_FIXED
      mi_prim_tls_slot_set(MI_TLS_MODEL_FIXED_CACHED, mi_ptr_signed_as_ptr(void,x));
    #elif MI_TLS_MODEL_WIN32
-@@ -257,6 +259,8 @@
+@@ -272,6 +274,8 @@
    const mi_ptr_signed(mi_theap_t) x = mi_tls_sign(theap, MI_TLS_TAG_THEAP_DEFAULT);
    #if MI_TLS_MODEL_LOCAL
      __mi_theap_default = x;
@@ -51,10 +51,10 @@ diff -ruN a/mimalloc/src/prim/prim-tls.c mi-work/mimalloc/src/prim/prim-tls.c
    #elif MI_TLS_MODEL_FIXED
      mi_prim_tls_slot_set(MI_TLS_MODEL_FIXED_DEFAULT, mi_ptr_signed_as_ptr(void,x));
    #elif MI_TLS_MODEL_WIN32
-diff -ruN a/mimalloc/src/prim/unix/prim.c mi-work/mimalloc/src/prim/unix/prim.c
---- a/mimalloc/src/prim/unix/prim.c	2026-11-30 17:54:33.000000000 -0700
-+++ b/mimalloc/src/prim/unix/prim.c	2026-12-13 22:00:57.549049791 -0700
-@@ -508,7 +508,7 @@
+diff -ruN a/mimalloc/src/prim/unix/prim.c b/mimalloc/src/prim/unix/prim.c
+--- a/mimalloc/src/prim/unix/prim.c	2026-12-22 16:28:15.000000000 -0700
++++ b/mimalloc/src/prim/unix/prim.c	2026-12-23 02:02:46.686138529 -0700
+@@ -532,7 +532,7 @@
      // fall back to regular mmap
    }
    #endif
@@ -63,7 +63,7 @@ diff -ruN a/mimalloc/src/prim/unix/prim.c mi-work/mimalloc/src/prim/unix/prim.c
    // on 64-bit systems, use the virtual address area after 2TiB for 4MiB aligned allocations
    if (addr == NULL) {
      void* hint = _mi_os_get_aligned_hint(try_alignment, size);
-@@ -1295,7 +1295,7 @@
+@@ -1392,7 +1392,7 @@
  // Thread init/done
  //----------------------------------------------------------------
  
@@ -72,14 +72,14 @@ diff -ruN a/mimalloc/src/prim/unix/prim.c mi-work/mimalloc/src/prim/unix/prim.c
  
  // use pthread local storage keys to detect thread ending
  // (and used with MI_TLS_PTHREADS for the default theap)
-diff -ruN a/mimalloc/src/util/threadlocal.c mi-work/mimalloc/src/util/threadlocal.c
---- a/mimalloc/src/util/threadlocal.c	2026-11-30 17:54:33.000000000 -0700
-+++ b/mimalloc/src/util/threadlocal.c	2026-12-13 22:00:57.549725880 -0700
+diff -ruN a/mimalloc/src/util/threadlocal.c b/mimalloc/src/util/threadlocal.c
+--- a/mimalloc/src/util/threadlocal.c	2026-12-22 16:28:15.000000000 -0700
++++ b/mimalloc/src/util/threadlocal.c	2026-12-23 02:02:46.688138428 -0700
 @@ -48,7 +48,30 @@
    initially `NULL` (where `name_get` returns the `initval` instead).
  ----------------------------------------------------------- */
  
--#if MI_USE_PTHREADS && (MI_TLS_MODEL_PTHREADS || defined(__APPLE__))   // macOS has fast pthreads
+-#if MI_USE_PTHREADS && (MI_TLS_MODEL_PTHREADS || MI_TLS_MODEL_FIXED || defined(__APPLE__))   // macOS has fast pthreads; the fixed model avoids `__thread` (e.g. when embedded in a libc)
 +#if defined(MI_LIBC_BUILD)
 +// The libc provides a dedicated allocator TLS slot in its pthread structure.
 +// It is available before the dynamic loader has initialized regular TLS, so
@@ -103,11 +103,11 @@ diff -ruN a/mimalloc/src/util/threadlocal.c mi-work/mimalloc/src/util/threadloca
 +}
 +static inline void mi_thread_locals_delete(void) { }
 +
-+#elif MI_USE_PTHREADS && (MI_TLS_MODEL_PTHREADS || defined(__APPLE__))   // macOS has fast pthreads
- // Use pthreads
- #define mi_define_thread_local(tp,name,initval,tag) \
-   static pthread_key_t __##name##_key = MI_PTHREAD_KEY_INVALID; \
-@@ -67,8 +90,10 @@
++#elif MI_USE_PTHREADS && (MI_TLS_MODEL_PTHREADS || MI_TLS_MODEL_FIXED || defined(__APPLE__))   // macOS has fast pthreads; the fixed model avoids `__thread` (e.g. when embedded in a libc)
+ #define MI_USE_OS_KEYS          1
+ typedef pthread_key_t           mi_os_key_t;
+ #define MI_OS_KEY_INVALID       MI_PTHREAD_KEY_INVALID
+@@ -81,8 +104,10 @@
    static inline void name##_delete(void)  {  }
  #endif
  
