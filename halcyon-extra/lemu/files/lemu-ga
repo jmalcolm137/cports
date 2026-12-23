@@ -1,0 +1,5 @@
+# TODO: conf
+type = process
+command = /usr/bin/lemu-ga -l /var/log/lemu-ga.log
+depends-on = pre-local.target
+smooth-recovery = true

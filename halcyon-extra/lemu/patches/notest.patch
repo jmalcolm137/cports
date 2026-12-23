@@ -1,0 +1,31 @@
+we don't run the tests, and they make up a hundred lto'd bins
+halve the build time by just skipping them; also skip the pyvenv helper
+which relies on the configure venv that no-venv.patch removes
+--
+--- a/meson.build
++++ b/meson.build
+@@ -3966,10 +3966,6 @@
+ subdir('bsd-user')
+ subdir('linux-user')
+ 
+-# needed for fuzzing binaries
+-subdir('tests/qtest/libqos')
+-subdir('tests/qtest/fuzz')
+-
+ ##############################################
+ # Internal static_libraries and dependencies #
+ ##############################################
+@@ -4760,13 +4756,9 @@
+   have_ia64_firmware_build = true
+ endif
+ subdir('docs')
+-subdir('pyvenv')
+ # Tests are disabled on emscripten because they rely on host features that aren't
+ # supported by emscripten (e.g. fork and unix socket).
+ tcg_tests_summary = {}
+-if get_option('tests').allowed() and host_os != 'emscripten'
+-  subdir('tests')
+-endif
+ if gtk.found()
+   subdir('po')
+ endif
