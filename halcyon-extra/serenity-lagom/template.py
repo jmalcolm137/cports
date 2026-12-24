@@ -1,12 +1,12 @@
 pkgname = "serenity-lagom"
 pkgver = "0.1.0"
-pkgrel = 34
+pkgrel = 35
 # The SDE release is built from these exact revisions; keep them in sync with
 # serenity-desktop-environment's Meta/release-manifest.json (validated by
 # scripts/check-release-pins.sh) and Meta/packaging/aur.
 _libgui_commit = "cf32b35f5e98a32f64e9f2b2f52021885700c1c9"
 _serenity_commit = "38aac4d0d986a9cf94f43515545388c969fa57a5"
-_sde_commit = "9ad2a60bd07054acd274148dbb61398501d45bd2"
+_sde_commit = "51f681108e8f3b17fe351d9ada4b97892087bf32"
 # Used only as the source of the wlroots protocol XMLs. The library and public
 # headers come from the distribution's wlroots0.20 packages.
 _wlroots_ver = "0.20.2"
@@ -94,7 +94,7 @@ source_paths = [
     "libgui-wayland/serenity",
 ]
 sha256 = [
-    "d7c877ef5f58f8b6a10ba82bab1d3f21ede20d571a4bca496707e4bf2f101cc5",
+    "8742c24e89fd7357cc139a06ac88fea887cbbf2207794cf1cf19f17acb10f241",
     "80c567d2ed4efb2cfa6b077f22c7a710d9c78ba4e185a75e8694001114af0733",
     "b3e627037d73aeec6eaeb4d40a3c2dfdb383900bd32edb70689aedcfb5a33656",
     "7b5eaf037efc8979ae839de2848f0b5b90099a8197e67080bb10b515c32d1dbe",
@@ -571,13 +571,23 @@ def install(self):
         self.chroot_destdir,
     )
 
-    # WindowServer links the private lagom libraries from /usr/lib/sde/lib;
-    # libwlroots itself comes from the system wlroots0.20 package.
+    # WindowServer and sde-theme-export link the private lagom libraries from
+    # /usr/lib/sde/lib; libwlroots itself comes from the system wlroots0.20 package.
     self.do(
         "patchelf",
         "--set-rpath",
         "/usr/lib/sde/lib",
         self.chroot_destdir / "usr/lib/sde/bin/WindowServer",
+    )
+    self.do(
+        "patchelf",
+        "--set-rpath",
+        "/usr/lib/sde/lib",
+        self.chroot_destdir / "usr/lib/sde/bin/sde-theme-export",
+    )
+    self.install_dir("usr/bin")
+    self.install_link(
+        "usr/bin/sde-theme-export", "../lib/sde/bin/sde-theme-export"
     )
     self.install_file(
         self.files_path / "WindowServer.ini",
@@ -702,7 +712,10 @@ def _(self):
         "dbus-libs",
         self.with_pkgver("serenity-lagom"),
     ]
-    return ["usr/lib/sde/bin/sde-theme-export"]
+    return [
+        "usr/bin/sde-theme-export",
+        "usr/lib/sde/bin/sde-theme-export",
+    ]
 
 
 @split("serenity-toolkit-theme-kde")
