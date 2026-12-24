@@ -253,11 +253,13 @@ publish_category() {
     echo "==> Uploading index to $remotedir..."
     rclone copyto "${rclone_dry[@]}" \
         --s3-no-check-bucket \
+        --ignore-times \
         --header-upload "Cache-Control: $cache_idx" \
         "$idx" "$remotedir/Packages.adb"
     if [ -f "$localdir/APKINDEX.tar.gz" ]; then
         rclone copyto "${rclone_dry[@]}" \
             --s3-no-check-bucket \
+            --ignore-times \
             --header-upload "Cache-Control: $cache_idx" \
             "$localdir/APKINDEX.tar.gz" "$remotedir/APKINDEX.tar.gz"
     fi
