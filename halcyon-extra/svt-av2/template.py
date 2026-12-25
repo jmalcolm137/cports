@@ -1,5 +1,5 @@
 pkgname = "svt-av2"
-pkgver = "0.1_rc2"
+pkgver = "0.1"
 pkgrel = 0
 build_style = "cmake"
 configure_args = [
@@ -18,10 +18,8 @@ hostmakedepends = [
 pkgdesc = "AOMedia Scalable Video Technology AV2 encoder and library"
 license = "BSD-3-Clause-Clear"
 url = "https://github.com/AOMediaCodec/SVT-AV2"
-# v0.1-rc2 is not tagged upstream yet; pin the version commit snapshot
-_commit = "498b20ac7809e385b34a12ca05b6b2aca866083b"
-source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "1b3af8d30abdbaf6d396474437181caa96399b550c57d045c8aba9e19dcc55a7"
+source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
+sha256 = "e6cc6e7a0e750e22bbb971f4065824a81f290ab3340714bd9d4a7b3edc07293d"
 # upstream documents integer/UB issues on encode paths
 hardening = ["vis", "cfi", "!int"]
 # tests need downloaded AV2 test vectors and some upstream API tests are disabled in CI
