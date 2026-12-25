@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Lady Bug
+Comment=Arcade remake of the game Lady Bug
+Exec=ladybug
+Icon=ladybug
+Terminal=false
+Categories=Game;ArcadeGame;

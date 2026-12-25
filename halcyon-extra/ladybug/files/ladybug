@@ -1,0 +1,2 @@
+#!/bin/sh
+exec godot-mono --path /usr/share/ladybug "$@"

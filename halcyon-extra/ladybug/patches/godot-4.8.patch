@@ -1,0 +1,39 @@
+diff --git a/LadyBug.csproj b/LadyBug.csproj
+index e2f93ca..e571b7d 100644
+--- a/LadyBug.csproj
++++ b/LadyBug.csproj
+@@ -1,6 +1,6 @@
+-<Project Sdk="Godot.NET.Sdk/4.6.2">
++<Project Sdk="Godot.NET.Sdk/4.8.0">
+   <PropertyGroup>
+-    <TargetFramework>net8.0</TargetFramework>
++    <TargetFramework>net10.0</TargetFramework>
+     <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net9.0</TargetFramework>
+     <EnableDynamicLoading>true</EnableDynamicLoading>
+     <Nullable>enable</Nullable>
+diff --git a/NuGet.config b/NuGet.config
+new file mode 100644
+index 0000000..fdc1076
+--- /dev/null
++++ b/NuGet.config
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<configuration>
++  <packageSources>
++    <clear />
++    <add key="godot" value="/usr/lib/godot-mono/GodotSharp/Tools/nupkgs" />
++  </packageSources>
++</configuration>
+diff --git a/project.godot b/project.godot
+index b2d0420..fe0b681 100644
+--- a/project.godot
++++ b/project.godot
+@@ -12,7 +12,7 @@ config_version=5
+ 
+ config/name="LadyBug"
+ run/main_scene="uid://nak5shskrri0"
+-config/features=PackedStringArray("4.6", "C#", "Forward Plus")
++config/features=PackedStringArray("4.8", "C#", "Forward Plus")
+ config/icon="res://icon.svg"
+ 
+ [display]
