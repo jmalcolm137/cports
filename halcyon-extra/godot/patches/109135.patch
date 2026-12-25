@@ -1,0 +1,50 @@
+From 4f19ef92cc3b2131404ee63ac6c0a17aef5e0f3b Mon Sep 17 00:00:00 2001
+From: DeeJayLSP <djlsp@proton.me>
+Date: Wed, 30 Jul 2025 16:36:27 -0300
+Subject: [PATCH] Patch `qoa.h` to fix sanitizer error
+
+---
+diff --git a/thirdparty/README.md b/thirdparty/README.md
+index 7385434..6b35992 100644
+--- a/thirdparty/README.md
++++ b/thirdparty/README.md
+@@ -891,6 +891,8 @@ Collection of single-file libraries used in Godot components.
+   * Version: git (1bf9bc04673df55dc554021b768006836f69d53a, 2026)
+   * License: MIT
+   * Modifications: Added implementation through `qoa.c`.
++  * Patches:
++    - `qoa-0001-div-safe-int.patch` (GH-109099)
+ - `r128.{c,h}`
+   * Upstream: https://github.com/fahickman/r128
+   * Version: 1.6.2 (69ba68f1ea666c9136cf56e0105b0cbbe9cd1534, 2026)
+diff --git a/thirdparty/misc/patches/qoa-0001-div-safe-int.patch b/thirdparty/misc/patches/qoa-0001-div-safe-int.patch
+new file mode 100644
+index 0000000..69092e4
+--- /dev/null
++++ b/thirdparty/misc/patches/qoa-0001-div-safe-int.patch
+@@ -0,0 +1,12 @@
++diff --git a/thirdparty/misc/qoa.h b/thirdparty/misc/qoa.h
++--- a/thirdparty/misc/qoa.h
+++++ b/thirdparty/misc/qoa.h
++@@ -293,7 +293,7 @@ argument, so it can do the division with a cheaper integer multiplication. */
++ 
++ static inline int qoa_div(int v, int scalefactor) {
++ 	int reciprocal = qoa_reciprocal_tab[scalefactor];
++-	int n = (v * reciprocal + (1 << 15)) >> 16;
+++	int n = (int)(((long long)v * reciprocal + (1 << 15)) >> 16);
++ 	n = n + ((v > 0) - (v < 0)) - ((n > 0) - (n < 0)); /* round away from 0 */
++ 	return n;
++ }
+diff --git a/thirdparty/misc/qoa.h b/thirdparty/misc/qoa.h
+index fdf75f5..d3d39ed 100644
+--- a/thirdparty/misc/qoa.h
++++ b/thirdparty/misc/qoa.h
+@@ -293,7 +293,7 @@ argument, so it can do the division with a cheaper integer multiplication. */
+ 
+ static inline int qoa_div(int v, int scalefactor) {
+ 	int reciprocal = qoa_reciprocal_tab[scalefactor];
+-	int n = (v * reciprocal + (1 << 15)) >> 16;
++	int n = (int)(((long long)v * reciprocal + (1 << 15)) >> 16);
+ 	n = n + ((v > 0) - (v < 0)) - ((n > 0) - (n < 0)); /* round away from 0 */
+ 	return n;
+ }
