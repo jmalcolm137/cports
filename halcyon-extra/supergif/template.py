@@ -1,5 +1,5 @@
 pkgname = "supergif"
-pkgver = "0.1.1"
+pkgver = "0.1.2"
 pkgrel = 0
 build_style = "cargo"
 hostmakedepends = ["cargo-auditable"]
@@ -9,7 +9,7 @@ pkgdesc = "GIF encoder with compression-guided color selection"
 license = "custom:supergif"
 url = "https://github.com/jordanful/supergif"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "78493fc3a2bbcbc3e55e97fae0285e6bb73f304e10f553b60429db52f08fa1e9"
+sha256 = "a1e4f71e32fc871488d3f88c3caf1831e507ca8b7401a10b1953020f0c80a433"
 # upstream ships no license file
 options = ["!distlicense"]
 
