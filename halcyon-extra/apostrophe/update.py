@@ -1,3 +1,4 @@
-# upstream releases are tagged vX.Y.Z on GitLab
-url = "https://gitlab.gnome.org/World/apostrophe"
-pattern_style = "git_forge"
+# GitLab smart-HTTP advert responses are blocked here; use the tags API
+url = "https://gitlab.gnome.org/api/v4/projects/World%2Fapostrophe/repository/tags?per_page=100"
+pattern = r'"name"\s*:\s*"v([^"]+)"'
+group = 1
