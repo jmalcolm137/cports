@@ -1,0 +1,13 @@
+diff --git a/wxCommandHistory.cpp b/wxCommandHistory.cpp
+index 55859f8..273bb18 100644
+--- a/wxCommandHistory.cpp
++++ b/wxCommandHistory.cpp
+@@ -29,7 +29,7 @@ wxCommandHistory::wxCommandHistory(const int history_size) {
+   m_history_size = history_size;
+ 
+   m_command_history = new char *[m_history_size];
+-  memset(m_command_history, (int)NULL, sizeof(char *) * m_history_size);
++  memset(m_command_history, 0, sizeof(char *) * m_history_size);
+ 
+   m_history_in_index = m_history_out_index = 0;
+ 

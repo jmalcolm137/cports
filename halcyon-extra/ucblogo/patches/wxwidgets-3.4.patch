@@ -1,0 +1,89 @@
+diff --git a/TextEditor.cpp b/TextEditor.cpp
+index cae2b80..f802cd5 100644
+--- a/TextEditor.cpp
++++ b/TextEditor.cpp
+@@ -5,14 +5,14 @@
+ #include <iostream>
+ #include "wx/wx.h"
+ //#include "gterm.hpp"
+-#include "LogoFrame.h"
+-#include "wxGlobals.h"
+ #include <wx/clipbrd.h>
+ #include <wx/html/htmprint.h>
+ #include <wx/print.h>
+ #include <wx/printdlg.h>
+ #include <wx/msgdlg.h>
+ #include <wx/colour.h>
++#include "LogoFrame.h"
++#include "wxGlobals.h"
+ #include "TextEditor.h"
+ #include "wxTurtleGraphics.h"
+ #include "wxTerminal.h"		/* must come after wxTurtleGraphics.h */
+diff --git a/wxMain.cpp b/wxMain.cpp
+index 6f7e262..8367593 100644
+--- a/wxMain.cpp
++++ b/wxMain.cpp
+@@ -4,11 +4,13 @@
+ 
+ #include <iostream>
+ #include <wx/wx.h>
+-#include "LogoFrame.h"
+ #include <stdio.h>
+ #include <wx/thread.h>
+ #include <wx/app.h>
++#include <wx/stdpaths.h>
++#include <wx/html/htmprint.h>
+ #include "stdio.h"
++#include "LogoFrame.h"
+ #include "wxTurtleGraphics.h"
+ #include "wxGlobals.h"
+ #ifdef __WXMAC__
+@@ -17,7 +19,6 @@
+ #include <string>
+ #include "wxTerminal.h"		/* must come after wxTurtleGraphics.h */
+ std::string pathString;
+-#include <wx/stdpaths.h>
+ 
+ #ifdef HAVE_UNISTD_H
+ #include <unistd.h>
+diff --git a/wxTerminal.cpp b/wxTerminal.cpp
+index 36703dd..d3a9a2e 100644
+--- a/wxTerminal.cpp
++++ b/wxTerminal.cpp
+@@ -33,13 +33,13 @@ extern std::string pathString;
+ extern "C" int readingInstruction;
+ 
+ #include <wx/print.h>
+-#include "LogoFrame.h"
+-#include "wxGlobals.h"
+ #include <wx/clipbrd.h>
+ #include <wx/html/htmprint.h>
+ #include <wx/print.h>
+ #include <wx/printdlg.h>
+ #include <wx/dcbuffer.h>  //buffered_DC
++#include "LogoFrame.h"
++#include "wxGlobals.h"
+ #include "wxTurtleGraphics.h"
+ #include "TextEditor.h"
+ #ifndef __WXMSW__
+diff --git a/wxTurtleGraphics.h b/wxTurtleGraphics.h
+index 7177db2..70019ce 100644
+--- a/wxTurtleGraphics.h
++++ b/wxTurtleGraphics.h
+@@ -6,13 +6,13 @@
+ #include <wx/artprov.h>
+ 
+ #include <vector>
+-#include "LogoFrame.h"
+-#include "logo.h"
+-#include "wxTerminal.h"
+ #include <wx/colordlg.h>
+ #include <wx/image.h>
+ #include <wx/artprov.h>
++#include "wxTerminal.h"
++#include "LogoFrame.h"
+ #include "wxGlobals.h"
++#include "logo.h"
+ 
+ // ----------------------------------------------------------------------------
+ // structs
