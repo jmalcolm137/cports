@@ -108,8 +108,8 @@ sha256 = [
     "bb148c2612206db2f7f236d78e4d10eb572ddb7f16651dd3b5e6997be79527ba",
 ]
 file_modes = {
-    "usr/lib/virtualbox/VBoxNetAdpCtl": ("root", "root", 0o4511),
-    "usr/lib/virtualbox/VBoxVolInfo": ("root", "root", 0o4511),
+    "usr/lib/virtualbox/VBoxNetAdpCtl": 0o4511,
+    "usr/lib/virtualbox/VBoxVolInfo": 0o4511,
 }
 # FIXME: many warnings/UB in VirtualBox; tests require a running VM/GUI
 hardening = ["!int", "!vis", "!cfi"]

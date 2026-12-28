@@ -158,7 +158,7 @@ _firmware_files = [
 nostrip_files = _firmware_files
 nopie_files = _firmware_files
 file_modes = {
-    "usr/lib/lemu/qemu-bridge-helper": ("root", "root", 0o4755),
+    "usr/lib/lemu/qemu-bridge-helper": 0o4755,
 }
 # there are integer overflows all over the emulator
 hardening = ["!int"]
