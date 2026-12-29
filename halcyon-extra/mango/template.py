@@ -1,5 +1,5 @@
 pkgname = "mango"
-pkgver = "0.19.22"
+pkgver = "0.19.23"
 pkgrel = 0
 build_style = "meson"
 hostmakedepends = [
@@ -32,7 +32,7 @@ pkgdesc = "Wayland compositor based on wlroots and scenefx"
 license = "GPL-3.0-or-later"
 url = "https://github.com/mangowm/mango"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "bddd349c6f9aa48428793a186b1d99250b0eb9d407b2c803e38f5d5e3348e9bc"
+sha256 = "9de70daf5bf9417eed67ec283571b3f0ace67e44f77ba9ae494bd4b9ed925a1a"
 options = ["etcfiles"]
 
 
