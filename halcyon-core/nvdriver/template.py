@@ -1,6 +1,6 @@
 pkgname = "nvdriver"
-pkgver = "0.4.0"
-pkgrel = 3
+pkgver = "0.5.0"
+pkgrel = 0
 archs = ["x86_64"]
 makedepends = ["dinit-chimera"]
 depends = ["bash", "kmod", "udev", "util-linux-mount"]
@@ -8,7 +8,7 @@ pkgdesc = "Open-source clean-room NVIDIA GPU kernel driver"
 license = "MIT"
 url = "https://github.com/nvdriver/nvdriver"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "86a8eb23997f0de09a1f4cd0b827e2b99b6cfb7d5b6936030f6213e6768c72ac"
+sha256 = "5ccc0c5762fe5e059c26e30365ced80d7e812a67b2574fcc82ef4cc7f84e4270"
 # no test suite; the kernel build step performs its own module checks
 options = ["!check"]
 
