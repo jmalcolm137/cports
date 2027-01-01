@@ -1,5 +1,5 @@
 pkgname = "ladybug"
-pkgver = "1.0.4"
+pkgver = "1.1.0"
 pkgrel = 0
 archs = ["x86_64"]
 hostmakedepends = [
@@ -11,7 +11,7 @@ pkgdesc = "Arcade remake of the game Lady Bug"
 license = "MIT"
 url = "https://github.com/egofree71/LadyBug"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "f96be7a128ef98f9b93dc7eb424c1627ea1b4b07f837c37effa34a00ede436fe"
+sha256 = "10e95e6281f91b827c5df900ff33e99c242f04eac52422e5060dabb3084491eb"
 # upstream has no automated test suite
 options = ["!check", "!cross"]
 
